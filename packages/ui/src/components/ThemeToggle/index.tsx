@@ -4,7 +4,6 @@ import type { ComponentProps } from 'react';
 
 import { cn } from '../../utils/cn';
 
-// The label comes from the app, so the ui package holds no copy and each app can translate it.
 export function ThemeToggle({
   label,
   className,

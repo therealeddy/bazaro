@@ -10,7 +10,6 @@ const finalCta = {
   cta: 'Criar minha loja grátis',
 };
 
-// Animation timeline in ms: the panel, then title, note and button inside it.
 const TIMING = {
   title: 150,
   note: 270,
@@ -22,7 +21,6 @@ export function FinalCta() {
     <AnimatedSection className="py-24">
       <Container>
         <div className="relative overflow-hidden rounded-3xl bg-accent px-8 py-16 text-accent-fg in-view:motion-safe:animate-fade-up sm:px-14 sm:py-20">
-          {/* The watermark keeps drifting slowly behind the text. */}
           <LogoMark className="absolute -right-16 -bottom-24 hidden size-[26rem] rotate-12 text-accent-fg opacity-15 motion-safe:animate-drift lg:block [&_g]:stroke-accent" />
           <div className="relative flex max-w-xl flex-col items-start gap-6">
             <h2

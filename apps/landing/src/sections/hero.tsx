@@ -16,7 +16,7 @@ import { Button, cn, Container } from '@bazaro/ui';
 
 import { AnimatedSection, type Tone, TypedText } from '../components';
 import { env } from '../config/env';
-import { delay } from '../utils';
+import { delay, hoverLift } from '../utils';
 
 const hero = {
   title: 'Venda o que você cria.',
@@ -25,30 +25,31 @@ const hero = {
   primaryCta: 'Criar minha loja',
   secondaryCta: 'Ver planos',
   perks: ['Comece grátis', 'Sem cartão de crédito'],
+  products: [
+    { title: 'Trapaça', type: 'Programa (.exe)', price: 'R$ 49,90', sales: '+12 vendas hoje' },
+    { title: 'Ebook completo', type: 'Ebook', price: 'R$ 29,90', sales: '+8 vendas hoje' },
+    { title: 'Pack de presets', type: 'Presets', price: 'US$ 15.00', sales: '+5 vendas hoje' },
+    { title: 'Planilha pronta', type: 'Planilha', price: 'R$ 19,90', sales: '+21 vendas hoje' },
+  ],
+  ideas: {
+    title: 'Ideias pra sua loja',
+    items: ['Ebooks', 'Executáveis', 'Templates', 'Presets', 'Sons', 'Planilhas'],
+    more: 'E muito mais',
+  },
 };
 
-const heroProducts = [
-  { title: 'Trapaça', type: 'Programa (.exe)', price: 'R$ 49,90', sales: '+12 vendas hoje' },
-  { title: 'Ebook completo', type: 'Ebook', price: 'R$ 29,90', sales: '+8 vendas hoje' },
-  { title: 'Pack de presets', type: 'Presets', price: 'US$ 15.00', sales: '+5 vendas hoje' },
-  { title: 'Planilha pronta', type: 'Planilha', price: 'R$ 19,90', sales: '+21 vendas hoje' },
-];
+type Cover = { icon: LucideIcon; gradient: string };
+type IdeaIcon = { icon: LucideIcon; tone: Tone };
 
-const COVERS: { icon: LucideIcon; gradient: string }[] = [
+const PRODUCT_COVERS: Cover[] = [
   { icon: AppWindow, gradient: 'from-[#5b8cff] to-[#1d3f8f]' },
   { icon: BookOpen, gradient: 'from-[#fbbf24] to-[#fb7185]' },
   { icon: SlidersHorizontal, gradient: 'from-[#fb7185] to-[#f97316]' },
   { icon: Sheet, gradient: 'from-[#34d399] to-[#0ea5e9]' },
 ];
-const DEFAULT_COVER = COVERS[0] ?? { icon: BookOpen, gradient: 'from-[#5b8cff] to-[#1d3f8f]' };
+const DEFAULT_COVER: Cover = { icon: Package, gradient: 'from-[#5b8cff] to-[#1d3f8f]' };
 
-const productTypes = {
-  title: 'Ideias pra sua loja',
-  items: ['Ebooks', 'Executáveis', 'Templates', 'Presets', 'Sons', 'Planilhas'],
-  more: 'E muito mais',
-};
-
-const TYPE_ICONS: { icon: LucideIcon; tone: Tone }[] = [
+const IDEA_ICONS: IdeaIcon[] = [
   { icon: BookOpen, tone: 'sky' },
   { icon: AppWindow, tone: 'accent' },
   { icon: LayoutTemplate, tone: 'green' },
@@ -56,8 +57,7 @@ const TYPE_ICONS: { icon: LucideIcon; tone: Tone }[] = [
   { icon: AudioLines, tone: 'rose' },
   { icon: Sheet, tone: 'green' },
 ];
-
-const DEFAULT_TYPE_ICON: { icon: LucideIcon; tone: Tone } = { icon: Package, tone: 'accent' };
+const DEFAULT_IDEA_ICON: IdeaIcon = { icon: Package, tone: 'accent' };
 
 const TONE_TEXT: Record<Tone, string> = {
   accent: 'text-accent',
@@ -69,10 +69,113 @@ const TONE_TEXT: Record<Tone, string> = {
 
 const TIMING = {
   typing: { start: 150, step: 55 },
+  subtitle: 120,
+  actions: 240,
+  perks: 360,
   products: { start: 300, step: 120 },
-  types: { start: 850, step: 50 },
-  floatOffset: 1500,
+  sales: 450,
+  float: 1500,
+  ideas: { start: 850, step: 50 },
 };
+
+const chip = 'flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium';
+
+function ProductCard({
+  product,
+  index,
+}: {
+  product: (typeof hero.products)[number];
+  index: number;
+}) {
+  const { icon: Icon, gradient } = PRODUCT_COVERS[index] ?? DEFAULT_COVER;
+  const start = TIMING.products.start + index * TIMING.products.step;
+
+  return (
+    <li
+      className={cn(
+        'in-view:motion-safe:animate-fade-left',
+        index % 2 === 0 ? '-translate-x-3 lg:-translate-x-6' : 'translate-x-3 lg:translate-x-6',
+      )}
+      style={delay(start)}
+    >
+      <div
+        className={cn(
+          'flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-lg shadow-black/5 motion-safe:animate-float',
+          hoverLift,
+        )}
+        style={delay(-index * TIMING.float)}
+      >
+        <span
+          className={cn(
+            'grid size-14 shrink-0 place-items-center rounded-xl bg-linear-to-br text-white',
+            gradient,
+          )}
+        >
+          <Icon className="size-6" strokeWidth={1.75} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-semibold">{product.title}</p>
+          <p className="text-sm text-muted">{product.type}</p>
+        </div>
+        <div className="shrink-0 text-right">
+          <p className="font-bold tabular-nums">{product.price}</p>
+          <p
+            className="flex origin-right items-center justify-end gap-1 text-xs font-medium text-green in-view:motion-safe:animate-pop"
+            style={delay(start + TIMING.sales)}
+          >
+            <TrendingUp className="size-3.5" />
+            {product.sales}
+          </p>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function Ideas() {
+  const ideaDelay = (position: number) => delay(TIMING.ideas.start + position * TIMING.ideas.step);
+
+  return (
+    <div className="mt-20 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:gap-8">
+      <p
+        className="shrink-0 text-sm text-muted in-view:motion-safe:animate-fade-up"
+        style={ideaDelay(0)}
+      >
+        {hero.ideas.title}
+      </p>
+      <ul className="flex flex-wrap gap-2">
+        {hero.ideas.items.map((idea, index) => {
+          const { icon: Icon, tone } = IDEA_ICONS[index] ?? DEFAULT_IDEA_ICON;
+          return (
+            <li
+              key={idea}
+              className={cn(
+                chip,
+                'border-line bg-surface in-view:motion-safe:animate-fade-up',
+                hoverLift,
+              )}
+              style={ideaDelay(index + 1)}
+            >
+              <Icon aria-hidden className={cn('size-4', TONE_TEXT[tone])} />
+              {idea}
+            </li>
+          );
+        })}
+        <li
+          className={cn(
+            chip,
+            'border-dashed border-line text-muted in-view:motion-safe:animate-fade-up',
+            hoverLift,
+          )}
+          style={ideaDelay(hero.ideas.items.length + 1)}
+        >
+          <Plus aria-hidden className="size-4" />
+          {hero.ideas.more}
+        </li>
+      </ul>
+    </div>
+  );
+}
 
 export function Hero() {
   return (
@@ -86,14 +189,13 @@ export function Hero() {
             </h1>
             <p
               className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted in-view:motion-safe:animate-fade-up"
-              style={delay(120)}
+              style={delay(TIMING.subtitle)}
             >
               {hero.subtitle}
             </p>
-
             <div
               className="mt-10 flex flex-col gap-3 in-view:motion-safe:animate-fade-up sm:flex-row"
-              style={delay(240)}
+              style={delay(TIMING.actions)}
             >
               <Button asChild size="lg">
                 <a href={env.NEXT_PUBLIC_DASHBOARD_URL}>{hero.primaryCta}</a>
@@ -104,7 +206,7 @@ export function Hero() {
             </div>
             <ul
               className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted in-view:motion-safe:animate-fade-up"
-              style={delay(360)}
+              style={delay(TIMING.perks)}
             >
               {hero.perks.map((perk) => (
                 <li key={perk} className="flex items-center gap-2">
@@ -116,82 +218,13 @@ export function Hero() {
           </div>
 
           <ul aria-hidden className="flex w-full flex-col gap-3">
-            {heroProducts.map((product, index) => {
-              const { icon: Icon, gradient } = COVERS[index] ?? DEFAULT_COVER;
-              const start = TIMING.products.start + index * TIMING.products.step;
-              return (
-                <li
-                  key={product.title}
-                  className={cn(
-                    'in-view:motion-safe:animate-fade-left',
-                    index % 2 === 0
-                      ? '-translate-x-3 lg:-translate-x-6'
-                      : 'translate-x-3 lg:translate-x-6',
-                  )}
-                  style={delay(start)}
-                >
-                  <div
-                    className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-lg shadow-black/5 transition-[translate,border-color] duration-300 hover:-translate-y-0.5 hover:border-accent/40 motion-safe:animate-float"
-                    style={delay(-index * TIMING.floatOffset)}
-                  >
-                    <span
-                      className={`grid size-14 shrink-0 place-items-center rounded-xl bg-linear-to-br text-white ${gradient}`}
-                    >
-                      <Icon className="size-6" strokeWidth={1.75} />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-semibold">{product.title}</p>
-                      <p className="text-sm text-muted">{product.type}</p>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <p className="font-bold tabular-nums">{product.price}</p>
-                      <p
-                        className="flex origin-right items-center justify-end gap-1 text-xs font-medium text-green in-view:motion-safe:animate-pop"
-                        style={delay(start + 450)}
-                      >
-                        <TrendingUp className="size-3.5" />
-                        {product.sales}
-                      </p>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
+            {hero.products.map((product, index) => (
+              <ProductCard key={product.title} product={product} index={index} />
+            ))}
           </ul>
         </div>
 
-        <div className="mt-20 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:gap-8">
-          <p
-            className="shrink-0 text-sm text-muted in-view:motion-safe:animate-fade-up"
-            style={delay(TIMING.types.start)}
-          >
-            {productTypes.title}
-          </p>
-          <ul className="flex flex-wrap gap-2">
-            {productTypes.items.map((type, index) => {
-              const { icon: Icon, tone } = TYPE_ICONS[index] ?? DEFAULT_TYPE_ICON;
-              return (
-                <li
-                  key={type}
-                  className="flex items-center gap-2 rounded-full border border-line transition-[translate,border-color] duration-300 hover:-translate-y-0.5 hover:border-accent/40 bg-surface px-3.5 py-1.5 text-sm font-medium in-view:motion-safe:animate-fade-up"
-                  style={delay(TIMING.types.start + (index + 1) * TIMING.types.step)}
-                >
-                  <Icon aria-hidden className={`size-4 ${TONE_TEXT[tone]}`} />
-                  {type}
-                </li>
-              );
-            })}
-            <li
-              className="flex items-center gap-2 rounded-full border border-dashed border-line transition-[translate,border-color] duration-300 hover:-translate-y-0.5 hover:border-accent/40 px-3.5 py-1.5 text-sm font-medium text-muted in-view:motion-safe:animate-fade-up"
-              style={delay(
-                TIMING.types.start + (productTypes.items.length + 1) * TIMING.types.step,
-              )}
-            >
-              <Plus aria-hidden className="size-4" />
-              {productTypes.more}
-            </li>
-          </ul>
-        </div>
+        <Ideas />
       </Container>
     </AnimatedSection>
   );

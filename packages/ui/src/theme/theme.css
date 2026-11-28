@@ -1,9 +1,5 @@
-/* Bazaro design tokens. Each app imports Tailwind and then this file. */
-
-/* Tailwind only scans the app's own files; this makes it also read the ui components. */
 @source "../";
 
-/* Navy palette. Dark is the default; [data-theme='light'] on <html> switches every token. */
 :root {
   color-scheme: dark;
   --bg: #0a1324;
@@ -15,7 +11,6 @@
   --accent: #5b8cff;
   --accent-fg: #0a1324;
 
-  /* Supporting colors: icons, tags and highlights. Blue stays the main one. */
   --sky: #38bdf8;
   --green: #34d399;
   --amber: #fbbf24;
@@ -33,14 +28,12 @@
   --accent: #1d3f8f;
   --accent-fg: #ffffff;
 
-  /* Darker shades so they keep contrast on a light background. */
   --sky: #0284c7;
   --green: #059669;
   --amber: #d97706;
   --rose: #e11d48;
 }
 
-/* inline: the utilities point at the variables, so they follow the theme at runtime. */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -55,7 +48,6 @@
   --color-amber: var(--amber);
   --color-rose: var(--rose);
 
-  /* The apps load Inter (next/font) and expose it as this variable. */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 

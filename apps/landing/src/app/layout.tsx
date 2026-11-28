@@ -8,12 +8,6 @@ import icon from '../assets/icon.svg';
 import { env, isProduction } from '../config/env';
 import { locale } from '../config/locale';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
 const meta = {
   siteName: 'Bazaro',
   title: 'Bazaro: sua loja de produtos digitais',
@@ -22,6 +16,12 @@ const meta = {
     'Monte sua loja em minutos e venda qualquer produto digital. Pagamentos, downloads e contas dos clientes ficam por nossa conta.',
 };
 
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
   title: { default: meta.title, template: meta.titleTemplate },
@@ -29,7 +29,6 @@ export const metadata: Metadata = {
   icons: { icon: { url: icon.src, type: 'image/svg+xml' } },
   openGraph: {
     type: 'website',
-    // Open Graph writes locales with an underscore (pt_BR).
     locale: locale.replace('-', '_'),
     siteName: meta.siteName,
     title: meta.title,

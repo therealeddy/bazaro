@@ -19,7 +19,7 @@ import {
   type Tone,
   TypedText,
 } from '../components';
-import { delay } from '../utils';
+import { delay, hoverLift } from '../utils';
 
 const features = {
   title: 'Tudo o que sua loja precisa, sem dor de cabeça',
@@ -61,21 +61,34 @@ const features = {
   currency: { prices: ['R$ 49,90', 'US$ 9.90'] },
 } as const;
 
-const STOCK_STEPS = [7, 5, 3, 2, 8, 6];
-const STOCK_MAX = 10;
+const TILE_ICONS: { icon: LucideIcon; tone: Tone }[] = [
+  { icon: Globe, tone: 'sky' },
+  { icon: ShieldCheck, tone: 'green' },
+  { icon: Download, tone: 'amber' },
+  { icon: UserRound, tone: 'rose' },
+  { icon: Package, tone: 'accent' },
+  { icon: Coins, tone: 'green' },
+];
+
+const WIDE_TILES = new Set([0, 3, 4]);
+
+const STOCK = { levels: [7, 5, 3, 2, 8, 6], max: 10 };
 
 const TIMING = {
   tiles: { start: 150, step: 100 },
   icon: 300,
   visual: 400,
   typing: 70,
-  rows: 120,
+  purchases: 120,
   swap: 2500,
 };
 
+const pill = 'flex w-fit items-center gap-2.5 rounded-full border border-line bg-bg px-5 py-3';
+const panel = 'rounded-xl border border-line bg-bg p-4';
+
 function UrlVisual({ start }: { start: number }) {
   return (
-    <div className="flex w-fit items-center gap-2.5 rounded-full border border-line bg-bg px-5 py-3 text-muted">
+    <div className={cn(pill, 'text-muted')}>
       <Globe aria-hidden className="size-4 text-sky" />
       <span>
         <span className="font-semibold text-accent">
@@ -88,54 +101,52 @@ function UrlVisual({ start }: { start: number }) {
   );
 }
 
-// Purchases slide in one by one, then their download link pops.
 function PurchasesVisual({ start }: { start: number }) {
   return (
-    <div className="rounded-xl border border-line bg-bg p-4">
+    <div className={panel}>
       <p className="text-sm font-semibold">{features.purchases.title}</p>
       <ul className="mt-3 flex flex-col gap-2 text-sm">
-        {features.purchases.items.map((item, index) => (
-          <li
-            key={item}
-            className="flex items-center justify-between gap-4 in-view:motion-safe:animate-fade-left"
-            style={delay(start + index * TIMING.rows)}
-          >
-            <span className="truncate text-muted">{item}</span>
-            <span
-              className="flex shrink-0 items-center gap-1 font-medium text-green in-view:motion-safe:animate-pop"
-              style={delay(start + index * TIMING.rows + TIMING.icon)}
+        {features.purchases.items.map((item, index) => {
+          const rowStart = start + index * TIMING.purchases;
+          return (
+            <li
+              key={item}
+              className="flex items-center justify-between gap-4 in-view:motion-safe:animate-fade-left"
+              style={delay(rowStart)}
             >
-              <Download aria-hidden className="size-3.5" />
-
-              {features.purchases.download}
-            </span>
-          </li>
-        ))}
+              <span className="truncate text-muted">{item}</span>
+              <span
+                className="flex shrink-0 items-center gap-1 font-medium text-green in-view:motion-safe:animate-pop"
+                style={delay(rowStart + TIMING.icon)}
+              >
+                <Download aria-hidden className="size-3.5" />
+                {features.purchases.download}
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
 }
 
-// The stock bar keeps going down and back up, with the count following it.
 function StockVisual() {
   return (
     <StockMeter
       title={features.stock.product}
-      steps={STOCK_STEPS.map((count) => ({
+      steps={STOCK.levels.map((count) => ({
         label: features.stock.remaining(count),
-        percent: (count / STOCK_MAX) * 100,
+        percent: (count / STOCK.max) * 100,
       }))}
     />
   );
 }
 
-// The same product price keeps flipping between real and dollar.
 function CurrencyVisual() {
   const [real, dollar] = features.currency.prices;
   return (
-    <div className="flex w-fit items-center gap-2.5 rounded-full border border-line bg-bg px-5 py-3">
+    <div className={pill}>
       <Coins aria-hidden className="size-4 text-green" />
-      {/* Both prices share one grid cell and take turns; with reduced motion only the first shows. */}
       <span className="grid font-semibold tabular-nums">
         <span className="col-start-1 row-start-1 motion-safe:animate-swap">{real}</span>
         <span
@@ -149,26 +160,49 @@ function CurrencyVisual() {
   );
 }
 
-// Wide tiles take two columns; with 6 items this keeps the grid free of gaps.
-const WIDE = new Set([0, 3, 4]);
-
-// Some tiles get a small piece of UI next to the text.
-const VISUALS: Record<number, (start: number) => ReactNode> = {
+const TILE_VISUALS: Record<number, (start: number) => ReactNode> = {
   0: (start) => <UrlVisual start={start} />,
   3: (start) => <PurchasesVisual start={start} />,
   4: () => <StockVisual />,
   5: () => <CurrencyVisual />,
 };
 
-// Same order as features.items.
-const ICONS: { icon: LucideIcon; tone: Tone }[] = [
-  { icon: Globe, tone: 'sky' },
-  { icon: ShieldCheck, tone: 'green' },
-  { icon: Download, tone: 'amber' },
-  { icon: UserRound, tone: 'rose' },
-  { icon: Package, tone: 'accent' },
-  { icon: Coins, tone: 'green' },
-];
+function FeatureTile({
+  feature,
+  index,
+}: {
+  feature: (typeof features.items)[number];
+  index: number;
+}) {
+  const start = TIMING.tiles.start + index * TIMING.tiles.step;
+  const visual = TILE_VISUALS[index];
+  const wide = WIDE_TILES.has(index);
+  const icon = TILE_ICONS[index] ?? { icon: Package, tone: 'accent' };
+
+  return (
+    <li
+      className={cn(
+        'flex flex-col justify-between gap-8 rounded-2xl border border-line bg-surface p-7 in-view:motion-safe:animate-fade-up',
+        hoverLift,
+        wide && 'lg:col-span-2',
+        wide && visual && 'lg:flex-row lg:items-center',
+      )}
+      style={delay(start)}
+    >
+      <div className={wide && visual ? 'lg:max-w-[40%]' : 'max-w-xl'}>
+        <IconBadge
+          icon={icon.icon}
+          tone={icon.tone}
+          className="mb-5 in-view:motion-safe:animate-pop"
+          style={delay(start + TIMING.icon)}
+        />
+        <h3 className="text-lg font-semibold tracking-tight">{feature.title}</h3>
+        <p className="mt-2 leading-relaxed text-muted">{feature.description}</p>
+      </div>
+      {visual && <div className={cn(wide && 'lg:w-[48%]')}>{visual(start + TIMING.visual)}</div>}
+    </li>
+  );
+}
 
 export function Features() {
   return (
@@ -176,38 +210,9 @@ export function Features() {
       <Container>
         <SectionHeading title={features.title} className="in-view:motion-safe:animate-fade-up" />
         <ul className="mt-16 grid gap-4 lg:grid-cols-3">
-          {features.items.map((feature, index) => {
-            const visual = VISUALS[index];
-            const start = TIMING.tiles.start + index * TIMING.tiles.step;
-            return (
-              <li
-                key={feature.title}
-                className={cn(
-                  'flex flex-col justify-between gap-8 rounded-2xl border border-line bg-surface p-7 transition-[translate,border-color] duration-300 hover:-translate-y-0.5 hover:border-accent/40 in-view:motion-safe:animate-fade-up',
-                  WIDE.has(index) && 'lg:col-span-2',
-                  // Only wide tiles have room for the preview beside the text.
-                  visual && WIDE.has(index) && 'lg:flex-row lg:items-center',
-                )}
-                style={delay(start)}
-              >
-                <div className={cn(visual && WIDE.has(index) ? 'lg:max-w-[40%]' : 'max-w-xl')}>
-                  <IconBadge
-                    icon={ICONS[index]?.icon ?? Package}
-                    tone={ICONS[index]?.tone ?? 'accent'}
-                    className="mb-5 in-view:motion-safe:animate-pop"
-                    style={delay(start + TIMING.icon)}
-                  />
-                  <h3 className="text-lg font-semibold tracking-tight">{feature.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted">{feature.description}</p>
-                </div>
-                {visual && (
-                  <div className={cn(WIDE.has(index) && 'lg:w-[48%]')}>
-                    {visual(start + TIMING.visual)}
-                  </div>
-                )}
-              </li>
-            );
-          })}
+          {features.items.map((feature, index) => (
+            <FeatureTile key={feature.title} feature={feature} index={index} />
+          ))}
         </ul>
       </Container>
     </AnimatedSection>

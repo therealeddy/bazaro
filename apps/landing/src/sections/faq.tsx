@@ -41,7 +41,6 @@ const faq = {
   ],
 };
 
-// Animation timeline in ms: badge, heading, then the questions top to bottom.
 const TIMING = {
   heading: 100,
   questions: { start: 200, step: 80 },
@@ -52,7 +51,6 @@ export function Faq() {
     <AnimatedSection id="duvidas" className="scroll-mt-16 border-y border-line bg-surface py-24">
       <Container className="grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16">
         <div className="flex flex-col gap-6">
-          {/* Pops in once, then tilts now and then, like someone raising a hand. */}
           <span className="w-fit in-view:motion-safe:animate-pop">
             <IconBadge
               icon={MessageCircleQuestion}
@@ -75,7 +73,6 @@ export function Faq() {
               style={delay(TIMING.questions.start + index * TIMING.questions.step)}
             >
               <AccordionTrigger>{item.question}</AccordionTrigger>
-              {/* The answer slides open; the padding sits inside so the height animates cleanly. */}
               <AccordionContent className="overflow-hidden pb-0 data-[state=closed]:motion-safe:animate-accordion-up data-[state=open]:motion-safe:animate-accordion-down">
                 <p className="pb-6">{item.answer}</p>
               </AccordionContent>

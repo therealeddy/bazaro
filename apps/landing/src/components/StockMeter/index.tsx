@@ -6,11 +6,6 @@ type Step = { label: string; percent: number };
 
 const STEP_MS = 1800;
 
-/**
- * A stock bar that keeps going down (sales) and back up (restock), with the
- * label following it. Labels arrive ready from the server, so the copy stays in
- * the section. With reduced motion it just shows the first step.
- */
 export function StockMeter({ title, steps }: { title: string; steps: Step[] }) {
   const [index, setIndex] = useState(0);
 
