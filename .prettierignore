@@ -4,3 +4,6 @@ dist/
 .turbo/
 next-env.d.ts
 planning/
+
+.claude/skills/frontend-design/
+.claude/skills/web-design-guidelines/

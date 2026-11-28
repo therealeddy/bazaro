@@ -1,0 +1,182 @@
+@import 'tailwindcss';
+@import '@bazaro/ui/theme.css';
+
+@custom-variant in-view (&:where([data-in-view='true'] *));
+
+body {
+  @apply bg-bg font-sans text-fg antialiased;
+}
+
+@theme {
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-fade-left: fade-left 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 14s ease-in-out infinite;
+  --animate-swap: swap 5s ease-in-out infinite;
+  --animate-wiggle: wiggle 5s ease-in-out infinite;
+
+  --animate-accordion-down: accordion-down 0.25s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes fade-left {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes drift {
+    50% {
+      transform: translate(-12px, -16px) rotate(-6deg);
+    }
+  }
+
+  @keyframes swap {
+    0%,
+    42%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+    50%,
+    92% {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes wiggle {
+    0%,
+    84%,
+    100% {
+      transform: rotate(0);
+    }
+    88% {
+      transform: rotate(-10deg);
+    }
+    92% {
+      transform: rotate(8deg);
+    }
+    96% {
+      transform: rotate(-4deg);
+    }
+  }
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .typing-char {
+    position: relative;
+  }
+
+  .typing-char::after {
+    content: '';
+    position: absolute;
+    top: 0.12em;
+    right: -0.06em;
+    bottom: 0.06em;
+    width: 0.06em;
+    background: var(--color-accent);
+    opacity: 0;
+  }
+
+  [data-in-view='true'] .typing-char {
+    animation: type-in 1ms steps(1) var(--delay) backwards;
+  }
+
+  [data-in-view='true'] .typing-char::after {
+    animation: caret-pass var(--step) steps(1) var(--delay);
+  }
+
+  [data-in-view='true'] .typing-char:last-child::after {
+    animation: caret-blink 1s steps(1) var(--delay) infinite;
+  }
+}
+
+@keyframes type-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes caret-pass {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes caret-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@property --count {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+
+.count-up {
+  --count: var(--to);
+  counter-reset: count var(--count);
+}
+
+.count-up::after {
+  content: counter(count);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-in-view='true'] .count-up {
+    animation: count-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay) backwards;
+  }
+}
+
+@keyframes count-up {
+  from {
+    --count: 0;
+  }
+}
