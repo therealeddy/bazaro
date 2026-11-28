@@ -94,6 +94,8 @@ jobs:
           VITE_SENTRY_DSN: ${{ vars[format('SENTRY_DSN_{0}', matrix.project)] }}
           VITE_SENTRY_ENVIRONMENT: ${{ env.ENVIRONMENT }}
           VITE_SENTRY_RELEASE: ${{ github.sha }}
+          NEXT_PUBLIC_SITE_URL: https://${{ vars.DOMAIN }}
+          NEXT_PUBLIC_DASHBOARD_URL: https://app.${{ vars.DOMAIN }}
 
       - name: Deploy
         id: deploy

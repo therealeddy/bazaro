@@ -14,6 +14,7 @@ Monorepo com pnpm workspaces + Turborepo, Node 24, TypeScript em tudo.
 | `apps/storefront`     | Páginas das lojas, Next.js                                      | 3001  | Vercel  |
 | `packages/shared`     | Código compartilhado entre os apps                              |       |         |
 | `packages/monitoring` | Configuração do Sentry pra cada plataforma                      |       |         |
+| `packages/ui`         | Componentes e tema (Tailwind + Radix) usados pelos fronts       |       |         |
 | `packages/config`     | Presets de ESLint e tsconfig (só ferramenta de desenvolvimento) |       |         |
 
 ## Comandos
@@ -32,6 +33,17 @@ Antes de dizer que uma mudança está pronta, rodar `pnpm format:check`, `pnpm l
 - Tudo do projeto em inglês: código, nomes de arquivos e pastas, commits. Só as descrições de PR e este arquivo são em português.
 - Comentários curtos só quando explicam o porquê de algo que não é óbvio; não comentar o que o código já diz.
 - O estilo é do Prettier e do ESLint; não brigar com eles.
+- No `packages/ui`, cada componente fica numa pasta própria em `src/components/` (`Button/index.tsx`). Classes do Tailwind ficam direto no JSX; `styles.ts` só existe quando há algo específico, como as variantes do `cva`. O que não é componente vai em `src/utils/`, e o tema (CSS) em `src/theme/`. `components/` e `utils/` têm um `index.ts` que exporta o que tem dentro, e o `src/index.ts` exporta os dois. O pacote não tem build: os apps importam o TypeScript direto (`transpilePackages` no Next), então os imports não levam extensão. Componente do ui não tem texto fixo: o que aparece na tela ou é lido pelo leitor de tela (`aria-label`) chega por prop, já no idioma do app. Estilo base que vale pra todos os apps (como a rolagem suave) fica no `theme.css`.
+- Na landing, `src/app/` só tem os arquivos que o Next exige ali (`layout`, `page`, `not-found`, `global-error`, `opengraph-image`, `robots`, `sitemap`). O resto vai em `sections/` (uma seção por arquivo), `components/` (uma pasta por componente, igual ao ui), `config/` (`env.ts`, `locale.ts`), `styles/` e `assets/`. `sections/` e `components/` têm um `index.ts` que exporta o que tem dentro.
+
+## Textos e i18n
+
+O i18n ainda não existe, mas os fronts já são escritos pra recebê-lo sem mexer nos componentes:
+
+- Nenhum texto solto no JSX, nem `aria-label`. Cada seção (ou página) tem uma constante no topo com todos os textos dela; o JSX só lê dessa constante. A constante fica no próprio arquivo e não é exportada.
+- Texto com valor dentro vira função (`` stepLabel: (number) => `Passo ${number}` ``), não concatenação no JSX: a ordem das palavras muda de idioma pra idioma.
+- O idioma vem de `src/config/locale.ts`; `<html lang>`, Open Graph e `Intl` (preço, data) leem dali, nunca de um `'pt-BR'` escrito na mão.
+- Quando o i18n entrar, cada constante vira o bloco daquela seção no arquivo de mensagens do idioma.
 
 ## Dependências
 
@@ -59,8 +71,9 @@ O que é público e o que pode ser segredo (token, senha, chave):
 Ao criar uma variável nova:
 
 1. Adicionar no `.env.example` do app.
-2. Se o front usa no build, adicionar no `turbo.json` (`env`, ou `passThroughEnv` se for segredo), senão o Turborepo não repassa.
-3. Avisar que o valor precisa ser configurado em dev e produção (Railway ou GitHub).
+2. Se for obrigatória, adicionar no schema do zod em `src/config/env.ts` do app (a landing já tem): sem ela o `next dev`/`next build` nem sobe. Se o build roda no CI, passar um valor de exemplo no `ci.yml`.
+3. Se o front usa no build, adicionar no `turbo.json` (`env`, ou `passThroughEnv` se for segredo), senão o Turborepo não repassa.
+4. Avisar que o valor precisa ser configurado em dev e produção (Railway ou GitHub).
 
 ## Git e entrega
 
