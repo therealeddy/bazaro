@@ -83,13 +83,20 @@ Ao criar uma variável:
 
 ## Git workflow
 
-O projeto segue o Gitflow. `main` é produção e `develop` é o ambiente de dev; as duas só mudam por PR, com o check `ci` passando e a branch atualizada com a base.
+O projeto segue o Gitflow, com dois ambientes e duas branches fixas:
 
-Quem roda os comandos git é o usuário. O Claude não commita, não dá push e não abre PR: as skills `/branch` e `/pr` decidem o nome, escrevem os textos e entregam os comandos prontos.
+| Branch    | Ambiente | Publica em                                        |
+| --------- | -------- | ------------------------------------------------- |
+| `develop` | dev      | domínio de dev, automaticamente a cada merge      |
+| `main`    | produção | domínio principal, depois de uma aprovação manual |
 
-### Branches
+Nenhuma das duas recebe commit direto: tudo entra por pull request, e o GitHub só libera o merge com o check `ci` passando e a branch atualizada com a base.
 
-| Tipo        | Quando                                                | Sai de    | Volta pra          |
+### Tipos de branch
+
+Todo trabalho acontece numa branch própria, que sai de uma das duas fixas e volta pra ela por PR:
+
+| Tipo        | Pra quê                                               | Sai de    | Volta pra          |
 | ----------- | ----------------------------------------------------- | --------- | ------------------ |
 | `feature/*` | funcionalidade nova                                   | `develop` | `develop`          |
 | `fix/*`     | correção de algo que ainda não está em produção       | `develop` | `develop`          |
@@ -98,25 +105,34 @@ Quem roda os comandos git é o usuário. O Claude não commita, não dá push e 
 | `release/*` | levar o que está na `develop` pra produção            | `develop` | `main`             |
 | `hotfix/*`  | correção urgente de um bug que já está em produção    | `main`    | `main` e `develop` |
 
-`feature`, `fix`, `chore` e `ci` têm nome curto em inglês e kebab-case (`feature/store-signup`). `release` e `hotfix` têm a versão no nome (`release/0.3.0`, `hotfix/0.3.1`), seguindo semver a partir da última tag: algum `feat` desde a tag sobe o minor; só correções sobem o patch.
+As branches de trabalho têm nome curto em inglês e kebab-case (`feature/store-signup`). `release` e `hotfix` levam a versão no nome (`release/0.3.0`, `hotfix/0.3.1`).
 
-### Do trabalho ao deploy
+### Versões
 
-1. **Começar**: `/branch` sugere o nome e passa os comandos pra criar a branch a partir da base certa.
-2. **Commitar**: mensagens em Conventional Commits (`tipo: descrição`, em inglês). O commitlint, no hook `commit-msg` do Husky, recusa o que estiver fora do padrão, e o lint-staged formata os arquivos no `pre-commit`.
-3. **Abrir o PR**: `/pr` escreve o título (Conventional Commits) e a descrição em português seguindo o template, sugere os commits e passa os comandos de push e `gh pr create`.
-4. **Revisar**: no PR rodam o `ci` (format, lint, typecheck, test e build) e o `Claude review`, que segue `.claude/agents/reviewer.md`.
-5. **Mergear**: merge na `develop` publica em dev automaticamente pelo `cd.yml`.
+Cada release publicada ganha uma tag `vX.Y.Z` na `main`, em semver. A próxima versão sai dos commits desde a última tag: se entrou algum `feat`, sobe o minor (`0.2.1` → `0.3.0`); se só entraram correções e manutenção, sobe o patch (`0.3.0` → `0.3.1`). Um hotfix sempre sobe o patch.
 
-### Release
+### Commits
 
-1. `/branch` pra criar `release/x.y.z` a partir da `develop`.
-2. `/pr` pra abrir o PR pra `main`. Como a `main` guarda o commit de merge da release anterior, o PR costuma aparecer desatualizado: é só clicar em "Update branch" no GitHub (nenhum arquivo muda).
-3. Depois do merge, o deploy de produção espera uma aprovação manual no environment `production` do GitHub Actions.
-4. Criar a tag da versão na `main` (`git tag vx.y.z` e `git push origin vx.y.z`).
+As mensagens seguem o Conventional Commits, em inglês (`feat: add store signup`). Dois hooks do Husky rodam a cada commit: o lint-staged formata os arquivos alterados no `pre-commit`, e o commitlint recusa a mensagem fora do padrão no `commit-msg`. Cada commit trata de um assunto só.
 
-### Hotfix
+### Do desenvolvimento ao ambiente de dev
 
-1. `/branch` pra criar `hotfix/x.y.z` a partir da `main`.
-2. PR pra `main`, aprovação do deploy e tag, igual à release.
-3. Segundo PR da mesma branch pra `develop`, pra correção não se perder na próxima release.
+1. Uma branch de trabalho sai da `develop` atualizada.
+2. O trabalho é commitado nela e, quando fica pronto, vai pro GitHub com um PR pra `develop`. O título do PR segue o Conventional Commits; a descrição, em português, segue o `.github/pull_request_template.md`.
+3. No PR rodam dois workflows:
+   - `ci`: prettier, lint, typecheck, testes e build dos pacotes afetados. É obrigatório pro merge.
+   - `Claude review`: revisa o diff seguindo `.claude/agents/reviewer.md` e comenta no PR.
+4. Com o `ci` verde, o PR é mergeado. O merge na `develop` dispara o `cd.yml`, que publica a API no Railway e os fronts na Vercel no ambiente de dev.
+
+### Da `develop` pra produção (release)
+
+1. Uma `release/x.y.z` sai da `develop` com tudo o que vai pra produção.
+2. Ela abre um PR pra `main`. Como a `main` guarda o commit de merge da release anterior, que a `develop` não tem, o PR aparece desatualizado; o botão "Update branch" do GitHub traz esse commit sem mudar nenhum arquivo, e o `ci` roda de novo.
+3. O merge na `main` dispara o `cd.yml` em produção, que espera uma aprovação manual no environment `production` do GitHub Actions antes de publicar.
+4. Com produção no ar, a versão ganha a tag `vx.y.z` na `main`.
+
+### Correção urgente em produção (hotfix)
+
+1. Uma `hotfix/x.y.z` sai da `main`, porque a correção precisa partir do que está em produção.
+2. Ela vai pra `main` por PR, passa pela mesma aprovação de deploy e ganha a tag, como uma release.
+3. Depois, a mesma branch abre um segundo PR pra `develop`, pra correção não se perder na próxima release.
