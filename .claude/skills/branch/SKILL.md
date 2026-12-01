@@ -1,16 +1,16 @@
 ---
 name: branch
-description: Sugere o nome da branch a partir da descrição do trabalho, seguindo o Gitflow do projeto, e cria a branch a partir da base certa depois que o usuário aprovar.
+description: Sugere o nome e a base de uma branch nova seguindo o Gitflow do projeto e mostra os comandos pra criá-la. Usar quando o usuário vai começar um trabalho novo, pedir uma branch ou quiser abrir uma release ou um hotfix.
 argument-hint: <o que você quer fazer>
-disable-model-invocation: true
-allowed-tools: Bash(git status:*), Bash(git branch:*), Bash(git fetch:*), Bash(git tag --list:*), Bash(git log:*), Bash(git switch:*), Bash(git pull:*)
 ---
 
 # Criar branch
 
 O que o usuário quer fazer: $ARGUMENTS
 
-Se a descrição estiver vazia, pergunte o que ele quer fazer e pare.
+Se a descrição estiver vazia e a conversa não deixar claro o que ele vai fazer, pergunte e pare.
+
+Esta skill não cria nada: ela decide o nome e a base e entrega os comandos pro usuário rodar. Pode ler o repositório pra decidir (`git status`, `git branch`, `git fetch`, `git tag`, `git log`), mas nunca rode comando que mude branch, arquivo ou histórico.
 
 ## 1. Escolher o tipo, a base e o nome
 
@@ -29,18 +29,17 @@ Se a descrição estiver vazia, pergunte o que ele quer fazer e pare.
   - `hotfix`: sobe o patch da maior tag.
 - Se ficar em dúvida entre dois tipos (ex.: `fix` ou `hotfix`), pergunte em vez de chutar.
 
-## 2. Mostrar e esperar aprovação
+## 2. Mostrar a sugestão e os comandos
 
-Mostre o nome, a base e, em uma linha, por que esse tipo. Rode `git status --short`: se houver mudanças não commitadas, diga que elas vão junto pra branch nova. Espere o usuário aprovar ou sugerir outro nome. Não crie nada antes disso.
+Mostre o nome, a base e, em uma linha, por que esse tipo. Rode `git status --short`: se houver mudanças não commitadas, avise que elas vão junto pra branch nova (ou que é melhor commitá-las ou guardá-las antes).
 
-## 3. Criar a branch
+Em seguida, passe os comandos pro usuário rodar, num bloco só:
 
-Depois da aprovação:
+```
+git fetch origin
+git switch <base>
+git pull --ff-only
+git switch -c <nome>
+```
 
-1. `git fetch origin`
-2. `git switch <base>` e `git pull --ff-only`
-3. `git switch -c <nome>`
-
-Se algum passo der erro, pare e avise o usuário com a mensagem do erro. Não tente contornar nem force nada. No fim, confirme a branch atual com `git branch --show-current`.
-
-Não dê push: a branch vai pro remoto quando o PR for aberto (`/pr`).
+Termine dizendo que a branch vai pro remoto quando o PR for aberto (`/pr`). Se o usuário quiser outro nome, ajuste e mostre os comandos de novo.
