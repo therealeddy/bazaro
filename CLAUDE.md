@@ -28,6 +28,10 @@ Monorepo com pnpm workspaces e Turborepo, Node 24 e TypeScript em tudo.
 - Utilitários em `src/utils/` e o tema em `src/theme/theme.css` (tokens de cor, fonte e o estilo base comum a todos os apps).
 - Componente não tem texto escrito dentro dele: o texto vem por prop, do app que usa o componente. Assim cada app passa o texto no seu idioma.
 
+### `packages/monitoring`
+
+- Erros vão pro Sentry por este pacote. Nunca importar `@sentry/*` direto num app; o que faltar entra no pacote.
+
 ## Comandos
 
 Todos rodam da raiz.
@@ -49,15 +53,15 @@ Antes de dizer que uma mudança está pronta, rodar `pnpm prettier`, `pnpm lint`
 ## Código
 
 - Tudo em inglês: código, nomes de arquivos e pastas, commits. Só este arquivo e as descrições de PR são em português.
-- Sem comentários no código: nomes claros e arquivos bem organizados explicam o que for preciso.
+- Clean code: o código é escrito pra outro dev abrir e entender sem ajuda. Nomes que dizem o que a coisa é ou faz, funções e componentes pequenos com uma responsabilidade só, nada duplicado e cada arquivo organizado do mesmo jeito que os vizinhos.
+- Sem comentários no código: se algo precisa de comentário pra ser entendido, o código é que precisa melhorar.
 - Pasta que agrupa vários módulos (componentes, utilitários, seções…) tem um `index.ts` que exporta o que tem dentro, e quem usa importa da pasta.
 - O estilo é do Prettier e do ESLint; não brigar com eles.
-- Erros vão pro Sentry pelo `@bazaro/monitoring`. Nunca importar `@sentry/*` direto num app; o que faltar entra no pacote.
 
 ## Dependências
 
+- Instalar no pacote que usa, não na raiz: `pnpm add <pacote> --filter @bazaro/<app>`. A raiz só tem as ferramentas do monorepo.
 - Versão usada por mais de um pacote, ou que precisa andar junto com outra, vai no `catalog` do `pnpm-workspace.yaml` e é referenciada como `"catalog:"`.
-- Nunca adicionar exceção no `minimumReleaseAge` do pnpm; se a versão é nova demais, usar uma anterior.
 - Código que roda em produção vai em `packages/shared` ou `packages/monitoring`, nunca em `packages/config`.
 
 ## Variáveis de ambiente
