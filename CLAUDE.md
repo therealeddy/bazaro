@@ -71,14 +71,14 @@ Cada app tem um `.env` só pro ambiente local (pode ser lido e editado, nunca va
 O que pode ser segredo:
 
 - **Next**: sem prefixo só existe no servidor e pode ser segredo; com `NEXT_PUBLIC_` vai pro navegador e é pública.
-- **Vite (dashboard)**: só as `VITE_` chegam no código, e todas são públicas.
+- **Vite (dashboard)**: não tem servidor, todo o código vai pro navegador. Só as variáveis `VITE_` chegam no código, e qualquer pessoa consegue ver o valor delas; nunca coloque segredo numa `VITE_`.
 - **API**: tudo roda no servidor, pode ser segredo.
 
 Ao criar uma variável:
 
 1. Adicionar no `.env.example` do app.
-2. Se for obrigatória, adicionar no schema do zod em `src/config/env.ts` (sem ela o app não sobe) e passar um valor de exemplo no `ci.yml` se o build roda no CI.
-3. Se o front usa no build, adicionar no `turbo.json` (`env`, ou `passThroughEnv` se for segredo).
+2. Se for obrigatória, adicionar no schema do zod em `src/config/env.ts` (sem ela o app não sobe). Como o CI faz o build sem `.env`, colocar também um valor de exemplo no `env` do passo de build do `ci.yml`.
+3. Se o front usa a variável no build, adicionar no `turbo.json`, senão o Turborepo não repassa: em `env` se ela muda o resultado do build (como as `NEXT_PUBLIC_`), em `passThroughEnv` se for segredo.
 4. Avisar que o valor precisa ser configurado em dev e produção.
 
 ## Git workflow
