@@ -1,7 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import * as prettier from 'prettier';
 
-// Claude Code sends the tool call as JSON on stdin; formats the file it just edited.
 let input = '';
 for await (const chunk of process.stdin) input += chunk;
 
