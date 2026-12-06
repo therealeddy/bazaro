@@ -1,26 +1,26 @@
 import { describe, expect, it } from 'vitest';
 
-import { getInitials } from '../../src/utils/get-initials';
+import { getInitials } from '../../src/utils';
 
 describe('getInitials', () => {
   it('returns the first letter of the first and last names', () => {
-    expect(getInitials('Eduardo Fonseca')).toBe('EF');
+    expect(getInitials('Lorem Ipsum')).toBe('LI');
   });
 
   it('ignores middle names', () => {
-    expect(getInitials('Eduardo Mauricio Fonseca')).toBe('EF');
+    expect(getInitials('Lorem Dolor Ipsum')).toBe('LI');
   });
 
   it('returns a single letter for a single name', () => {
-    expect(getInitials('Eduardo')).toBe('E');
+    expect(getInitials('Lorem')).toBe('L');
   });
 
   it('uppercases the initials', () => {
-    expect(getInitials('ana souza')).toBe('AS');
+    expect(getInitials('lorem ipsum')).toBe('LI');
   });
 
   it('ignores extra spaces', () => {
-    expect(getInitials('  Ana   Souza  ')).toBe('AS');
+    expect(getInitials('  Lorem   Ipsum  ')).toBe('LI');
   });
 
   it('returns an empty string for an empty name', () => {
