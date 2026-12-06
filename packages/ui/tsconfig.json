@@ -1,4 +1,4 @@
 {
   "extends": "@bazaro/config/tsconfig/react.json",
-  "include": ["src"]
+  "include": ["src", "tests", "vitest.config.ts", "vitest.setup.ts"]
 }
