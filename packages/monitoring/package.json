@@ -28,9 +28,9 @@
       "types": "./dist/next/config.d.ts",
       "default": "./dist/next/config.js"
     },
-    "./next/global-error": {
-      "types": "./dist/next/global-error.d.ts",
-      "default": "./dist/next/global-error.js"
+    "./next/error": {
+      "types": "./dist/next/error.d.ts",
+      "default": "./dist/next/error.js"
     }
   },
   "scripts": {
