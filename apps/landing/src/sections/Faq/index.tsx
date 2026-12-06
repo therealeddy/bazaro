@@ -1,4 +1,5 @@
 import { MessageCircleQuestion } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import {
   Accordion,
@@ -9,8 +10,16 @@ import {
 } from '@bazaro/ui';
 
 import { AnimatedSection, IconBadge, SectionHeading } from '../../components';
+import type { Messages } from '../../i18n';
 import { delay } from '../../utils';
-import { content } from './content';
+
+const QUESTIONS: (keyof Messages['Faq']['items'])[] = [
+  'freeStart',
+  'productTypes',
+  'payouts',
+  'customerAccounts',
+  'changePlan',
+];
 
 const TIMING = {
   heading: 100,
@@ -18,6 +27,8 @@ const TIMING = {
 };
 
 export function Faq() {
+  const t = useTranslations('Faq');
+
   return (
     <AnimatedSection id="duvidas" className="scroll-mt-16 border-y border-line bg-surface py-24">
       <Container className="grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16">
@@ -30,22 +41,22 @@ export function Faq() {
             />
           </span>
           <SectionHeading
-            title={content.title}
+            title={t('title')}
             className="in-view:motion-safe:animate-fade-up"
             style={delay(TIMING.heading)}
           />
         </div>
         <Accordion type="single" collapsible>
-          {content.items.map((item, index) => (
+          {QUESTIONS.map((id, index) => (
             <AccordionItem
-              key={item.question}
-              value={item.question}
+              key={id}
+              value={id}
               className="in-view:motion-safe:animate-fade-up"
               style={delay(TIMING.questions.start + index * TIMING.questions.step)}
             >
-              <AccordionTrigger>{item.question}</AccordionTrigger>
+              <AccordionTrigger>{t(`items.${id}.question`)}</AccordionTrigger>
               <AccordionContent className="overflow-hidden pb-0 data-[state=closed]:motion-safe:animate-accordion-up data-[state=open]:motion-safe:animate-accordion-down">
-                <p className="pb-6">{item.answer}</p>
+                <p className="pb-6">{t(`items.${id}.answer`)}</p>
               </AccordionContent>
             </AccordionItem>
           ))}

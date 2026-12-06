@@ -1,8 +1,7 @@
 'use client';
 
 import { useReportError } from '@bazaro/monitoring/next/error';
-
-import { locale } from '../config/locale';
+import { defaultLocale } from '@bazaro/shared';
 
 const globalError = {
   title: 'Algo deu errado',
@@ -12,7 +11,7 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
   useReportError(error);
 
   return (
-    <html lang={locale}>
+    <html lang={defaultLocale}>
       <body>
         <h1>{globalError.title}</h1>
       </body>

@@ -1,17 +1,22 @@
-import { locale } from '../../config';
-import { content } from './content';
+import { useLocale, useTranslations } from 'next-intl';
 
-const currency = new Intl.NumberFormat(locale, {
-  style: 'currency',
-  currency: content.currency,
-  maximumFractionDigits: 0,
-});
+const PRICE_CURRENCY = 'BRL';
 
-function splitAroundAmount(price: number) {
-  const parts = currency.formatToParts(price);
+function formatPrice(locale: string, price: number) {
+  const formatter = new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: PRICE_CURRENCY,
+    maximumFractionDigits: 0,
+  });
+  const parts = formatter.formatToParts(price);
   const amountIndex = parts.findIndex((part) => part.type === 'integer');
   const join = (slice: Intl.NumberFormatPart[]) => slice.map((part) => part.value).join('');
-  return { before: join(parts.slice(0, amountIndex)), after: join(parts.slice(amountIndex + 1)) };
+
+  return {
+    full: formatter.format(price),
+    before: join(parts.slice(0, amountIndex)),
+    after: join(parts.slice(amountIndex + 1)),
+  };
 }
 
 function CountUp({ to, start }: { to: number; start: number }) {
@@ -19,19 +24,20 @@ function CountUp({ to, start }: { to: number; start: number }) {
 }
 
 export function Price({ value, start }: { value: number; start: number }) {
-  const { before, after } = splitAroundAmount(value);
+  const t = useTranslations('Pricing');
+  const { full, before, after } = formatPrice(useLocale(), value);
 
   return (
     <p className="flex items-baseline gap-1">
       <span className="text-5xl font-bold tracking-[-0.04em] tabular-nums">
-        <span className="sr-only">{currency.format(value)}</span>
+        <span className="sr-only">{full}</span>
         <span aria-hidden>
           {before}
           <CountUp to={value} start={start} />
           {after}
         </span>
       </span>
-      <span className="text-muted">{content.perMonth}</span>
+      <span className="text-muted">{t('perMonth')}</span>
     </p>
   );
 }

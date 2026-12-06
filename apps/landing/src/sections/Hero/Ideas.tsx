@@ -8,13 +8,18 @@ import {
   Sheet,
   SlidersHorizontal,
 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { cn } from '@bazaro/ui';
 
+import type { Messages } from '../../i18n';
 import { delay, hoverLift, type Tone, tones } from '../../utils';
-import { content, type Idea } from './content';
 
-const ideaIcons: Record<Idea['id'], { icon: LucideIcon; tone: Tone }> = {
+type IdeaId = keyof Messages['Hero']['ideas']['items'];
+
+const IDEAS: IdeaId[] = ['ebooks', 'executables', 'templates', 'presets', 'sounds', 'spreadsheets'];
+
+const ideaIcons: Record<IdeaId, { icon: LucideIcon; tone: Tone }> = {
   ebooks: { icon: BookOpen, tone: 'info' },
   executables: { icon: AppWindow, tone: 'primary' },
   templates: { icon: LayoutTemplate, tone: 'success' },
@@ -33,7 +38,7 @@ const chip = cn(
 const ideaDelay = (position: number) => delay(TIMING.start + position * TIMING.step);
 
 export function Ideas() {
-  const { title, items, more } = content.ideas;
+  const t = useTranslations('Hero.ideas');
 
   return (
     <div className="mt-20 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:gap-8">
@@ -41,28 +46,28 @@ export function Ideas() {
         className="shrink-0 text-sm text-muted in-view:motion-safe:animate-fade-up"
         style={ideaDelay(0)}
       >
-        {title}
+        {t('title')}
       </p>
       <ul className="flex flex-wrap gap-2">
-        {items.map((idea, index) => {
-          const { icon: Icon, tone } = ideaIcons[idea.id];
+        {IDEAS.map((id, index) => {
+          const { icon: Icon, tone } = ideaIcons[id];
           return (
             <li
-              key={idea.id}
+              key={id}
               className={cn(chip, 'border-line bg-surface')}
               style={ideaDelay(index + 1)}
             >
               <Icon aria-hidden className={cn('size-4', tones[tone].text)} />
-              {idea.label}
+              {t(`items.${id}`)}
             </li>
           );
         })}
         <li
           className={cn(chip, 'border-dashed border-line text-muted')}
-          style={ideaDelay(items.length + 1)}
+          style={ideaDelay(IDEAS.length + 1)}
         >
           <Plus aria-hidden className="size-4" />
-          {more}
+          {t('more')}
         </li>
       </ul>
     </div>

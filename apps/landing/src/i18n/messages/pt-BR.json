@@ -1,0 +1,218 @@
+{
+  "Site": {
+    "title": "{appName}: sua loja de produtos digitais",
+    "titleTemplate": "%s · {appName}",
+    "description": "Monte sua loja em minutos e venda qualquer produto digital. Pagamentos, downloads e contas dos clientes ficam por nossa conta."
+  },
+  "Header": {
+    "cta": "Criar minha loja",
+    "homeLabel": "{appName}, início",
+    "navLabel": "Seções",
+    "themeToggleLabel": "Alternar tema claro e escuro",
+    "nav": {
+      "howItWorks": "Como funciona",
+      "features": "Recursos",
+      "pricing": "Planos",
+      "faq": "Dúvidas"
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Idioma",
+    "locales": {
+      "pt-BR": "Português",
+      "en-US": "Inglês"
+    }
+  },
+  "Hero": {
+    "title": "Venda o que você cria.",
+    "primaryCta": "Criar minha loja",
+    "secondaryCta": "Ver planos",
+    "perks": {
+      "freeStart": "Comece grátis",
+      "noCard": "Sem cartão de crédito"
+    },
+    "products": {
+      "program": {
+        "title": "Trapaça",
+        "type": "Programa (.exe)",
+        "price": "R$ 49,90",
+        "sales": "+12 vendas hoje"
+      },
+      "ebook": {
+        "title": "Ebook completo",
+        "type": "Ebook",
+        "price": "R$ 29,90",
+        "sales": "+8 vendas hoje"
+      },
+      "presets": {
+        "title": "Pack de presets",
+        "type": "Presets",
+        "price": "US$ 15.00",
+        "sales": "+5 vendas hoje"
+      },
+      "spreadsheet": {
+        "title": "Planilha pronta",
+        "type": "Planilha",
+        "price": "R$ 19,90",
+        "sales": "+21 vendas hoje"
+      }
+    },
+    "ideas": {
+      "title": "Ideias pra sua loja",
+      "more": "E muito mais",
+      "items": {
+        "ebooks": "Ebooks",
+        "executables": "Executáveis",
+        "templates": "Templates",
+        "presets": "Presets",
+        "sounds": "Sons",
+        "spreadsheets": "Planilhas"
+      }
+    }
+  },
+  "HowItWorks": {
+    "title": "Do zero às primeiras vendas em três passos",
+    "stepLabel": "Passo {number}",
+    "steps": {
+      "createStore": {
+        "title": "Crie sua loja",
+        "description": "Escolha um nome e sua loja fica pronta na hora."
+      },
+      "addProducts": {
+        "title": "Cadastre seus produtos",
+        "description": "Suba os arquivos, defina o preço e ajuste o resto do seu jeito."
+      },
+      "sell": {
+        "title": "Venda e receba",
+        "description": "O cliente paga, recebe o acesso na mesma hora e o dinheiro cai direto na sua conta."
+      }
+    }
+  },
+  "Features": {
+    "title": "Tudo o que sua loja precisa, sem dor de cabeça",
+    "items": {
+      "storeLink": {
+        "title": "Link da sua loja",
+        "description": "Sua loja ganha um link só dela, com o nome que você escolher."
+      },
+      "payment": {
+        "title": "Pagamento seguro",
+        "description": "O dinheiro das vendas cai direto na sua conta, com pagamento protegido do início ao fim."
+      },
+      "delivery": {
+        "title": "Entrega automática",
+        "description": "O download é liberado só pra quem comprou, logo depois do pagamento."
+      },
+      "customers": {
+        "title": "Clientes da sua loja",
+        "description": "Quem compra cria conta na sua loja e encontra tudo o que já comprou."
+      },
+      "stock": {
+        "title": "Estoque opcional",
+        "description": "Quer uma edição limitada? Defina quantas unidades vender. Se não, venda à vontade."
+      },
+      "currency": {
+        "title": "Brasil e EUA",
+        "description": "Venda em real ou em dólar, pra clientes dos dois países."
+      }
+    },
+    "storeName": "sualoja",
+    "purchases": {
+      "title": "Minhas compras",
+      "download": "Baixar",
+      "items": {
+        "ebook": "Ebook completo",
+        "spreadsheet": "Planilha pronta"
+      }
+    },
+    "stock": {
+      "product": "Key vitalícia",
+      "remaining": "{count} restantes"
+    },
+    "currency": {
+      "real": "R$ 49,90",
+      "dollar": "US$ 9.90"
+    }
+  },
+  "Pricing": {
+    "title": "Um plano pra cada fase da sua loja",
+    "subtitle": "Troque de plano quando quiser.",
+    "perMonth": "/mês",
+    "highlightLabel": "Mais escolhido",
+    "plans": {
+      "free": {
+        "name": "Grátis",
+        "description": "Pra testar a ideia e fazer as primeiras vendas.",
+        "cta": "Começar grátis"
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Pra quem já vende e quer crescer.",
+        "cta": "Assinar o Pro"
+      },
+      "business": {
+        "name": "Business",
+        "description": "Pra catálogos grandes e operação séria.",
+        "cta": "Assinar o Business"
+      }
+    },
+    "features": {
+      "upTo3Products": "Até 3 produtos",
+      "everythingInFree": "Tudo do Grátis",
+      "upTo30Products": "Até 30 produtos",
+      "stockPerProduct": "Estoque por produto",
+      "everythingInPro": "Tudo do Pro",
+      "unlimitedProducts": "Produtos ilimitados",
+      "realAndDollar": "Venda em real e dólar"
+    },
+    "included": {
+      "title": "Todos os planos incluem",
+      "items": {
+        "storeLink": "Link da loja",
+        "payment": "Pagamento",
+        "delivery": "Entrega automática",
+        "customerAccounts": "Conta dos clientes"
+      }
+    }
+  },
+  "Faq": {
+    "title": "Perguntas frequentes",
+    "items": {
+      "freeStart": {
+        "question": "Posso começar sem pagar nada?",
+        "answer": "Sim. No plano Grátis você cria a loja, cadastra até 3 produtos e já pode vender. Quando precisar de mais, é só trocar de plano."
+      },
+      "productTypes": {
+        "question": "Que tipo de produto posso vender?",
+        "answer": "Qualquer produto digital: ebooks, executáveis, cursos, templates, presets, sons, planilhas e por aí vai."
+      },
+      "payouts": {
+        "question": "Como eu recebo o dinheiro das vendas?",
+        "answer": "Por enquanto, os pagamentos passam pelo Stripe e caem direto na sua conta. Em breve você vai poder escolher como quer receber, conectando outras formas de pagamento."
+      },
+      "customerAccounts": {
+        "question": "Meus clientes precisam criar uma conta?",
+        "answer": "Sim, uma conta na sua loja. É assim que eles acessam o que compraram sempre que quiserem."
+      },
+      "changePlan": {
+        "question": "Posso trocar de plano depois?",
+        "answer": "Pode, a qualquer momento, pra cima ou pra baixo."
+      }
+    }
+  },
+  "FinalCta": {
+    "title": "Sua loja pode estar no ar ainda hoje.",
+    "note": "Comece grátis. Sem cartão de crédito.",
+    "cta": "Criar minha loja grátis"
+  },
+  "Footer": {
+    "tagline": "Feito pra quem cria.",
+    "copyright": "© {year} {appName}"
+  },
+  "NotFound": {
+    "metaTitle": "Página não encontrada",
+    "title": "Essa página não existe",
+    "description": "O link pode estar errado ou a página mudou de lugar.",
+    "cta": "Voltar pro início"
+  }
+}

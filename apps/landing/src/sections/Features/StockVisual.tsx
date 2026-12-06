@@ -1,8 +1,8 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
-import { content } from './content';
 import { panel } from './styles';
 
 const STOCK = { levels: [7, 5, 3, 2, 8, 6], max: 10 };
@@ -10,6 +10,7 @@ const STOCK = { levels: [7, 5, 3, 2, 8, 6], max: 10 };
 const STEP_MS = 1800;
 
 export function StockVisual() {
+  const t = useTranslations('Features.stock');
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -22,12 +23,12 @@ export function StockVisual() {
   }, []);
 
   const count = STOCK.levels[index] ?? STOCK.max;
-  const label = content.stock.remaining(count);
+  const label = t('remaining', { count });
 
   return (
     <div className={panel}>
       <div className="flex items-baseline justify-between text-sm">
-        <span className="font-semibold">{content.stock.product}</span>
+        <span className="font-semibold">{t('product')}</span>
         <span key={label} className="font-medium text-warning motion-safe:animate-pop">
           {label}
         </span>

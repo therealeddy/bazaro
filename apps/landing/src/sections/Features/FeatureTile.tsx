@@ -7,17 +7,20 @@ import {
   ShieldCheck,
   UserRound,
 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import type { ComponentType } from 'react';
 
 import { cn } from '@bazaro/ui';
 
 import { IconBadge } from '../../components';
+import type { Messages } from '../../i18n';
 import { delay, hoverLift, type Tone } from '../../utils';
-import type { Feature } from './content';
 import { CurrencyVisual } from './CurrencyVisual';
 import { PurchasesVisual } from './PurchasesVisual';
 import { StockVisual } from './StockVisual';
 import { UrlVisual } from './UrlVisual';
+
+type FeatureId = keyof Messages['Features']['items'];
 
 type Tile = {
   icon: LucideIcon;
@@ -26,7 +29,16 @@ type Tile = {
   Visual?: ComponentType<{ start: number }>;
 };
 
-const tiles: Record<Feature['id'], Tile> = {
+export const FEATURES: FeatureId[] = [
+  'storeLink',
+  'payment',
+  'delivery',
+  'customers',
+  'stock',
+  'currency',
+];
+
+const tiles: Record<FeatureId, Tile> = {
   storeLink: { icon: Globe, tone: 'info', wide: true, Visual: UrlVisual },
   payment: { icon: ShieldCheck, tone: 'success' },
   delivery: { icon: Download, tone: 'warning' },
@@ -41,8 +53,9 @@ const TIMING = {
   visual: 400,
 };
 
-export function FeatureTile({ feature, index }: { feature: Feature; index: number }) {
-  const { icon, tone, wide, Visual } = tiles[feature.id];
+export function FeatureTile({ id, index }: { id: FeatureId; index: number }) {
+  const t = useTranslations('Features.items');
+  const { icon, tone, wide, Visual } = tiles[id];
   const start = TIMING.tiles.start + index * TIMING.tiles.step;
   const wideWithVisual = wide && Visual;
 
@@ -63,8 +76,8 @@ export function FeatureTile({ feature, index }: { feature: Feature; index: numbe
           className="mb-5 in-view:motion-safe:animate-pop"
           style={delay(start + TIMING.icon)}
         />
-        <h3 className="text-lg font-semibold tracking-tight">{feature.title}</h3>
-        <p className="mt-2 leading-relaxed text-muted">{feature.description}</p>
+        <h3 className="text-lg font-semibold tracking-tight">{t(`${id}.title`)}</h3>
+        <p className="mt-2 leading-relaxed text-muted">{t(`${id}.description`)}</p>
       </div>
       {Visual && (
         <div className={cn(wide && 'lg:w-[48%]')}>

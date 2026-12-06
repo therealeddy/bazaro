@@ -6,13 +6,18 @@ import {
   SlidersHorizontal,
   TrendingUp,
 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { cn } from '@bazaro/ui';
 
+import type { Messages } from '../../i18n';
 import { delay, hoverLift } from '../../utils';
-import type { Product } from './content';
 
-const covers: Record<Product['id'], { icon: LucideIcon; gradient: string }> = {
+type ProductId = keyof Messages['Hero']['products'];
+
+export const PRODUCTS: ProductId[] = ['program', 'ebook', 'presets', 'spreadsheet'];
+
+const covers: Record<ProductId, { icon: LucideIcon; gradient: string }> = {
   program: { icon: AppWindow, gradient: 'from-[#5b8cff] to-[#1d3f8f]' },
   ebook: { icon: BookOpen, gradient: 'from-[#fbbf24] to-[#fb7185]' },
   presets: { icon: SlidersHorizontal, gradient: 'from-[#fb7185] to-[#f97316]' },
@@ -25,8 +30,9 @@ const TIMING = {
   float: 1500,
 };
 
-export function ProductCard({ product, index }: { product: Product; index: number }) {
-  const { icon: Icon, gradient } = covers[product.id];
+export function ProductCard({ id, index }: { id: ProductId; index: number }) {
+  const t = useTranslations('Hero.products');
+  const { icon: Icon, gradient } = covers[id];
   const start = TIMING.cards.start + index * TIMING.cards.step;
 
   return (
@@ -53,17 +59,17 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           <Icon className="size-6" strokeWidth={1.75} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold">{product.title}</p>
-          <p className="text-sm text-muted">{product.type}</p>
+          <p className="truncate font-semibold">{t(`${id}.title`)}</p>
+          <p className="text-sm text-muted">{t(`${id}.type`)}</p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="font-bold tabular-nums">{product.price}</p>
+          <p className="font-bold tabular-nums">{t(`${id}.price`)}</p>
           <p
             className="flex origin-right items-center justify-end gap-1 text-xs font-medium text-success in-view:motion-safe:animate-pop"
             style={delay(start + TIMING.sales)}
           >
             <TrendingUp className="size-3.5" />
-            {product.sales}
+            {t(`${id}.sales`)}
           </p>
         </div>
       </div>

@@ -1,9 +1,10 @@
+import { useTranslations } from 'next-intl';
+
 import { Button, Container, LogoMark } from '@bazaro/ui';
 
 import { AnimatedSection, SectionHeading } from '../../components';
 import { env } from '../../config';
 import { delay } from '../../utils';
-import { content } from './content';
 
 const TIMING = {
   title: 150,
@@ -12,6 +13,8 @@ const TIMING = {
 };
 
 export function FinalCta() {
+  const t = useTranslations('FinalCta');
+
   return (
     <AnimatedSection className="py-24">
       <Container>
@@ -22,7 +25,7 @@ export function FinalCta() {
           />
           <div className="relative flex max-w-xl flex-col items-start gap-6">
             <SectionHeading
-              title={content.title}
+              title={t('title')}
               className="in-view:motion-safe:animate-fade-up"
               style={delay(TIMING.title)}
             />
@@ -30,7 +33,7 @@ export function FinalCta() {
               className="text-lg opacity-80 in-view:motion-safe:animate-fade-up"
               style={delay(TIMING.note)}
             >
-              {content.note}
+              {t('note')}
             </p>
             <Button
               asChild
@@ -38,7 +41,7 @@ export function FinalCta() {
               className="bg-primary-fg text-primary hover:brightness-95 in-view:motion-safe:animate-pop"
               style={delay(TIMING.cta)}
             >
-              <a href={env.NEXT_PUBLIC_DASHBOARD_URL}>{content.cta}</a>
+              <a href={env.NEXT_PUBLIC_DASHBOARD_URL}>{t('cta')}</a>
             </Button>
           </div>
         </div>

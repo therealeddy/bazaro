@@ -1,10 +1,11 @@
 import { ImageResponse } from 'next/og';
 
+import { APP_NAME } from '@bazaro/shared';
 import { LogoMark } from '@bazaro/ui';
 
-import { brandColors, site } from '../config';
+import { brandColors } from '../config';
 
-export const alt = site.title;
+export const alt = APP_NAME;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
