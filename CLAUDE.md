@@ -77,7 +77,7 @@ Antes de dizer que uma mudança está pronta, rodar `pnpm prettier`, `pnpm lint`
 ## Dependências
 
 - Instalar no pacote que usa, não na raiz: `pnpm add <pacote> --filter @bazaro/<app>`. A raiz só tem as ferramentas do monorepo.
-- Versão usada por mais de um pacote, ou que precisa andar junto com outra, vai no `catalog` do `pnpm-workspace.yaml` e é referenciada como `"catalog:"`.
+- Dependência usada por mais de um app ou pacote do monorepo vai no `catalog` do `pnpm-workspace.yaml` e é referenciada como `"catalog:"`, pra todos usarem a mesma versão. Dependência usada num lugar só fica com a versão no `package.json` dele, mesmo que tenha pacotes irmãos que andam juntos (como os do Prisma na API).
 - Código que roda em produção vai em `packages/shared` ou `packages/monitoring`, nunca em `packages/config`.
 
 ## Variáveis de ambiente
