@@ -1,12 +1,13 @@
 {
   "Site": {
-    "title": "{appName}: your digital products store",
-    "titleTemplate": "%s · {appName}",
+    "title": "Bazaro: your digital products store",
+    "titleTemplate": "%s · Bazaro",
+    "name": "Bazaro",
     "description": "Set up your store in minutes and sell any digital product. Payments, downloads and customer accounts are on us."
   },
   "Header": {
     "cta": "Create my store",
-    "homeLabel": "{appName}, home",
+    "homeLabel": "Bazaro, home",
     "navLabel": "Sections",
     "themeToggleLabel": "Switch between light and dark theme",
     "nav": {
@@ -207,7 +208,7 @@
   },
   "Footer": {
     "tagline": "Made for creators.",
-    "copyright": "© {year} {appName}"
+    "copyright": "© {year} Bazaro"
   },
   "NotFound": {
     "metaTitle": "Page not found",

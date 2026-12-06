@@ -1,12 +1,13 @@
 {
   "Site": {
-    "title": "{appName}: sua loja de produtos digitais",
-    "titleTemplate": "%s · {appName}",
+    "title": "Bazaro: sua loja de produtos digitais",
+    "titleTemplate": "%s · Bazaro",
+    "name": "Bazaro",
     "description": "Monte sua loja em minutos e venda qualquer produto digital. Pagamentos, downloads e contas dos clientes ficam por nossa conta."
   },
   "Header": {
     "cta": "Criar minha loja",
-    "homeLabel": "{appName}, início",
+    "homeLabel": "Bazaro, início",
     "navLabel": "Seções",
     "themeToggleLabel": "Alternar tema claro e escuro",
     "nav": {
@@ -207,7 +208,7 @@
   },
   "Footer": {
     "tagline": "Feito pra quem cria.",
-    "copyright": "© {year} {appName}"
+    "copyright": "© {year} Bazaro"
   },
   "NotFound": {
     "metaTitle": "Página não encontrada",

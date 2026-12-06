@@ -1,6 +1,5 @@
 import { useTranslations } from 'next-intl';
 
-import { APP_NAME } from '@bazaro/shared';
 import { Button, Container, Logo, ThemeToggle } from '@bazaro/ui';
 
 import { LocaleSwitcher } from '../../components';
@@ -21,7 +20,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-lg">
       <Container className="flex h-16 items-center justify-between gap-6">
-        <a href="#" aria-label={t('homeLabel', { appName: APP_NAME })}>
+        <a href="#" aria-label={t('homeLabel')}>
           <Logo className="text-xl" />
         </a>
 

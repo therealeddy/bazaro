@@ -5,7 +5,7 @@ import { Inter } from 'next/font/google';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
-import { APP_NAME, type Locale } from '@bazaro/shared';
+import type { Locale } from '@bazaro/shared';
 import { ThemeScript } from '@bazaro/ui';
 
 import icon from '../../assets/icon.svg';
@@ -30,12 +30,12 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   if (!hasLocale(routing.locales, locale)) return {};
 
   const t = await getTranslations({ locale, namespace: 'Site' });
-  const title = t('title', { appName: APP_NAME });
+  const title = t('title');
   const description = t('description');
 
   return {
     metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
-    title: { default: title, template: t('titleTemplate', { appName: APP_NAME }) },
+    title: { default: title, template: t('titleTemplate') },
     description,
     icons: { icon: { url: icon.src, type: 'image/svg+xml' } },
     alternates: {
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     openGraph: {
       type: 'website',
       locale: locale.replace('-', '_'),
-      siteName: APP_NAME,
+      siteName: t('name'),
       title,
       description,
       url: homePath(locale),

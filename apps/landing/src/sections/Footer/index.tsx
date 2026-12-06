@@ -1,6 +1,5 @@
 import { useTranslations } from 'next-intl';
 
-import { APP_NAME } from '@bazaro/shared';
 import { Container, Logo } from '@bazaro/ui';
 
 export function Footer() {
@@ -13,7 +12,7 @@ export function Footer() {
           <Logo className="text-sm text-fg" />
           <span>{t('tagline')}</span>
         </div>
-        <p>{t('copyright', { year: new Date().getFullYear(), appName: APP_NAME })}</p>
+        <p>{t('copyright', { year: new Date().getFullYear() })}</p>
       </Container>
     </footer>
   );
