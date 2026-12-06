@@ -8,7 +8,7 @@
     "build": "tsdown",
     "start": "node --enable-source-maps --import ./dist/instrument.js dist/index.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "test:watch": "vitest"
   },
   "dependencies": {
@@ -16,6 +16,7 @@
     "@bazaro/shared": "workspace:*",
     "@sentry/node": "catalog:",
     "express": "5.3.0",
+    "use-intl": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
