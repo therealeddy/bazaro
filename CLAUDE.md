@@ -24,13 +24,29 @@ Monorepo com pnpm workspaces e Turborepo, Node 24 e TypeScript em tudo.
 
 ### `packages/ui`
 
-- Cada componente numa pasta em `src/components/` (`Button/index.tsx`); `styles.ts` só quando há algo específico.
+- Cada componente numa pasta em `src/components/` (`Button/index.tsx`); `styles.ts` só quando há algo específico. Componentes da mesma família ficam juntos numa pasta, sem repetir o nome dela nas subpastas (`Theme/Toggle`, `Theme/Script`).
 - Utilitários em `src/utils/` e o tema em `src/theme/theme.css` (tokens de cor, fonte e o estilo base comum a todos os apps).
 - Componente não tem texto escrito dentro dele: o texto vem por prop, do app que usa o componente. Assim cada app passa o texto no seu idioma.
+
+### Cores e tema
+
+Os componentes são os mesmos em todas as lojas; o que muda são as cores. Cada lojista vai poder personalizar as cores da loja, no tema escuro e no claro.
+
+- As cores são tokens (`--color-*`) em `packages/ui/src/theme/theme.css`, com um valor padrão em cada tema. O storefront aplica as cores do lojista sobrescrevendo esses tokens.
+- Componente usa só as classes dos tokens (`bg-primary`, `text-muted`), nunca hex nem a paleta do Tailwind, que está desligada.
 
 ### `packages/monitoring`
 
 - Erros vão pro Sentry por este pacote. Nunca importar `@sentry/*` direto num app; o que faltar entra no pacote.
+
+### `apps/api`
+
+- Roda no Node, mas o build passa pelo tsdown, que junta o código num arquivo só. Por isso os imports não levam extensão, igual nos fronts.
+
+### `apps/landing`
+
+- Cada seção fica em `src/sections/<Seção>/`, com os subcomponentes dela em `components/`.
+- O landing precisa ranquear bem no Google: a página é estática, com metadados, `hreflang`, sitemap e dados estruturados (JSON-LD). Mudanças nele não podem quebrar isso.
 
 ## Comandos
 
@@ -80,6 +96,29 @@ Ao criar uma variável:
 2. Se for obrigatória, adicionar no schema do zod em `src/config/env.ts` (sem ela o app não sobe). Como o CI faz o build sem `.env`, colocar também um valor de exemplo no `env` do passo de build do `ci.yml`.
 3. Se o front usa a variável no build, adicionar no `turbo.json`, senão o Turborepo não repassa: em `env` se ela muda o resultado do build (como as `NEXT_PUBLIC_`), em `passThroughEnv` se for segredo.
 4. Avisar que o valor precisa ser configurado em dev e produção.
+
+## Idiomas (i18n)
+
+Os apps falam português (`pt-BR`, o padrão) e inglês americano (`en-US`).
+
+- A lista de idiomas, o padrão, o `isLocale` (confere se um valor salvo é um idioma válido) e o `resolveLocale` (escolhe o idioma pelo header `Accept-Language` e cai no `pt-BR` quando não reconhece) ficam em `packages/shared`. Nenhum app escreve essa lista na mão.
+- Cada app guarda as próprias traduções em `src/i18n/messages/<idioma>.json`. O `pt-BR.json` é a referência: o tipo das mensagens sai dele, e o `en-US.json` precisa ter as mesmas chaves.
+- O texto nunca fica escrito no componente; vem das mensagens. Quando uma lista tem ícone ou configuração, as chaves do JSON viram os ids dos itens no código.
+- Biblioteca: `next-intl` no landing e `use-intl` (o núcleo dela) no dashboard e na API, todos com o mesmo formato de mensagem (ICU).
+- **Landing**: português em `/` e inglês em `/en`, sem detecção automática.
+- **Dashboard**: idioma salvo no `localStorage`, `pt-BR` se não houver nada salvo.
+- **API**: idioma da requisição pelo header `Accept-Language`; o tradutor fica em `res.locals.t`.
+- **Storefront**: ainda vai ser desenvolvido.
+
+## localStorage
+
+As chaves de `localStorage` de cada app ficam na constante `storageKeys`, em `src/utils/storage.ts`, no formato `@bazaro:<nome>`.
+
+## Testes
+
+- Vitest, com os testes em `tests/` repetindo o caminho do `src/` (`src/utils/get-initials.ts` → `tests/utils/get-initials.test.ts`). O landing não tem testes.
+- Componentes com Testing Library.
+- API: rotas com Supertest, num banco de testes separado do de desenvolvimento, e serviços externos (gateway de pagamento, APIs de terceiros) simulados com MSW, sem chamar o serviço de verdade.
 
 ## Git workflow
 
