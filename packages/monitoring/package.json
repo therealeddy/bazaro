@@ -28,15 +28,17 @@
       "types": "./dist/next/config.d.ts",
       "default": "./dist/next/config.js"
     },
-    "./next/global-error": {
-      "types": "./dist/next/global-error.d.ts",
-      "default": "./dist/next/global-error.js"
+    "./next/error": {
+      "types": "./dist/next/error.d.ts",
+      "default": "./dist/next/error.js"
     }
   },
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch --preserveWatchOutput",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "peerDependencies": {
     "@sentry/nextjs": "catalog:",
@@ -76,6 +78,7 @@
     "@types/react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

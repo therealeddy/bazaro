@@ -8,7 +8,9 @@
     "./theme.css": "./src/theme/theme.css"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "peerDependencies": {
     "react": "catalog:",
@@ -16,11 +18,17 @@
   },
   "devDependencies": {
     "@bazaro/config": "workspace:*",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.14",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "jsdom": "31.0.1",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

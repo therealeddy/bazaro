@@ -1,1 +1,2 @@
-export const APP_NAME = 'Bazaro';
+export * from './i18n/index.js';
+export * from './seo/index.js';

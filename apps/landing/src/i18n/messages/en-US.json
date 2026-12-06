@@ -1,0 +1,219 @@
+{
+  "Site": {
+    "title": "Bazaro: your digital products store",
+    "titleTemplate": "%s · Bazaro",
+    "name": "Bazaro",
+    "description": "Set up your store in minutes and sell any digital product. Payments, downloads and customer accounts are on us."
+  },
+  "Header": {
+    "cta": "Create my store",
+    "homeLabel": "Bazaro, home",
+    "navLabel": "Sections",
+    "themeToggleLabel": "Switch between light and dark theme",
+    "nav": {
+      "howItWorks": "How it works",
+      "features": "Features",
+      "pricing": "Pricing",
+      "faq": "FAQ"
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "locales": {
+      "pt-BR": "Portuguese",
+      "en-US": "English"
+    }
+  },
+  "Hero": {
+    "title": "Sell what you create.",
+    "primaryCta": "Create my store",
+    "secondaryCta": "See pricing",
+    "perks": {
+      "freeStart": "Start for free",
+      "noCard": "No credit card"
+    },
+    "products": {
+      "program": {
+        "title": "Cheat",
+        "type": "Program (.exe)",
+        "price": "$9.90",
+        "sales": "+12 sales today"
+      },
+      "ebook": {
+        "title": "Complete ebook",
+        "type": "Ebook",
+        "price": "$5.90",
+        "sales": "+8 sales today"
+      },
+      "presets": {
+        "title": "Preset pack",
+        "type": "Presets",
+        "price": "$15.00",
+        "sales": "+5 sales today"
+      },
+      "spreadsheet": {
+        "title": "Ready-made spreadsheet",
+        "type": "Spreadsheet",
+        "price": "$3.90",
+        "sales": "+21 sales today"
+      }
+    },
+    "ideas": {
+      "title": "Ideas for your store",
+      "more": "And much more",
+      "items": {
+        "ebooks": "Ebooks",
+        "executables": "Executables",
+        "templates": "Templates",
+        "presets": "Presets",
+        "sounds": "Sounds",
+        "spreadsheets": "Spreadsheets"
+      }
+    }
+  },
+  "HowItWorks": {
+    "title": "From zero to your first sales in three steps",
+    "stepLabel": "Step {number}",
+    "steps": {
+      "createStore": {
+        "title": "Create your store",
+        "description": "Pick a name and your store is ready right away."
+      },
+      "addProducts": {
+        "title": "Add your products",
+        "description": "Upload the files, set the price and tweak the rest your way."
+      },
+      "sell": {
+        "title": "Sell and get paid",
+        "description": "The customer pays, gets access instantly and the money goes straight to your account."
+      }
+    }
+  },
+  "Features": {
+    "title": "Everything your store needs, without the headache",
+    "items": {
+      "storeLink": {
+        "title": "Your store link",
+        "description": "Your store gets a link of its own, with the name you choose."
+      },
+      "payment": {
+        "title": "Secure payments",
+        "description": "Sales money goes straight to your account, with payments protected from start to finish."
+      },
+      "delivery": {
+        "title": "Automatic delivery",
+        "description": "The download unlocks only for buyers, right after payment."
+      },
+      "customers": {
+        "title": "Your store’s customers",
+        "description": "Buyers create an account in your store and find everything they’ve bought."
+      },
+      "stock": {
+        "title": "Optional stock",
+        "description": "Want a limited edition? Set how many units to sell. If not, sell as much as you like."
+      },
+      "currency": {
+        "title": "Brazil and the US",
+        "description": "Sell in reais or dollars, to customers in both countries."
+      }
+    },
+    "storeName": "yourstore",
+    "purchases": {
+      "title": "My purchases",
+      "download": "Download",
+      "items": {
+        "ebook": "Complete ebook",
+        "spreadsheet": "Ready-made spreadsheet"
+      }
+    },
+    "stock": {
+      "product": "Lifetime key",
+      "remaining": "{count} left"
+    },
+    "currency": {
+      "real": "R$ 49,90",
+      "dollar": "US$ 9.90"
+    }
+  },
+  "Pricing": {
+    "title": "A plan for every stage of your store",
+    "subtitle": "Switch plans whenever you want.",
+    "perMonth": "/mo",
+    "highlightLabel": "Most popular",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "description": "To test the idea and make your first sales.",
+        "cta": "Start for free"
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "For those already selling who want to grow.",
+        "cta": "Get Pro"
+      },
+      "business": {
+        "name": "Business",
+        "description": "For large catalogs and serious operations.",
+        "cta": "Get Business"
+      }
+    },
+    "features": {
+      "upTo3Products": "Up to 3 products",
+      "everythingInFree": "Everything in Free",
+      "upTo30Products": "Up to 30 products",
+      "stockPerProduct": "Stock per product",
+      "everythingInPro": "Everything in Pro",
+      "unlimitedProducts": "Unlimited products",
+      "realAndDollar": "Sell in reais and dollars"
+    },
+    "included": {
+      "title": "All plans include",
+      "items": {
+        "storeLink": "Store link",
+        "payment": "Payments",
+        "delivery": "Automatic delivery",
+        "customerAccounts": "Customer accounts"
+      }
+    }
+  },
+  "Faq": {
+    "title": "Frequently asked questions",
+    "items": {
+      "freeStart": {
+        "question": "Can I start without paying anything?",
+        "answer": "Yes. On the Free plan you create your store, add up to 3 products and start selling. When you need more, just switch plans."
+      },
+      "productTypes": {
+        "question": "What kind of products can I sell?",
+        "answer": "Any digital product: ebooks, executables, courses, templates, presets, sounds, spreadsheets and so on."
+      },
+      "payouts": {
+        "question": "How do I get paid for my sales?",
+        "answer": "For now, payments go through Stripe and land straight in your account. Soon you’ll be able to choose how you get paid by connecting other payment methods."
+      },
+      "customerAccounts": {
+        "question": "Do my customers need an account?",
+        "answer": "Yes, an account in your store. That’s how they access what they bought whenever they want."
+      },
+      "changePlan": {
+        "question": "Can I change plans later?",
+        "answer": "Yes, at any time, up or down."
+      }
+    }
+  },
+  "FinalCta": {
+    "title": "Your store can be live today.",
+    "note": "Start for free. No credit card.",
+    "cta": "Create my free store"
+  },
+  "Footer": {
+    "tagline": "Made for creators.",
+    "copyright": "© {year} Bazaro"
+  },
+  "NotFound": {
+    "metaTitle": "Page not found",
+    "title": "This page doesn’t exist",
+    "description": "The link may be wrong or the page has moved.",
+    "cta": "Back to home"
+  }
+}

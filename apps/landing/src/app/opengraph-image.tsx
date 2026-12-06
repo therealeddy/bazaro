@@ -1,11 +1,12 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Bazaro: sua loja de produtos digitais';
+import { LogoMark } from '@bazaro/ui';
+
+import { brandColors } from '../config';
+
+export const alt = 'Bazaro';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-
-const NAVY = '#0a1324';
-const BLUE = '#5b8cff';
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -16,23 +17,27 @@ export default function OpengraphImage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: NAVY,
+        gap: 48,
+        background: brandColors.navy,
       }}
     >
-      <svg width="240" height="240" viewBox="4 4 40 40" fill="none">
-        <rect x="4" y="4" width="40" height="40" rx="12" fill={BLUE} />
-        <g
-          transform="translate(2 1.5)"
-          stroke={NAVY}
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M17 10v20" />
-          <path d="M11.5 24.5 17 30l5.5-5.5" />
-          <path d="M21 20.5a7.5 7.5 0 1 1 0 12" />
-        </g>
-      </svg>
+      <LogoMark
+        width={200}
+        height={200}
+        viewBox="4 4 40 40"
+        cutoutColor={brandColors.navy}
+        style={{ color: brandColors.blue }}
+      />
+      <span
+        style={{
+          color: brandColors.white,
+          fontSize: 168,
+          fontWeight: 700,
+          letterSpacing: '-0.04em',
+        }}
+      >
+        bazaro
+      </span>
     </div>,
     size,
   );
