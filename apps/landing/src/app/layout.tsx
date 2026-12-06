@@ -4,17 +4,10 @@ import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 
-import icon from '../assets/icon.svg';
-import { env, isProduction } from '../config/env';
-import { locale } from '../config/locale';
+import { ThemeScript } from '@bazaro/ui';
 
-const meta = {
-  siteName: 'Bazaro',
-  title: 'Bazaro: sua loja de produtos digitais',
-  titleTemplate: '%s · Bazaro',
-  description:
-    'Monte sua loja em minutos e venda qualquer produto digital. Pagamentos, downloads e contas dos clientes ficam por nossa conta.',
-};
+import icon from '../assets/icon.svg';
+import { brandColors, env, isProduction, locale, site, themeStorageKey } from '../config';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -24,25 +17,28 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
-  title: { default: meta.title, template: meta.titleTemplate },
-  description: meta.description,
+  title: { default: site.title, template: site.titleTemplate },
+  description: site.description,
   icons: { icon: { url: icon.src, type: 'image/svg+xml' } },
   openGraph: {
     type: 'website',
     locale: locale.replace('-', '_'),
-    siteName: meta.siteName,
-    title: meta.title,
-    description: meta.description,
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
     url: '/',
   },
   robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: '#0a1324' };
+export const viewport: Viewport = { themeColor: brandColors.navy };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={locale} className={inter.variable}>
+    <html lang={locale} className={inter.variable} suppressHydrationWarning>
+      <head>
+        <ThemeScript storageKey={themeStorageKey} />
+      </head>
       <body>{children}</body>
     </html>
   );

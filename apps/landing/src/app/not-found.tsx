@@ -16,7 +16,7 @@ export default function NotFound() {
   return (
     <main className="grid min-h-dvh place-items-center">
       <Container className="flex max-w-xl flex-col items-center gap-5 text-center">
-        <LogoMark className="size-16 text-accent" />
+        <LogoMark className="size-16 text-primary" />
         <p className="text-7xl font-bold tracking-[-0.05em] tabular-nums">{notFound.code}</p>
         <h1 className="text-2xl font-semibold tracking-tight">{notFound.title}</h1>
         <p className="text-muted">{notFound.description}</p>

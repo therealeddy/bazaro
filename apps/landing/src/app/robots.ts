@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { env, isProduction } from '../config/env';
+import { env, isProduction } from '../config';
 
 export default function robots(): MetadataRoute.Robots {
   if (!isProduction) return { rules: { userAgent: '*', disallow: '/' } };

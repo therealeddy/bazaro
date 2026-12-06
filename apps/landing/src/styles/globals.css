@@ -115,7 +115,7 @@ body {
     right: -0.06em;
     bottom: 0.06em;
     width: 0.06em;
-    background: var(--color-accent);
+    background: var(--color-primary);
     opacity: 0;
   }
 
