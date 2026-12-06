@@ -1,9 +1,8 @@
 import { APP_NAME } from '@bazaro/shared';
 
-import { app } from './app.js';
+import { app } from './app';
+import { env } from './config';
 
-const port = Number(process.env.PORT ?? 3333);
-
-app.listen(port, () => {
-  console.log(`${APP_NAME} API running on http://localhost:${port}`);
+app.listen(env.PORT, () => {
+  console.log(`${APP_NAME} API running on http://localhost:${env.PORT}`);
 });

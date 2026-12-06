@@ -28,3 +28,4 @@ catalog:
 
 allowBuilds:
   esbuild: true
+  tsdown: false
