@@ -1,5 +1,4 @@
 import Image, { type StaticImageData } from 'next/image';
-import NextLink from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 
 import type { Locale } from '@bazaro/shared';
@@ -27,7 +26,7 @@ export function LocaleSwitcher() {
         const isCurrent = locale === currentLocale;
 
         return (
-          <NextLink
+          <a
             key={locale}
             href={getPathname({ locale, href: '/' })}
             hrefLang={locale}
@@ -44,7 +43,7 @@ export function LocaleSwitcher() {
               alt={t(`locales.${locale}`)}
               className="h-3.5 w-5 rounded-xs object-cover"
             />
-          </NextLink>
+          </a>
         );
       })}
     </nav>
