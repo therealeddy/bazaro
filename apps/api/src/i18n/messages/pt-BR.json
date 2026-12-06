@@ -1,5 +1,7 @@
 {
   "errors": {
-    "routeNotFound": "Rota não encontrada."
+    "routeNotFound": "Rota não encontrada.",
+    "emailAlreadyInUse": "Este e-mail já está em uso.",
+    "nicknameAlreadyInUse": "Este apelido já está em uso."
   }
 }
