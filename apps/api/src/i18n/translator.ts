@@ -15,3 +15,5 @@ export function getTranslator(locale: Locale) {
 }
 
 export type Translator = ReturnType<typeof getTranslator>;
+
+export type ErrorMessageKey = keyof typeof ptBR.errors;
