@@ -12,8 +12,8 @@ import { useTranslations } from 'next-intl';
 
 import { cn } from '@bazaro/ui';
 
-import type { Messages } from '../../i18n';
-import { delay, hoverLift, type Tone, tones } from '../../utils';
+import type { Messages } from '../../../i18n';
+import { delay, hoverLift, type Tone, tones } from '../../../utils';
 
 type IdeaId = keyof Messages['Hero']['ideas']['items'];
 

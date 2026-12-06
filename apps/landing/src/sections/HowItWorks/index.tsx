@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { Container } from '@bazaro/ui';
 
 import { AnimatedSection, SectionHeading } from '../../components';
-import { StepCard, STEPS } from './StepCard';
+import { StepCard, STEPS } from './components';
 
 export function HowItWorks() {
   const t = useTranslations('HowItWorks');

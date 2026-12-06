@@ -1,8 +1,8 @@
 import { Coins } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import { delay } from '../../utils';
-import { pill } from './styles';
+import { delay } from '../../../utils';
+import { pill } from '../styles';
 
 const SWAP_MS = 2500;
 

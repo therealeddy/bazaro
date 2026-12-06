@@ -3,10 +3,10 @@ import { useTranslations } from 'next-intl';
 
 import { Button, cn } from '@bazaro/ui';
 
-import { IconBadge } from '../../components';
-import { env } from '../../config';
-import type { Messages } from '../../i18n';
-import { delay, hoverLift, type Tone } from '../../utils';
+import { IconBadge } from '../../../components';
+import { env } from '../../../config';
+import type { Messages } from '../../../i18n';
+import { delay, hoverLift, type Tone } from '../../../utils';
 import { Price } from './Price';
 
 type PlanId = keyof Messages['Pricing']['plans'];

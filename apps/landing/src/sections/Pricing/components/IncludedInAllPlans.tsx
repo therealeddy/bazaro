@@ -1,8 +1,8 @@
 import { Check } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import type { Messages } from '../../i18n';
-import { delay } from '../../utils';
+import type { Messages } from '../../../i18n';
+import { delay } from '../../../utils';
 
 const INCLUDED: (keyof Messages['Pricing']['included']['items'])[] = [
   'storeLink',

@@ -7,8 +7,7 @@ import { AnimatedSection, TypedText } from '../../components';
 import { env } from '../../config';
 import type { Messages } from '../../i18n';
 import { delay } from '../../utils';
-import { Ideas } from './Ideas';
-import { ProductCard, PRODUCTS } from './ProductCard';
+import { Ideas, ProductCard, PRODUCTS } from './components';
 
 const PERKS: (keyof Messages['Hero']['perks'])[] = ['freeStart', 'noCard'];
 

@@ -12,9 +12,9 @@ import type { ComponentType } from 'react';
 
 import { cn } from '@bazaro/ui';
 
-import { IconBadge } from '../../components';
-import type { Messages } from '../../i18n';
-import { delay, hoverLift, type Tone } from '../../utils';
+import { IconBadge } from '../../../components';
+import type { Messages } from '../../../i18n';
+import { delay, hoverLift, type Tone } from '../../../utils';
 import { CurrencyVisual } from './CurrencyVisual';
 import { PurchasesVisual } from './PurchasesVisual';
 import { StockVisual } from './StockVisual';

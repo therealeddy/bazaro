@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { Container } from '@bazaro/ui';
 
 import { AnimatedSection, SectionHeading } from '../../components';
-import { FEATURES, FeatureTile } from './FeatureTile';
+import { FEATURES, FeatureTile } from './components';
 
 export function Features() {
   const t = useTranslations('Features');

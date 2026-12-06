@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
-import { panel } from './styles';
+import { panel } from '../styles';
 
 const STOCK = { levels: [7, 5, 3, 2, 8, 6], max: 10 };
 

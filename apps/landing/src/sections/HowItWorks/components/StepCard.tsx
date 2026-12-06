@@ -3,9 +3,9 @@ import { useTranslations } from 'next-intl';
 
 import { cn } from '@bazaro/ui';
 
-import { IconBadge } from '../../components';
-import type { Messages } from '../../i18n';
-import { delay, hoverLift, type Tone } from '../../utils';
+import { IconBadge } from '../../../components';
+import type { Messages } from '../../../i18n';
+import { delay, hoverLift, type Tone } from '../../../utils';
 
 type StepId = keyof Messages['HowItWorks']['steps'];
 

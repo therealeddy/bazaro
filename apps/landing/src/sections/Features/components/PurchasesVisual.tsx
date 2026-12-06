@@ -1,9 +1,9 @@
 import { Download } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import type { Messages } from '../../i18n';
-import { delay } from '../../utils';
-import { panel } from './styles';
+import type { Messages } from '../../../i18n';
+import { delay } from '../../../utils';
+import { panel } from '../styles';
 
 const PURCHASES: (keyof Messages['Features']['purchases']['items'])[] = ['ebook', 'spreadsheet'];
 

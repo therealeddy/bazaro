@@ -3,8 +3,8 @@ import { useTranslations } from 'next-intl';
 
 import { cn } from '@bazaro/ui';
 
-import { TypedText } from '../../components';
-import { pill } from './styles';
+import { TypedText } from '../../../components';
+import { pill } from '../styles';
 
 const STORE_DOMAIN = '.usebazaro.com';
 
