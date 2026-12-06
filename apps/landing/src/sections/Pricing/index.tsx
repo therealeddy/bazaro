@@ -3,7 +3,8 @@ import { useTranslations } from 'next-intl';
 import { Container } from '@bazaro/ui';
 
 import { AnimatedSection, SectionHeading } from '../../components';
-import { IncludedInAllPlans, PlanCard, PLANS } from './components';
+import { PLANS } from '../../config';
+import { IncludedInAllPlans, PlanCard } from './components';
 
 export function Pricing() {
   const t = useTranslations('Pricing');

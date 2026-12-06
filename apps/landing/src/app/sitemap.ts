@@ -1,18 +1,14 @@
 import type { MetadataRoute } from 'next';
 
-import type { Locale } from '@bazaro/shared';
-
-import { env } from '../config';
-import { getPathname, routing } from '../i18n';
-
-const homeUrl = (locale: Locale) =>
-  new URL(getPathname({ locale, href: '/' }), env.NEXT_PUBLIC_SITE_URL).href;
+import { getHomeUrl, routing } from '../i18n';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(routing.locales.map((locale) => [locale, homeUrl(locale)]));
+  const languages = Object.fromEntries(
+    routing.locales.map((locale) => [locale, getHomeUrl(locale)]),
+  );
 
   return routing.locales.map((locale) => ({
-    url: homeUrl(locale),
+    url: getHomeUrl(locale),
     changeFrequency: 'monthly',
     priority: 1,
     alternates: { languages },

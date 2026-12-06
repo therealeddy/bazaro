@@ -4,35 +4,29 @@ import { useTranslations } from 'next-intl';
 import { Button, cn } from '@bazaro/ui';
 
 import { IconBadge } from '../../../components';
-import { env } from '../../../config';
+import { env, type PlanId, planPrices } from '../../../config';
 import type { Messages } from '../../../i18n';
 import { delay, hoverLift, type Tone } from '../../../utils';
 import { Price } from './Price';
 
-type PlanId = keyof Messages['Pricing']['plans'];
 type PlanFeature = keyof Messages['Pricing']['features'];
 
 type Plan = {
-  price: number;
   icon: LucideIcon;
   tone: Tone;
   features: PlanFeature[];
   highlighted?: boolean;
 };
 
-export const PLANS: PlanId[] = ['free', 'pro', 'business'];
-
 const plans: Record<PlanId, Plan> = {
-  free: { price: 0, icon: Sprout, tone: 'success', features: ['upTo3Products'] },
+  free: { icon: Sprout, tone: 'success', features: ['upTo3Products'] },
   pro: {
-    price: 49,
     icon: Rocket,
     tone: 'primary',
     features: ['everythingInFree', 'upTo30Products', 'stockPerProduct'],
     highlighted: true,
   },
   business: {
-    price: 149,
     icon: Building2,
     tone: 'warning',
     features: ['everythingInPro', 'unlimitedProducts', 'realAndDollar'],
@@ -48,7 +42,7 @@ const TIMING = {
 
 export function PlanCard({ id, index }: { id: PlanId; index: number }) {
   const t = useTranslations('Pricing');
-  const { price, icon, tone, features, highlighted } = plans[id];
+  const { icon, tone, features, highlighted } = plans[id];
   const start = TIMING.cards.start + index * TIMING.cards.step;
 
   return (
@@ -86,7 +80,7 @@ export function PlanCard({ id, index }: { id: PlanId; index: number }) {
           <p className="text-sm text-muted">{t(`plans.${id}.description`)}</p>
         </div>
 
-        <Price value={price} start={start + TIMING.price} />
+        <Price value={planPrices[id]} start={start + TIMING.price} />
 
         <Button asChild variant={highlighted ? 'primary' : 'outline'}>
           <a href={env.NEXT_PUBLIC_DASHBOARD_URL}>{t(`plans.${id}.cta`)}</a>

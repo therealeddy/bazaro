@@ -28,8 +28,10 @@ export function Hero() {
       <Container className="py-16">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <div className="flex flex-col items-start">
-            <h1 className="text-5xl leading-[1.02] font-bold tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl">
-              <span className="sr-only">{title}</span>
+            <h1
+              className="text-5xl leading-[1.02] font-bold tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl"
+              aria-label={title}
+            >
               <TypedText text={title} start={TIMING.typing.start} step={TIMING.typing.step} />
             </h1>
             <p

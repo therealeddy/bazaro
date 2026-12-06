@@ -8,8 +8,7 @@ import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@bazaro/shared';
 import { ThemeScript } from '@bazaro/ui';
 
-import icon from '../../assets/icon.svg';
-import { brandColors, env, isProduction } from '../../config';
+import { brandColors, isProduction } from '../../config';
 import { getPathname, routing, setRouteLocale } from '../../i18n';
 import { storageKeys } from '../../utils';
 
@@ -34,10 +33,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   const description = t('description');
 
   return {
-    metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
     title: { default: title, template: t('titleTemplate') },
     description,
-    icons: { icon: { url: icon.src, type: 'image/svg+xml' } },
     alternates: {
       canonical: homePath(locale),
       languages: {

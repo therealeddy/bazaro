@@ -1,3 +1,4 @@
+import { StructuredData } from '../../components';
 import { setRouteLocale } from '../../i18n';
 import { Faq, Features, FinalCta, Footer, Header, Hero, HowItWorks, Pricing } from '../../sections';
 
@@ -8,6 +9,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
 
   return (
     <>
+      <StructuredData />
       <Header />
       <main>
         <Hero />

@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
-const PRICE_CURRENCY = 'BRL';
+import { PRICE_CURRENCY } from '../../../config';
 
 function formatPrice(locale: string, price: number) {
   const formatter = new Intl.NumberFormat(locale, {

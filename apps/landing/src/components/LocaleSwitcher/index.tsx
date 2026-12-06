@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from 'next/image';
+import NextLink from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 
 import type { Locale } from '@bazaro/shared';
@@ -6,7 +7,7 @@ import { cn } from '@bazaro/ui';
 
 import brazilFlag from '../../assets/flags/brazil.svg';
 import unitedStatesFlag from '../../assets/flags/united-states.svg';
-import { Link, routing } from '../../i18n';
+import { getPathname, routing } from '../../i18n';
 
 const FLAGS: Record<Locale, StaticImageData> = {
   'pt-BR': brazilFlag,
@@ -26,10 +27,10 @@ export function LocaleSwitcher() {
         const isCurrent = locale === currentLocale;
 
         return (
-          <Link
+          <NextLink
             key={locale}
-            href="/"
-            locale={locale}
+            href={getPathname({ locale, href: '/' })}
+            hrefLang={locale}
             lang={locale}
             title={t(`locales.${locale}`)}
             aria-current={isCurrent ? 'true' : undefined}
@@ -43,7 +44,7 @@ export function LocaleSwitcher() {
               alt={t(`locales.${locale}`)}
               className="h-3.5 w-5 rounded-xs object-cover"
             />
-          </Link>
+          </NextLink>
         );
       })}
     </nav>
