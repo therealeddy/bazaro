@@ -8,7 +8,7 @@ import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@bazaro/shared';
 import { ThemeScript } from '@bazaro/ui';
 
-import { brandColors, isProduction } from '../../config';
+import { brandColors, isIndexable } from '../../config';
 import { getPathname, routing, setRouteLocale } from '../../i18n';
 import { storageKeys } from '../../utils';
 
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
       url: homePath(locale),
       images: '/opengraph-image',
     },
-    robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
+    robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 

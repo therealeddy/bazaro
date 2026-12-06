@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { locale } from '../config';
+import { isIndexable, locale } from '../config';
 
 export const metadata: Metadata = {
   title: 'Bazaro Storefront',
+  robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

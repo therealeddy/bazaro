@@ -1,12 +1,10 @@
 import type { MetadataRoute } from 'next';
 
-import { env, isProduction } from '../config';
+import { env, isIndexable } from '../config';
 
 export default function robots(): MetadataRoute.Robots {
-  if (!isProduction) return { rules: { userAgent: '*', disallow: '/' } };
-
   return {
     rules: { userAgent: '*', allow: '/' },
-    sitemap: `${env.NEXT_PUBLIC_SITE_URL}/sitemap.xml`,
+    ...(isIndexable && { sitemap: `${env.NEXT_PUBLIC_SITE_URL}/sitemap.xml` }),
   };
 }
