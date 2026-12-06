@@ -2,17 +2,22 @@
 
 import type { ComponentProps } from 'react';
 
-import { cn } from '../../utils';
+import { cn } from '../../../utils';
 
-export function ThemeToggle({
-  label,
-  className,
-  ...props
-}: ComponentProps<'button'> & { label: string }) {
+export type ThemeToggleProps = ComponentProps<'button'> & {
+  label: string;
+  storageKey?: string;
+};
+
+export function ThemeToggle({ label, storageKey, className, ...props }: ThemeToggleProps) {
   function toggle() {
     const root = document.documentElement;
-    if (root.dataset.theme === 'light') delete root.dataset.theme;
-    else root.dataset.theme = 'light';
+    const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+
+    if (nextTheme === 'light') root.dataset.theme = 'light';
+    else delete root.dataset.theme;
+
+    if (storageKey) localStorage.setItem(storageKey, nextTheme);
   }
 
   return (
