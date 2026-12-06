@@ -13,7 +13,6 @@ export default defineConfig([
     rules: {
       ...nextPlugin.configs.recommended.rules,
       ...nextPlugin.configs['core-web-vitals'].rules,
-      // only applies to the old pages/ router; we use the App Router
       '@next/next/no-html-link-for-pages': 'off',
     },
   },
