@@ -2,7 +2,7 @@
 
 import type { ComponentProps } from 'react';
 
-import { cn } from '../../utils/cn';
+import { cn } from '../../utils';
 
 export function ThemeToggle({
   label,
@@ -21,7 +21,7 @@ export function ThemeToggle({
       onClick={toggle}
       aria-label={label}
       className={cn(
-        'grid size-9 cursor-pointer place-items-center rounded-lg text-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+        'grid size-9 cursor-pointer place-items-center rounded-lg text-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
         className,
       )}
       {...props}

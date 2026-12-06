@@ -1,14 +1,18 @@
 import type { ComponentProps } from 'react';
 
-import { cn } from '../../utils/cn';
+import { cn } from '../../utils';
 
-export function LogoMark(props: ComponentProps<'svg'>) {
+export type LogoMarkProps = ComponentProps<'svg'> & {
+  cutoutColor?: string;
+};
+
+export function LogoMark({ cutoutColor = 'var(--color-bg)', ...props }: LogoMarkProps) {
   return (
     <svg viewBox="0 0 48 48" fill="none" aria-hidden {...props}>
       <rect x="4" y="4" width="40" height="40" rx="12" fill="currentColor" />
       <g
         transform="translate(2 1.5)"
-        stroke="var(--color-bg)"
+        stroke={cutoutColor}
         strokeWidth="4"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -27,7 +31,7 @@ export function Logo({ className, ...props }: ComponentProps<'span'>) {
       className={cn('flex items-center gap-2 font-bold tracking-[-0.04em]', className)}
       {...props}
     >
-      <LogoMark className="size-[1.3em] text-accent" />
+      <LogoMark className="size-[1.3em] text-primary" />
       bazaro
     </span>
   );
