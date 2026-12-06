@@ -8,10 +8,10 @@ import type { Messages } from '../../i18n';
 import { storageKeys } from '../../utils';
 
 const NAV: { id: keyof Messages['Header']['nav']; href: string }[] = [
-  { id: 'howItWorks', href: '#como-funciona' },
-  { id: 'features', href: '#recursos' },
-  { id: 'pricing', href: '#planos' },
-  { id: 'faq', href: '#duvidas' },
+  { id: 'howItWorks', href: '#how-it-works' },
+  { id: 'features', href: '#features' },
+  { id: 'pricing', href: '#pricing' },
+  { id: 'faq', href: '#faq' },
 ];
 
 export function Header() {

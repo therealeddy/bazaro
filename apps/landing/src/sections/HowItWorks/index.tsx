@@ -10,7 +10,7 @@ export function HowItWorks() {
 
   return (
     <AnimatedSection
-      id="como-funciona"
+      id="how-it-works"
       className="scroll-mt-16 border-y border-line bg-surface py-24"
     >
       <Container>

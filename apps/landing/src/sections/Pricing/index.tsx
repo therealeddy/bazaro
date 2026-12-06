@@ -9,7 +9,7 @@ export function Pricing() {
   const t = useTranslations('Pricing');
 
   return (
-    <AnimatedSection id="planos" className="scroll-mt-16 py-24">
+    <AnimatedSection id="pricing" className="scroll-mt-16 py-24">
       <Container>
         <SectionHeading
           title={t('title')}

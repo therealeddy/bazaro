@@ -30,7 +30,7 @@ export function Faq() {
   const t = useTranslations('Faq');
 
   return (
-    <AnimatedSection id="duvidas" className="scroll-mt-16 border-y border-line bg-surface py-24">
+    <AnimatedSection id="faq" className="scroll-mt-16 border-y border-line bg-surface py-24">
       <Container className="grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-16">
         <div className="flex flex-col gap-6">
           <span className="w-fit in-view:motion-safe:animate-pop">

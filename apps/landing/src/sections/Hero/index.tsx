@@ -46,7 +46,7 @@ export function Hero() {
                 <a href={env.NEXT_PUBLIC_DASHBOARD_URL}>{t('primaryCta')}</a>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <a href="#planos">{t('secondaryCta')}</a>
+                <a href="#pricing">{t('secondaryCta')}</a>
               </Button>
             </div>
             <ul
