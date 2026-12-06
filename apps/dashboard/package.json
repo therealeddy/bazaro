@@ -16,7 +16,8 @@
     "@bazaro/shared": "workspace:*",
     "@sentry/react": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "use-intl": "catalog:"
   },
   "devDependencies": {
     "@bazaro/config": "workspace:*",

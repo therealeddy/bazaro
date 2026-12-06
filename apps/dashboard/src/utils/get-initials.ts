@@ -1,8 +1,3 @@
-/**
- * Returns up to two uppercase initials from a name, used in avatars.
- *
- * @example getInitials('Eduardo Fonseca') // 'EF'
- */
 export function getInitials(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
 

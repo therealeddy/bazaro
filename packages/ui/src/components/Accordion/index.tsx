@@ -3,7 +3,7 @@
 import { Accordion as AccordionPrimitive } from 'radix-ui';
 import type { ComponentProps } from 'react';
 
-import { cn } from '../../utils/cn';
+import { cn } from '../../utils';
 
 export function Accordion({ className, ...props }: ComponentProps<typeof AccordionPrimitive.Root>) {
   return <AccordionPrimitive.Root className={cn('border-t border-line', className)} {...props} />;
@@ -25,7 +25,7 @@ export function AccordionTrigger({
     <AccordionPrimitive.Header>
       <AccordionPrimitive.Trigger
         className={cn(
-          'group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left text-lg font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+          'group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left text-lg font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
           className,
         )}
         {...props}

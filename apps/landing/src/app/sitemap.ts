@@ -1,7 +1,16 @@
 import type { MetadataRoute } from 'next';
 
-import { env } from '../config/env';
+import { getHomeUrl, routing } from '../i18n';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: env.NEXT_PUBLIC_SITE_URL, changeFrequency: 'monthly', priority: 1 }];
+  const languages = Object.fromEntries(
+    routing.locales.map((locale) => [locale, getHomeUrl(locale)]),
+  );
+
+  return routing.locales.map((locale) => ({
+    url: getHomeUrl(locale),
+    changeFrequency: 'monthly',
+    priority: 1,
+    alternates: { languages },
+  }));
 }
