@@ -3,14 +3,6 @@
     "routeNotFound": "Rota não encontrada.",
     "invalidFields": "Alguns campos estão inválidos.",
     "alreadyInUse": "Esse dado já está em uso.",
-    "emailAlreadyInUse": "Este e-mail já está em uso.",
-    "nicknameAlreadyInUse": "Este apelido já está em uso.",
     "internal": "Algo deu errado. Tente novamente mais tarde."
-  },
-  "validation": {
-    "name": "O nome precisa ter entre 2 e 100 caracteres.",
-    "email": "Informe um e-mail válido.",
-    "nickname": "O apelido precisa ter de 3 a 30 caracteres, só com letras minúsculas, números e _.",
-    "password": "A senha precisa ter entre 8 e 128 caracteres."
   }
 }

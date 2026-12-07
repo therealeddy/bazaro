@@ -1,17 +1,10 @@
 import type { ErrorRequestHandler } from 'express';
-import { ZodError } from 'zod';
 
-import { AppError } from '../errors';
+import { AppError, ValidationError } from '../errors';
 import { Prisma } from '../generated/prisma/client';
-import { isValidationMessageKey, type Translator } from '../i18n';
+import { isMessageKey, type Translator } from '../i18n';
 
 const UNIQUE_CONSTRAINT_VIOLATION = 'P2002';
-
-function getFieldErrors(error: ZodError, t: Translator) {
-  const fields = error.issues.map((issue) => String(issue.path[0])).filter(isValidationMessageKey);
-
-  return Object.fromEntries(fields.map((field) => [field, t(`validation.${field}`)]));
-}
 
 function isUniqueConstraintViolation(error: unknown) {
   return (
@@ -20,26 +13,55 @@ function isUniqueConstraintViolation(error: unknown) {
   );
 }
 
-export const handleKnownErrors: ErrorRequestHandler = (error, _req, res, next) => {
+function translateInvalidFields(error: ValidationError, t: Translator) {
+  const fields: Record<string, string> = {};
+
+  for (const { field, messageKey } of error.invalidFields) {
+    if (isMessageKey(t, messageKey)) {
+      fields[field] = t(messageKey);
+    }
+  }
+
+  return fields;
+}
+
+const handleAppError: ErrorRequestHandler = (error, _req, res, next) => {
+  if (!(error instanceof AppError)) {
+    next(error);
+    return;
+  }
+
+  res.status(error.statusCode).json({ error: res.locals.t(error.messageKey) });
+};
+
+const handleValidationError: ErrorRequestHandler = (error, _req, res, next) => {
+  if (!(error instanceof ValidationError)) {
+    next(error);
+    return;
+  }
+
   const { t } = res.locals;
 
-  if (error instanceof AppError) {
-    res.status(error.statusCode).json({ error: t(`errors.${error.messageKey}`) });
-    return;
-  }
-
-  if (error instanceof ZodError) {
-    res.status(400).json({ error: t('errors.invalidFields'), fields: getFieldErrors(error, t) });
-    return;
-  }
-
-  if (isUniqueConstraintViolation(error)) {
-    res.status(409).json({ error: t('errors.alreadyInUse') });
-    return;
-  }
-
-  next(error);
+  res.status(400).json({
+    error: t('errors.invalidFields'),
+    fields: translateInvalidFields(error, t),
+  });
 };
+
+const handleUniqueConstraintError: ErrorRequestHandler = (error, _req, res, next) => {
+  if (!isUniqueConstraintViolation(error)) {
+    next(error);
+    return;
+  }
+
+  res.status(409).json({ error: res.locals.t('errors.alreadyInUse') });
+};
+
+export const handleKnownErrors = [
+  handleAppError,
+  handleValidationError,
+  handleUniqueConstraintError,
+];
 
 export const handleUnexpectedError: ErrorRequestHandler = (_error, _req, res, _next) => {
   res.status(500).json({ error: res.locals.t('errors.internal') });

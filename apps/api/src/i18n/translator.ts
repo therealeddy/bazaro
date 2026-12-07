@@ -1,13 +1,30 @@
-import { createTranslator } from 'use-intl/core';
+import { createTranslator, type MessageKeys, type NestedKeyOf } from 'use-intl/core';
 
 import type { Locale } from '@bazaro/shared';
 
+import { usersMessages } from '../modules/users/messages';
 import enUS from './messages/en-US.json';
 import ptBR from './messages/pt-BR.json';
 
-const messages: Record<Locale, typeof ptBR> = {
+const globalMessages: Record<Locale, typeof ptBR> = {
   'pt-BR': ptBR,
   'en-US': enUS,
+};
+
+function buildMessages(locale: Locale) {
+  return {
+    ...globalMessages[locale],
+    users: usersMessages[locale],
+  };
+}
+
+type Messages = ReturnType<typeof buildMessages>;
+
+export type ModuleName = Exclude<keyof Messages, keyof typeof ptBR>;
+
+const messages: Record<Locale, Messages> = {
+  'pt-BR': buildMessages('pt-BR'),
+  'en-US': buildMessages('en-US'),
 };
 
 export function getTranslator(locale: Locale) {
@@ -16,10 +33,8 @@ export function getTranslator(locale: Locale) {
 
 export type Translator = ReturnType<typeof getTranslator>;
 
-export type ErrorMessageKey = keyof typeof ptBR.errors;
+export type MessageKey = MessageKeys<Messages, NestedKeyOf<Messages>>;
 
-type ValidationMessageKey = keyof typeof ptBR.validation;
-
-export function isValidationMessageKey(key: string): key is ValidationMessageKey {
-  return key in ptBR.validation;
+export function isMessageKey(t: Translator, key: string): key is MessageKey {
+  return t.has(key as MessageKey);
 }

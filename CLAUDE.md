@@ -107,7 +107,7 @@ Os apps falam português (`pt-BR`, o padrão) e inglês americano (`en-US`).
 - Biblioteca: `next-intl` no landing e `use-intl` (o núcleo dela) no dashboard e na API, todos com o mesmo formato de mensagem (ICU).
 - **Landing**: português em `/` e inglês em `/en`, sem detecção automática.
 - **Dashboard**: idioma salvo no `localStorage`, `pt-BR` se não houver nada salvo.
-- **API**: idioma da requisição pelo header `Accept-Language`; o tradutor fica em `res.locals.t`.
+- **API**: idioma da requisição pelo header `Accept-Language`; o tradutor fica em `res.locals.t`. Em `src/i18n/messages/` ficam só as mensagens gerais; cada módulo guarda as suas em `src/modules/<módulo>/messages/`, com as chaves prefixadas pelo nome dele (`users.errors.emailAlreadyInUse`).
 - **Storefront**: ainda vai ser desenvolvido.
 
 ## localStorage
