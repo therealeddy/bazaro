@@ -20,7 +20,7 @@
     },
     "test": {
       "dependsOn": ["^build", "db:generate"],
-      "passThroughEnv": ["DATABASE_URL"]
+      "passThroughEnv": ["DATABASE_URL", "JWT_SECRET"]
     }
   }
 }

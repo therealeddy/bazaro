@@ -1,0 +1,43 @@
+import { randomUUID } from 'node:crypto';
+import { hash, verify } from '@node-rs/argon2';
+
+import { AppError } from '../../errors';
+import { usersRepository } from '../users/repository';
+import { sessionsRepository } from './repository';
+import type { CreateSessionInput } from './schemas';
+import {
+  generateRefreshToken,
+  hashRefreshToken,
+  REFRESH_TOKEN_MAX_AGE_MS,
+  signAccessToken,
+} from './tokens';
+
+const passwordHashForUnknownUsers = await hash(randomUUID());
+
+async function startSession(userId: string) {
+  const refreshToken = generateRefreshToken();
+
+  await sessionsRepository.create({
+    userId,
+    refreshTokenHash: hashRefreshToken(refreshToken),
+    expiresAt: new Date(Date.now() + REFRESH_TOKEN_MAX_AGE_MS),
+  });
+
+  const accessToken = await signAccessToken(userId);
+
+  return { accessToken, refreshToken };
+}
+
+export const sessionsService = {
+  async create({ login, password }: CreateSessionInput) {
+    const user = await usersRepository.findCredentialsByLogin(login);
+    const passwordHash = user?.passwordHash ?? passwordHashForUnknownUsers;
+    const isPasswordCorrect = await verify(passwordHash, password);
+
+    if (!user || !isPasswordCorrect) {
+      throw new AppError(401, 'sessions.errors.invalidCredentials');
+    }
+
+    return startSession(user.id);
+  },
+};

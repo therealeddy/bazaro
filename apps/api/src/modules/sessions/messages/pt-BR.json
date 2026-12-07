@@ -1,0 +1,9 @@
+{
+  "validation": {
+    "login": "Informe seu e-mail ou apelido.",
+    "password": "Informe sua senha."
+  },
+  "errors": {
+    "invalidCredentials": "E-mail, apelido ou senha incorretos."
+  }
+}

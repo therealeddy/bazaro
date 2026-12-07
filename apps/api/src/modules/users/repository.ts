@@ -10,6 +10,13 @@ export const usersRepository = {
     return prisma.user.findUnique({ where: { nickname } });
   },
 
+  findCredentialsByLogin(login: string) {
+    return prisma.user.findFirst({
+      where: { OR: [{ email: login }, { nickname: login }] },
+      select: { id: true, passwordHash: true },
+    });
+  },
+
   create(data: Prisma.UserCreateInput) {
     return prisma.user.create({ data });
   },

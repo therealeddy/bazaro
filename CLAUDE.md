@@ -110,9 +110,9 @@ Os apps falam português (`pt-BR`, o padrão) e inglês americano (`en-US`).
 - **API**: idioma da requisição pelo header `Accept-Language`; o tradutor fica em `res.locals.t`. Em `src/i18n/messages/` ficam só as mensagens gerais; cada módulo guarda as suas em `src/modules/<módulo>/messages/`, com as chaves prefixadas pelo nome dele (`users.errors.emailAlreadyInUse`).
 - **Storefront**: ainda vai ser desenvolvido.
 
-## localStorage
+## localStorage e cookies
 
-As chaves de `localStorage` de cada app ficam na constante `storageKeys`, em `src/utils/storage.ts`, no formato `@bazaro:<nome>`.
+As chaves de `localStorage` de cada front ficam na constante `storageKeys`, em `src/utils/storage.ts`, no formato `@bazaro:<nome>`. Na API, os nomes dos cookies ficam em `cookieNames`, em `src/utils/cookies.ts`, em snake_case (`access_token`), porque cookie não aceita `@` nem `:` no nome.
 
 ## Testes
 

@@ -1,0 +1,9 @@
+{
+  "validation": {
+    "login": "Enter your email or nickname.",
+    "password": "Enter your password."
+  },
+  "errors": {
+    "invalidCredentials": "Incorrect email, nickname or password."
+  }
+}
