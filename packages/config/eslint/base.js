@@ -20,6 +20,7 @@ export default defineConfig([
     rules: {
       'simple-import-sort/imports': ['error', { groups: Object.values(importGroups) }],
       'simple-import-sort/exports': 'error',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
   prettier,
