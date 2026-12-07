@@ -17,3 +17,9 @@ export function getTranslator(locale: Locale) {
 export type Translator = ReturnType<typeof getTranslator>;
 
 export type ErrorMessageKey = keyof typeof ptBR.errors;
+
+type ValidationMessageKey = keyof typeof ptBR.validation;
+
+export function isValidationMessageKey(key: string): key is ValidationMessageKey {
+  return key in ptBR.validation;
+}

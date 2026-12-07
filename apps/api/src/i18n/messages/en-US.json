@@ -1,7 +1,16 @@
 {
   "errors": {
     "routeNotFound": "Route not found.",
+    "invalidFields": "Some fields are invalid.",
+    "alreadyInUse": "This value is already in use.",
     "emailAlreadyInUse": "This email is already in use.",
-    "nicknameAlreadyInUse": "This nickname is already in use."
+    "nicknameAlreadyInUse": "This nickname is already in use.",
+    "internal": "Something went wrong. Please try again later."
+  },
+  "validation": {
+    "name": "Name must be between 2 and 100 characters.",
+    "email": "Enter a valid email.",
+    "nickname": "Nickname must be 3 to 30 characters, using only lowercase letters, numbers and _.",
+    "password": "Password must be between 8 and 128 characters."
   }
 }
