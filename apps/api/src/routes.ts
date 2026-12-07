@@ -1,0 +1,19 @@
+import { Router } from 'express';
+
+import { environment } from '@bazaro/monitoring/node';
+
+import { usersRouter } from './modules';
+
+export const routes = Router();
+
+routes.get('/health', (_req, res) => {
+  res.json({ status: 'ok', service: 'Bazaro API' });
+});
+
+routes.use('/users', usersRouter);
+
+if (environment !== 'production') {
+  routes.get('/debug-sentry', () => {
+    throw new Error('Sentry test error from the API');
+  });
+}
