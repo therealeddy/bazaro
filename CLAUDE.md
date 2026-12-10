@@ -42,6 +42,7 @@ Os componentes são os mesmos em todas as lojas; o que muda são as cores. Cada 
 ### `apps/api`
 
 - Roda no Node, mas o build passa pelo tsdown, que junta o código num arquivo só. Por isso os imports não levam extensão, igual nos fronts.
+- As migrations são criadas em local com `pnpm db:migrate` e vão no commit. No Railway, o pre-deploy roda `npm run db:deploy`, que só aplica as pendentes.
 
 ### `apps/landing`
 
@@ -60,6 +61,8 @@ Todos rodam da raiz.
 | `pnpm lint` / `pnpm lint:fix`                 | ESLint: confere / corrige o que der                          |
 | `pnpm prettier` / `pnpm prettier:fix`         | Prettier: confere / formata os arquivos                      |
 | `pnpm docker:up` / `pnpm docker:down`         | Sobe e derruba o Postgres e o Redis locais                   |
+| `pnpm db:migrate`                             | Cria e aplica as migrations do Prisma no banco local         |
+| `pnpm db:generate` / `pnpm db:studio`         | Gera o client do Prisma / abre o Prisma Studio               |
 | `pnpm commit`                                 | Commit guiado no padrão Conventional Commits (commitizen)    |
 
 Pra rodar outra tarefa num app só: `pnpm turbo run <tarefa> --filter=@bazaro/<app>`.
