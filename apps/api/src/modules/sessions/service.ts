@@ -40,4 +40,27 @@ export const sessionsService = {
 
     return startSession(user.id);
   },
+
+  async refresh(refreshToken: string | undefined) {
+    const invalidRefreshToken = new AppError(401, 'sessions.errors.invalidRefreshToken');
+
+    if (!refreshToken) {
+      throw invalidRefreshToken;
+    }
+
+    const session = await sessionsRepository.findByRefreshTokenHash(hashRefreshToken(refreshToken));
+
+    if (!session || session.expiresAt < new Date()) {
+      throw invalidRefreshToken;
+    }
+
+    const wasRevokedNow = await sessionsRepository.revoke(session.id);
+
+    if (!wasRevokedNow) {
+      await sessionsRepository.revokeAllFromUser(session.userId);
+      throw invalidRefreshToken;
+    }
+
+    return startSession(session.userId);
+  },
 };

@@ -4,6 +4,7 @@
     "password": "Informe sua senha."
   },
   "errors": {
-    "invalidCredentials": "E-mail, apelido ou senha incorretos."
+    "invalidCredentials": "E-mail, apelido ou senha incorretos.",
+    "invalidRefreshToken": "Sua sessão expirou. Entre novamente."
   }
 }

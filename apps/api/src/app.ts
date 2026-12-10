@@ -1,3 +1,4 @@
+import cookieParser from 'cookie-parser';
 import express from 'express';
 
 import { setupErrorHandler } from '@bazaro/monitoring/node';
@@ -9,6 +10,7 @@ import { routes } from './routes';
 export const app = express();
 
 app.use(express.json());
+app.use(cookieParser());
 app.use(detectLocale);
 
 app.use(routes);
