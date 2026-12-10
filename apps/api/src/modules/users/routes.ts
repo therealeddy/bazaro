@@ -1,7 +1,9 @@
 import { Router } from 'express';
 
+import { authenticate } from '../../middlewares';
 import { usersController } from './controller';
 
 export const usersRouter = Router();
 
 usersRouter.post('/', usersController.create);
+usersRouter.get('/me', authenticate, usersController.me);

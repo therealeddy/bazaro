@@ -18,4 +18,14 @@ export const usersService = {
 
     return usersRepository.create({ ...data, passwordHash });
   },
+
+  async findById(id: string) {
+    const user = await usersRepository.findById(id);
+
+    if (!user) {
+      throw new AppError(404, 'users.errors.notFound');
+    }
+
+    return user;
+  },
 };

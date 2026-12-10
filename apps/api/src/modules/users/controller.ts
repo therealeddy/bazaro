@@ -11,4 +11,10 @@ export const usersController = {
 
     res.status(201).json(user);
   },
+
+  async me(_req: Request, res: Response) {
+    const user = await usersService.findById(res.locals.userId);
+
+    res.json(user);
+  },
 };

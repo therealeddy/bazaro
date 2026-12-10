@@ -7,6 +7,7 @@ declare global {
     interface Locals {
       locale: Locale;
       t: Translator;
+      userId: string;
     }
   }
 }

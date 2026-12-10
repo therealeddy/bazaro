@@ -7,6 +7,7 @@
   },
   "errors": {
     "emailAlreadyInUse": "This email is already in use.",
-    "nicknameAlreadyInUse": "This nickname is already in use."
+    "nicknameAlreadyInUse": "This nickname is already in use.",
+    "notFound": "User not found."
   }
 }
