@@ -1,7 +1,6 @@
 import type { Request, Response } from 'express';
 
-import { validate } from '../../utils';
-import { setSessionCookies } from './cookies';
+import { setSessionCookies, validate } from '../../utils';
 import { createSessionSchema } from './schemas';
 import { sessionsService } from './service';
 

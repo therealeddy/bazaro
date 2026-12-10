@@ -2,15 +2,15 @@ import { randomUUID } from 'node:crypto';
 import { hash, verify } from '@node-rs/argon2';
 
 import { AppError } from '../../errors';
-import { usersRepository } from '../users/repository';
-import { sessionsRepository } from './repository';
-import type { CreateSessionInput } from './schemas';
 import {
   generateRefreshToken,
   hashRefreshToken,
   REFRESH_TOKEN_MAX_AGE_MS,
   signAccessToken,
-} from './tokens';
+} from '../../utils';
+import { usersRepository } from '../users/repository';
+import { sessionsRepository } from './repository';
+import type { CreateSessionInput } from './schemas';
 
 const passwordHashForUnknownUsers = await hash(randomUUID());
 
