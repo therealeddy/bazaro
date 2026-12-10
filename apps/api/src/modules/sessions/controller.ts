@@ -1,8 +1,12 @@
 import type { Request, Response } from 'express';
 
-import { cookieNames, setSessionCookies, validate } from '../../utils';
+import { clearSessionCookies, cookieNames, setSessionCookies, validate } from '../../utils';
 import { createSessionSchema } from './schemas';
 import { sessionsService } from './service';
+
+function getRefreshToken(req: Request): string | undefined {
+  return req.cookies[cookieNames.refreshToken];
+}
 
 export const sessionsController = {
   async create(req: Request, res: Response) {
@@ -14,10 +18,16 @@ export const sessionsController = {
   },
 
   async refresh(req: Request, res: Response) {
-    const currentRefreshToken: string | undefined = req.cookies[cookieNames.refreshToken];
-    const { accessToken, refreshToken } = await sessionsService.refresh(currentRefreshToken);
+    const { accessToken, refreshToken } = await sessionsService.refresh(getRefreshToken(req));
 
     setSessionCookies(res, accessToken, refreshToken);
+    res.status(204).end();
+  },
+
+  async delete(req: Request, res: Response) {
+    await sessionsService.delete(getRefreshToken(req));
+
+    clearSessionCookies(res);
     res.status(204).end();
   },
 };

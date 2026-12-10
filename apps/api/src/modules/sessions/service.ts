@@ -63,4 +63,10 @@ export const sessionsService = {
 
     return startSession(session.userId);
   },
+
+  async delete(refreshToken: string | undefined) {
+    if (refreshToken) {
+      await sessionsRepository.revokeByRefreshTokenHash(hashRefreshToken(refreshToken));
+    }
+  },
 };

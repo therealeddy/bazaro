@@ -19,6 +19,13 @@ export const sessionsRepository = {
     return count === 1;
   },
 
+  revokeByRefreshTokenHash(refreshTokenHash: string) {
+    return prisma.session.updateMany({
+      where: { refreshTokenHash, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
+  },
+
   revokeAllFromUser(userId: string) {
     return prisma.session.updateMany({
       where: { userId, revokedAt: null },

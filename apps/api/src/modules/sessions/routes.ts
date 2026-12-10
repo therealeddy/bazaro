@@ -6,3 +6,4 @@ export const sessionsRouter = Router();
 
 sessionsRouter.post('/', sessionsController.create);
 sessionsRouter.post('/refresh', sessionsController.refresh);
+sessionsRouter.delete('/', sessionsController.delete);

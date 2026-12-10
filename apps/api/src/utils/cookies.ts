@@ -9,21 +9,30 @@ export const cookieNames = {
   refreshToken: 'refresh_token',
 } as const;
 
-const baseCookieOptions: CookieOptions = {
+const accessTokenCookieOptions: CookieOptions = {
   httpOnly: true,
   secure: environment !== 'local',
   sameSite: 'lax',
 };
 
+const refreshTokenCookieOptions: CookieOptions = {
+  ...accessTokenCookieOptions,
+  path: '/sessions',
+};
+
 export function setSessionCookies(res: Response, accessToken: string, refreshToken: string) {
   res.cookie(cookieNames.accessToken, accessToken, {
-    ...baseCookieOptions,
+    ...accessTokenCookieOptions,
     maxAge: ACCESS_TOKEN_MAX_AGE_MS,
   });
 
   res.cookie(cookieNames.refreshToken, refreshToken, {
-    ...baseCookieOptions,
-    path: '/sessions',
+    ...refreshTokenCookieOptions,
     maxAge: REFRESH_TOKEN_MAX_AGE_MS,
   });
+}
+
+export function clearSessionCookies(res: Response) {
+  res.clearCookie(cookieNames.accessToken, accessTokenCookieOptions);
+  res.clearCookie(cookieNames.refreshToken, refreshTokenCookieOptions);
 }
