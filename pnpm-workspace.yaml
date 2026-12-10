@@ -6,23 +6,18 @@ engineStrict: true
 savePrefix: ''
 
 catalog:
-  '@next/eslint-plugin-next': 16.4.6
   '@sentry/nextjs': 11.17.0
   '@sentry/node': 11.17.0
   '@sentry/react': 11.17.0
   '@sentry/vite-plugin': 11.17.0
-  '@tailwindcss/postcss': 4.3.5
   '@types/node': 24.19.2
   '@types/react': 19.3.0
   '@types/react-dom': 19.3.0
   eslint: 10.15.0
   globals: 17.14.0
-  lucide-react: 1.73.0
   next: 16.4.6
-  next-intl: 4.15.1
   react: 19.3.1
   react-dom: 19.3.1
-  tailwindcss: 4.3.5
   typescript: 6.0.3
   use-intl: 4.15.1
   vitest: 5.1.1
@@ -30,8 +25,10 @@ catalog:
 
 allowBuilds:
   '@parcel/watcher': false
+  '@prisma/engines': true
   '@swc/core': false
   esbuild: true
+  prisma: true
 permissions:
   tsdown:
     skills: false

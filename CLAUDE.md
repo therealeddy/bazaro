@@ -42,6 +42,7 @@ Os componentes são os mesmos em todas as lojas; o que muda são as cores. Cada 
 ### `apps/api`
 
 - Roda no Node, mas o build passa pelo tsdown, que junta o código num arquivo só. Por isso os imports não levam extensão, igual nos fronts.
+- As migrations são criadas em local com `pnpm db:migrate` e vão no commit. No Railway, o pre-deploy roda `npm run db:deploy`, que só aplica as pendentes.
 
 ### `apps/landing`
 
@@ -60,6 +61,8 @@ Todos rodam da raiz.
 | `pnpm lint` / `pnpm lint:fix`                 | ESLint: confere / corrige o que der                          |
 | `pnpm prettier` / `pnpm prettier:fix`         | Prettier: confere / formata os arquivos                      |
 | `pnpm docker:up` / `pnpm docker:down`         | Sobe e derruba o Postgres e o Redis locais                   |
+| `pnpm db:migrate`                             | Cria e aplica as migrations do Prisma no banco local         |
+| `pnpm db:generate` / `pnpm db:studio`         | Gera o client do Prisma / abre o Prisma Studio               |
 | `pnpm commit`                                 | Commit guiado no padrão Conventional Commits (commitizen)    |
 
 Pra rodar outra tarefa num app só: `pnpm turbo run <tarefa> --filter=@bazaro/<app>`.
@@ -77,7 +80,7 @@ Antes de dizer que uma mudança está pronta, rodar `pnpm prettier`, `pnpm lint`
 ## Dependências
 
 - Instalar no pacote que usa, não na raiz: `pnpm add <pacote> --filter @bazaro/<app>`. A raiz só tem as ferramentas do monorepo.
-- Versão usada por mais de um pacote, ou que precisa andar junto com outra, vai no `catalog` do `pnpm-workspace.yaml` e é referenciada como `"catalog:"`.
+- Dependência usada por mais de um app ou pacote do monorepo vai no `catalog` do `pnpm-workspace.yaml` e é referenciada como `"catalog:"`, pra todos usarem a mesma versão. Dependência usada num lugar só fica com a versão no `package.json` dele, mesmo que tenha pacotes irmãos que andam juntos (como os do Prisma na API).
 - Código que roda em produção vai em `packages/shared` ou `packages/monitoring`, nunca em `packages/config`.
 
 ## Variáveis de ambiente
@@ -107,12 +110,12 @@ Os apps falam português (`pt-BR`, o padrão) e inglês americano (`en-US`).
 - Biblioteca: `next-intl` no landing e `use-intl` (o núcleo dela) no dashboard e na API, todos com o mesmo formato de mensagem (ICU).
 - **Landing**: português em `/` e inglês em `/en`, sem detecção automática.
 - **Dashboard**: idioma salvo no `localStorage`, `pt-BR` se não houver nada salvo.
-- **API**: idioma da requisição pelo header `Accept-Language`; o tradutor fica em `res.locals.t`.
+- **API**: idioma da requisição pelo header `Accept-Language`; o tradutor fica em `res.locals.t`. Em `src/i18n/messages/` ficam só as mensagens gerais; cada módulo guarda as suas em `src/modules/<módulo>/messages/`, com as chaves prefixadas pelo nome dele (`users.errors.emailAlreadyInUse`).
 - **Storefront**: ainda vai ser desenvolvido.
 
-## localStorage
+## localStorage e cookies
 
-As chaves de `localStorage` de cada app ficam na constante `storageKeys`, em `src/utils/storage.ts`, no formato `@bazaro:<nome>`.
+As chaves de `localStorage` de cada front ficam na constante `storageKeys`, em `src/utils/storage.ts`, no formato `@bazaro:<nome>`. Na API, os nomes dos cookies ficam em `cookieNames`, em `src/utils/cookies.ts`, em snake_case (`access_token`), porque cookie não aceita `@` nem `:` no nome.
 
 ## Testes
 

@@ -1,5 +1,10 @@
 {
   "errors": {
-    "routeNotFound": "Rota não encontrada."
+    "routeNotFound": "Rota não encontrada.",
+    "unauthenticated": "Você precisa entrar pra continuar.",
+    "invalidBody": "O corpo da requisição precisa ser um JSON válido.",
+    "invalidFields": "Alguns campos estão inválidos.",
+    "alreadyInUse": "Esse dado já está em uso.",
+    "internal": "Algo deu errado. Tente novamente mais tarde."
   }
 }

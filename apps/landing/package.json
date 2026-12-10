@@ -14,20 +14,20 @@
     "@bazaro/shared": "workspace:*",
     "@bazaro/ui": "workspace:*",
     "@sentry/nextjs": "catalog:",
-    "lucide-react": "catalog:",
+    "lucide-react": "1.73.0",
     "next": "catalog:",
-    "next-intl": "catalog:",
+    "next-intl": "4.15.1",
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@bazaro/config": "workspace:*",
-    "@tailwindcss/postcss": "catalog:",
+    "@tailwindcss/postcss": "4.3.5",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "tailwindcss": "catalog:",
+    "tailwindcss": "4.3.5",
     "typescript": "catalog:"
   }
 }

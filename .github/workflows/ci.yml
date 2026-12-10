@@ -38,6 +38,9 @@ jobs:
       - name: Check formatting
         run: pnpm prettier
 
+      - name: Generate Prisma client
+        run: pnpm db:generate
+
       - name: Lint
         run: pnpm lint
 
@@ -46,3 +49,5 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: http://localhost:3000
           NEXT_PUBLIC_DASHBOARD_URL: http://localhost:5173
+          DATABASE_URL: postgresql://bazaro:bazaro@localhost:5432/bazaro
+          JWT_SECRET: ci-only-secret-that-is-at-least-32-characters-long
