@@ -5,6 +5,15 @@ import { Prisma } from '../generated/prisma/client';
 import { isMessageKey, type Translator } from '../i18n';
 
 const UNIQUE_CONSTRAINT_VIOLATION = 'P2002';
+const MALFORMED_JSON = 'entity.parse.failed';
+
+function isMalformedJson(error: unknown) {
+  return error instanceof SyntaxError && 'type' in error && error.type === MALFORMED_JSON;
+}
+
+function isInvalidBody(error: unknown) {
+  return isMalformedJson(error) || (error instanceof ValidationError && error.isBodyInvalid);
+}
 
 function isUniqueConstraintViolation(error: unknown) {
   return (
@@ -24,6 +33,15 @@ function translateInvalidFields(error: ValidationError, t: Translator) {
 
   return fields;
 }
+
+const handleInvalidBodyError: ErrorRequestHandler = (error, _req, res, next) => {
+  if (!isInvalidBody(error)) {
+    next(error);
+    return;
+  }
+
+  res.status(400).json({ error: res.locals.t('errors.invalidBody') });
+};
 
 const handleAppError: ErrorRequestHandler = (error, _req, res, next) => {
   if (!(error instanceof AppError)) {
@@ -58,6 +76,7 @@ const handleUniqueConstraintError: ErrorRequestHandler = (error, _req, res, next
 };
 
 export const handleKnownErrors = [
+  handleInvalidBodyError,
   handleAppError,
   handleValidationError,
   handleUniqueConstraintError,

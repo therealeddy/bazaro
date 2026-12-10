@@ -11,6 +11,10 @@ export class ValidationError extends Error {
     this.name = 'ValidationError';
   }
 
+  get isBodyInvalid() {
+    return this.zodError.issues.some((issue) => issue.path.length === 0);
+  }
+
   get invalidFields() {
     return this.zodError.issues.map((issue) => {
       const field = issue.path.join('.');
