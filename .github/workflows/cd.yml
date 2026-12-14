@@ -94,6 +94,7 @@ jobs:
           VITE_SENTRY_DSN: ${{ vars[format('SENTRY_DSN_{0}', matrix.project)] }}
           VITE_SENTRY_ENVIRONMENT: ${{ env.ENVIRONMENT }}
           VITE_SENTRY_RELEASE: ${{ github.sha }}
+          VITE_API_URL: https://api.${{ vars.DOMAIN }}
           NEXT_PUBLIC_SITE_URL: https://${{ vars.DOMAIN }}
           NEXT_PUBLIC_DASHBOARD_URL: https://app.${{ vars.DOMAIN }}
           VERCEL_ENV: ${{ env.VERCEL_TARGET }}
