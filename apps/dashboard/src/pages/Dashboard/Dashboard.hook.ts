@@ -1,12 +1,13 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 
 import { paths } from '../../routes';
-import { sessionsService } from '../../services';
+import { currentUserQuery, sessionsService } from '../../services';
 
 export function useDashboard() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { data: currentUser } = useQuery(currentUserQuery);
 
   const deleteSession = useMutation({
     mutationFn: sessionsService.delete,
@@ -17,6 +18,7 @@ export function useDashboard() {
   });
 
   return {
+    currentUser,
     isLoggingOut: deleteSession.isPending,
     logOut: () => deleteSession.mutate(),
   };

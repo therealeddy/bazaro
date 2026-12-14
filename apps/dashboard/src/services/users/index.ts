@@ -15,8 +15,11 @@ export const usersService = {
   },
 };
 
+const ONE_MINUTE_MS = 60 * 1000;
+
 export const currentUserQuery = queryOptions({
   queryKey: ['current-user'],
   queryFn: usersService.getCurrent,
   retry: false,
+  staleTime: ONE_MINUTE_MS,
 });
