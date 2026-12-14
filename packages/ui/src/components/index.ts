@@ -4,5 +4,6 @@ export * from './Container';
 export * from './Form';
 export * from './Locale';
 export * from './Logo';
+export * from './Spinner';
 export * from './Theme';
 export * from './Toast';

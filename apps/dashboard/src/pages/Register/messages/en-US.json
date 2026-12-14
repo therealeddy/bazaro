@@ -19,7 +19,6 @@
   },
   "passwordConfirmation": "Confirm password",
   "submit": "Create account",
-  "submitting": "Creating account…",
   "hasAccount": "Already have an account?",
   "login": "Log in",
   "validation": {

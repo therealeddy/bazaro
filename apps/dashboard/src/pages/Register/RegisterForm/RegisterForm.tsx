@@ -81,10 +81,10 @@ export function RegisterForm() {
       <Button
         type="submit"
         size="lg"
-        disabled={isSubmitting}
+        isLoading={isSubmitting}
         className="mt-2 w-full rounded-lg sm:order-1 sm:col-span-2"
       >
-        {isSubmitting ? t('submitting') : t('submit')}
+        {t('submit')}
       </Button>
     </form>
   );
