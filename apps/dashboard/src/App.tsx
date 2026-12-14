@@ -1,4 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { useTranslations } from 'use-intl';
 
 import { ToastProvider } from '@bazaro/ui';
@@ -14,6 +16,8 @@ export function App() {
       <ToastProvider label={t('label')} listLabel={t('listLabel')} closeLabel={t('close')}>
         <AppRoutes />
       </ToastProvider>
+      <Analytics />
+      <SpeedInsights />
     </QueryClientProvider>
   );
 }
