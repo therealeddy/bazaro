@@ -1,12 +1,14 @@
 import { api } from '../api';
 import type { CreateSession } from './types';
 
+export const SESSIONS_URL = '/sessions';
+
 export const sessionsService = {
   async create(session: CreateSession) {
-    await api.post('/sessions', session);
+    await api.post(SESSIONS_URL, session);
   },
 
   async delete() {
-    await api.delete('/sessions');
+    await api.delete(SESSIONS_URL);
   },
 };
