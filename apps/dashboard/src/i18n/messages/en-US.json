@@ -1,5 +1,47 @@
 {
-  "App": {
-    "title": "Bazaro Dashboard"
+  "themeToggle": {
+    "label": "Toggle theme"
+  },
+  "localeSwitcher": {
+    "label": "Language",
+    "locales": {
+      "pt-BR": "Portuguese",
+      "en-US": "English"
+    }
+  },
+  "brandPanel": {
+    "slogan": "Sell what you create.",
+    "description": "Set up your store in minutes and sell any digital product. Payments, downloads and customer accounts are on us."
+  },
+  "passwordVisibility": {
+    "show": "Show password",
+    "hide": "Hide password"
+  },
+  "login": {
+    "title": "Log in to Bazaro",
+    "description": "Use the email or nickname of your account.",
+    "login": "Email or nickname",
+    "password": "Password",
+    "submit": "Log in",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create account"
+  },
+  "register": {
+    "title": "Create your account",
+    "description": "Use it to set up and manage your store.",
+    "name": "Name",
+    "email": "Email",
+    "nickname": "Nickname",
+    "nicknameHint": "3 to 30 characters: lowercase letters, numbers and _.",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "passwordConfirmation": "Confirm password",
+    "submit": "Create account",
+    "hasAccount": "Already have an account?",
+    "login": "Log in"
+  },
+  "dashboard": {
+    "title": "Home",
+    "logout": "Log out"
   }
 }

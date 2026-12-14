@@ -1,5 +1,47 @@
 {
-  "App": {
-    "title": "Painel Bazaro"
+  "themeToggle": {
+    "label": "Alternar tema"
+  },
+  "localeSwitcher": {
+    "label": "Idioma",
+    "locales": {
+      "pt-BR": "Português",
+      "en-US": "Inglês"
+    }
+  },
+  "brandPanel": {
+    "slogan": "Venda o que você cria.",
+    "description": "Monte sua loja em minutos e venda qualquer produto digital. Pagamentos, downloads e contas dos clientes ficam por nossa conta."
+  },
+  "passwordVisibility": {
+    "show": "Mostrar senha",
+    "hide": "Esconder senha"
+  },
+  "login": {
+    "title": "Entrar no Bazaro",
+    "description": "Use o e-mail ou o nickname da sua conta.",
+    "login": "E-mail ou nickname",
+    "password": "Senha",
+    "submit": "Entrar",
+    "noAccount": "Ainda não tem conta?",
+    "createAccount": "Criar conta"
+  },
+  "register": {
+    "title": "Criar sua conta",
+    "description": "Com ela você monta e gerencia a sua loja.",
+    "name": "Nome",
+    "email": "E-mail",
+    "nickname": "Nickname",
+    "nicknameHint": "De 3 a 30 caracteres: letras minúsculas, números e _.",
+    "password": "Senha",
+    "passwordHint": "Pelo menos 8 caracteres.",
+    "passwordConfirmation": "Confirmar senha",
+    "submit": "Criar conta",
+    "hasAccount": "Já tem conta?",
+    "login": "Entrar"
+  },
+  "dashboard": {
+    "title": "Início",
+    "logout": "Sair"
   }
 }
