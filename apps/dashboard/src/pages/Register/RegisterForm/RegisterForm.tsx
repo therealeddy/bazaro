@@ -1,14 +1,17 @@
+import { useId } from 'react';
 import { useTranslations } from 'use-intl';
 
 import { Button, FormField, Input } from '@bazaro/ui';
 
 import { getFieldError } from '../../../services/api/errors';
+import { PasswordRequirements } from './PasswordRequirements';
 import { useRegisterForm } from './RegisterForm.hook';
 
 export function RegisterForm() {
   const t = useTranslations('register');
   const passwordVisibility = useTranslations('passwordVisibility');
-  const { register, errors, isSubmitting, onSubmit } = useRegisterForm();
+  const passwordRequirementsId = useId();
+  const { register, control, errors, isSubmitting, onSubmit } = useRegisterForm();
 
   return (
     <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-x-4 gap-y-5 sm:grid-cols-2">
@@ -45,7 +48,7 @@ export function RegisterForm() {
       <FormField
         label={t('password')}
         error={getFieldError(errors.password, t('validation.password'))}
-        hint={t('passwordHint')}
+        describedBy={passwordRequirementsId}
       >
         <Input
           {...register('password', { deps: ['passwordConfirmation'] })}
@@ -55,6 +58,12 @@ export function RegisterForm() {
           hideLabel={passwordVisibility('hide')}
         />
       </FormField>
+
+      <PasswordRequirements
+        id={passwordRequirementsId}
+        control={control}
+        className="sm:order-1 sm:col-span-2"
+      />
 
       <FormField
         label={t('passwordConfirmation')}
@@ -73,7 +82,7 @@ export function RegisterForm() {
         type="submit"
         size="lg"
         disabled={isSubmitting}
-        className="mt-2 w-full rounded-lg sm:col-span-2"
+        className="mt-2 w-full rounded-lg sm:order-1 sm:col-span-2"
       >
         {isSubmitting ? t('submitting') : t('submit')}
       </Button>

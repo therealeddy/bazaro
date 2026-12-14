@@ -6,7 +6,17 @@
   "nickname": "Nickname",
   "nicknameHint": "De 3 a 30 caracteres: letras minúsculas, números e _.",
   "password": "Senha",
-  "passwordHint": "Pelo menos 8 caracteres.",
+  "passwordRequirements": {
+    "met": "Cumprido:",
+    "pending": "Pendente:",
+    "rules": {
+      "length": "De 8 a 128 caracteres",
+      "uppercase": "Letra maiúscula",
+      "lowercase": "Letra minúscula",
+      "number": "Número",
+      "special": "Caractere especial"
+    }
+  },
   "passwordConfirmation": "Confirmar senha",
   "submit": "Criar conta",
   "submitting": "Criando conta…",
@@ -14,9 +24,9 @@
   "login": "Entrar",
   "validation": {
     "name": "O nome precisa ter entre 2 e 100 caracteres.",
-    "email": "Informe um e-mail válido.",
+    "email": "Informe um e-mail válido, só com letras minúsculas.",
     "nickname": "Use de 3 a 30 caracteres: letras minúsculas, números e _.",
-    "password": "A senha precisa ter entre 8 e 128 caracteres.",
+    "password": "A senha ainda não cumpre todos os requisitos.",
     "passwordConfirmation": "Repita a mesma senha."
   },
   "success": {

@@ -16,7 +16,7 @@ export function useRegisterForm() {
   const navigate = useNavigate();
   const toast = useToast();
 
-  const { register, handleSubmit, setError, formState } = useForm<RegisterFields>({
+  const { register, control, handleSubmit, setError, formState } = useForm<RegisterFields>({
     resolver: zodResolver(registerSchema),
     defaultValues: { name: '', email: '', nickname: '', password: '', passwordConfirmation: '' },
   });
@@ -34,6 +34,7 @@ export function useRegisterForm() {
 
   return {
     register,
+    control,
     errors,
     isSubmitting: createUser.isPending,
     onSubmit: handleSubmit(({ name, email, nickname, password }) =>

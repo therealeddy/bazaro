@@ -6,7 +6,17 @@
   "nickname": "Nickname",
   "nicknameHint": "3 to 30 characters: lowercase letters, numbers and _.",
   "password": "Password",
-  "passwordHint": "At least 8 characters.",
+  "passwordRequirements": {
+    "met": "Met:",
+    "pending": "Pending:",
+    "rules": {
+      "length": "8 to 128 characters",
+      "uppercase": "Uppercase letter",
+      "lowercase": "Lowercase letter",
+      "number": "Number",
+      "special": "Special character"
+    }
+  },
   "passwordConfirmation": "Confirm password",
   "submit": "Create account",
   "submitting": "Creating account…",
@@ -14,9 +24,9 @@
   "login": "Log in",
   "validation": {
     "name": "Name must be between 2 and 100 characters.",
-    "email": "Enter a valid email.",
+    "email": "Enter a valid email, using only lowercase letters.",
     "nickname": "Use 3 to 30 characters: lowercase letters, numbers and _.",
-    "password": "Password must be between 8 and 128 characters.",
+    "password": "Your password doesn't meet all the requirements yet.",
     "passwordConfirmation": "Enter the same password again."
   },
   "success": {
