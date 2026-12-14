@@ -5,4 +5,8 @@ export const sessionsService = {
   async create(session: CreateSession) {
     await api.post('/sessions', session);
   },
+
+  async delete() {
+    await api.delete('/sessions');
+  },
 };
