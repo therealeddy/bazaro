@@ -1,19 +1,17 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router';
 import { useTranslations } from 'use-intl';
 
 import { useToast } from '@bazaro/ui';
 
-import { paths } from '../../../routes';
-import { sessionsService } from '../../../services';
+import { currentUserQuery, sessionsService } from '../../../services';
 import { setFormErrors } from '../../../services/api/errors';
 import { type LoginFields, loginSchema } from './LoginForm.schema';
 
 export function useLoginForm() {
   const t = useTranslations('login');
-  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const toast = useToast();
 
   const { register, handleSubmit, setError, formState } = useForm<LoginFields>({
@@ -25,9 +23,9 @@ export function useLoginForm() {
 
   const createSession = useMutation({
     mutationFn: sessionsService.create,
-    onSuccess: () => {
+    onSuccess: async () => {
+      await queryClient.query(currentUserQuery);
       toast.success(t('success'));
-      navigate(paths.dashboard);
     },
     onError: (error) => setFormErrors(setError, error),
   });
