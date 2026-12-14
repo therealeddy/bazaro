@@ -20,6 +20,8 @@
     "@sentry/react": "catalog:",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/react-query": "5.108.7",
+    "@vercel/analytics": "catalog:",
+    "@vercel/speed-insights": "catalog:",
     "axios": "1.22.0",
     "react": "catalog:",
     "react-dom": "catalog:",
