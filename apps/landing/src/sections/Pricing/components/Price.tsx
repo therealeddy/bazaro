@@ -24,7 +24,7 @@ function CountUp({ to, start }: { to: number; start: number }) {
 }
 
 export function Price({ value, start }: { value: number; start: number }) {
-  const t = useTranslations('Pricing');
+  const t = useTranslations('pricing');
   const { full, before, after } = formatPrice(useLocale(), value);
 
   return (

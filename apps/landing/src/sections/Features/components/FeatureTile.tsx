@@ -20,7 +20,7 @@ import { PurchasesVisual } from './PurchasesVisual';
 import { StockVisual } from './StockVisual';
 import { UrlVisual } from './UrlVisual';
 
-type FeatureId = keyof Messages['Features']['items'];
+type FeatureId = keyof Messages['features']['items'];
 
 type Tile = {
   icon: LucideIcon;
@@ -54,7 +54,7 @@ const TIMING = {
 };
 
 export function FeatureTile({ id, index }: { id: FeatureId; index: number }) {
-  const t = useTranslations('Features.items');
+  const t = useTranslations('features.items');
   const { icon, tone, wide, Visual } = tiles[id];
   const start = TIMING.tiles.start + index * TIMING.tiles.step;
   const wideWithVisual = wide && Visual;

@@ -6,7 +6,7 @@ import { env } from '../../config';
 import { getPathname, type Messages } from '../../i18n';
 import { storageKeys } from '../../utils';
 
-const NAV: { id: keyof Messages['Header']['nav']; href: string }[] = [
+const NAV: { id: keyof Messages['header']['nav']; href: string }[] = [
   { id: 'howItWorks', href: '#how-it-works' },
   { id: 'features', href: '#features' },
   { id: 'pricing', href: '#pricing' },
@@ -14,8 +14,8 @@ const NAV: { id: keyof Messages['Header']['nav']; href: string }[] = [
 ];
 
 export function Header() {
-  const t = useTranslations('Header');
-  const localeSwitcher = useTranslations('LocaleSwitcher');
+  const t = useTranslations('header');
+  const localeSwitcher = useTranslations('localeSwitcher');
   const currentLocale = useLocale();
 
   return (

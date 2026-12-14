@@ -13,7 +13,7 @@ const TIMING = {
 };
 
 export function FinalCta() {
-  const t = useTranslations('FinalCta');
+  const t = useTranslations('finalCta');
 
   return (
     <AnimatedSection className="py-24">

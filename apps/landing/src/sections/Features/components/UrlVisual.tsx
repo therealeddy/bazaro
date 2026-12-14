@@ -11,7 +11,7 @@ const STORE_DOMAIN = '.usebazaro.com';
 const TYPING_STEP = 70;
 
 export function UrlVisual({ start }: { start: number }) {
-  const t = useTranslations('Features');
+  const t = useTranslations('features');
   const storeName = t('storeName');
 
   return (

@@ -1,11 +1,11 @@
 {
-  "Site": {
+  "site": {
     "title": "Bazaro: sua loja de produtos digitais",
     "titleTemplate": "%s · Bazaro",
     "name": "Bazaro",
     "description": "Monte sua loja em minutos e venda qualquer produto digital. Pagamentos, downloads e contas dos clientes ficam por nossa conta."
   },
-  "Header": {
+  "header": {
     "cta": "Criar minha loja",
     "homeLabel": "Bazaro, início",
     "navLabel": "Seções",
@@ -17,14 +17,14 @@
       "faq": "Dúvidas"
     }
   },
-  "LocaleSwitcher": {
+  "localeSwitcher": {
     "label": "Idioma",
     "locales": {
       "pt-BR": "Português",
       "en-US": "Inglês"
     }
   },
-  "Hero": {
+  "hero": {
     "title": "Venda o que você cria.",
     "primaryCta": "Criar minha loja",
     "secondaryCta": "Ver planos",
@@ -71,7 +71,7 @@
       }
     }
   },
-  "HowItWorks": {
+  "howItWorks": {
     "title": "Do zero às primeiras vendas em três passos",
     "stepLabel": "Passo {number}",
     "steps": {
@@ -89,7 +89,7 @@
       }
     }
   },
-  "Features": {
+  "features": {
     "title": "Tudo o que sua loja precisa, sem dor de cabeça",
     "items": {
       "storeLink": {
@@ -135,7 +135,7 @@
       "dollar": "US$ 9.90"
     }
   },
-  "Pricing": {
+  "pricing": {
     "title": "Um plano pra cada fase da sua loja",
     "subtitle": "Troque de plano quando quiser.",
     "perMonth": "/mês",
@@ -176,7 +176,7 @@
       }
     }
   },
-  "Faq": {
+  "faq": {
     "title": "Perguntas frequentes",
     "items": {
       "freeStart": {
@@ -201,16 +201,16 @@
       }
     }
   },
-  "FinalCta": {
+  "finalCta": {
     "title": "Sua loja pode estar no ar ainda hoje.",
     "note": "Comece grátis. Sem cartão de crédito.",
     "cta": "Criar minha loja grátis"
   },
-  "Footer": {
+  "footer": {
     "tagline": "Feito pra quem cria.",
     "copyright": "© {year} Bazaro"
   },
-  "NotFound": {
+  "notFound": {
     "metaTitle": "Página não encontrada",
     "title": "Essa página não existe",
     "description": "O link pode estar errado ou a página mudou de lugar.",

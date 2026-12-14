@@ -7,7 +7,7 @@ import { IconBadge } from '../../../components';
 import type { Messages } from '../../../i18n';
 import { delay, hoverLift, type Tone } from '../../../utils';
 
-type StepId = keyof Messages['HowItWorks']['steps'];
+type StepId = keyof Messages['howItWorks']['steps'];
 
 export const STEPS: StepId[] = ['createStore', 'addProducts', 'sell'];
 
@@ -23,7 +23,7 @@ const TIMING = {
 };
 
 export function StepCard({ id, index }: { id: StepId; index: number }) {
-  const t = useTranslations('HowItWorks');
+  const t = useTranslations('howItWorks');
   const { icon, tone } = stepIcons[id];
   const start = TIMING.cards.start + index * TIMING.cards.step;
 

@@ -9,12 +9,12 @@ import { Link } from '../../i18n';
 const NOT_FOUND_CODE = '404';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('NotFound');
+  const t = await getTranslations('notFound');
   return { title: t('metaTitle') };
 }
 
 export default function NotFound() {
-  const t = useTranslations('NotFound');
+  const t = useTranslations('notFound');
 
   return (
     <main className="grid min-h-dvh place-items-center">

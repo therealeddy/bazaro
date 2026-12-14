@@ -1,6 +1,6 @@
 import type { Messages } from '../i18n';
 
-export type PlanId = keyof Messages['Pricing']['plans'];
+export type PlanId = keyof Messages['pricing']['plans'];
 
 export const PLANS: PlanId[] = ['free', 'pro', 'business'];
 
