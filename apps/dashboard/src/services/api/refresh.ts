@@ -1,7 +1,8 @@
 import axios, { type AxiosError, type AxiosInstance, isAxiosError } from 'axios';
 
+import { queryClient } from '../../config';
 import { SESSIONS_URL, sessionsService } from '../sessions';
-import { clearCurrentUser } from '../users';
+import { currentUserQuery } from '../users';
 
 export function setupSessionRefresh(api: AxiosInstance) {
   let refreshInProgress: Promise<unknown> | null = null;
@@ -22,12 +23,19 @@ export function setupSessionRefresh(api: AxiosInstance) {
     try {
       await refreshSession();
     } catch (refreshError) {
-      if (isUnauthenticated(refreshError)) clearCurrentUser();
+      if (isUnauthenticated(refreshError)) endSession();
       throw refreshError;
     }
 
     return axios.request(error.config!);
   });
+}
+
+function endSession() {
+  const [currentUserKey] = currentUserQuery.queryKey;
+
+  queryClient.setQueryData(currentUserQuery.queryKey, null);
+  queryClient.removeQueries({ predicate: ({ queryKey }) => queryKey[0] !== currentUserKey });
 }
 
 export function isUnauthenticated(error: unknown): error is AxiosError {
