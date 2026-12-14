@@ -13,8 +13,8 @@ export type FormFieldProps = {
   children: ReactNode;
 };
 
-export function getFieldHintId(fieldId: string) {
-  return `${fieldId}-hint`;
+export function getFieldDescriptionId(fieldId: string) {
+  return `${fieldId}-description`;
 }
 
 export function FormField({ label, htmlFor, hint, error, className, children }: FormFieldProps) {
@@ -23,11 +23,11 @@ export function FormField({ label, htmlFor, hint, error, className, children }: 
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
       {hint && !error && (
-        <p id={getFieldHintId(htmlFor)} className="text-sm text-muted">
+        <p id={getFieldDescriptionId(htmlFor)} className="text-sm text-muted">
           {hint}
         </p>
       )}
-      <FieldError>{error}</FieldError>
+      <FieldError id={getFieldDescriptionId(htmlFor)}>{error}</FieldError>
     </div>
   );
 }

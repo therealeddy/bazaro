@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { FormField, getFieldHintId, Input } from '../../../../src';
+import { FormField, getFieldDescriptionId, Input } from '../../../../src';
 
 describe('FormField', () => {
   it('links the label to the field', () => {
@@ -18,7 +18,7 @@ describe('FormField', () => {
   it('describes the field with the hint', () => {
     render(
       <FormField label="Nickname" htmlFor="nickname" hint="At least 3 characters">
-        <Input id="nickname" aria-describedby={getFieldHintId('nickname')} />
+        <Input id="nickname" aria-describedby={getFieldDescriptionId('nickname')} />
       </FormField>,
     );
 
