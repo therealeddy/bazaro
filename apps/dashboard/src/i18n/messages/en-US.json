@@ -37,8 +37,17 @@
     "passwordHint": "At least 8 characters.",
     "passwordConfirmation": "Confirm password",
     "submit": "Create account",
+    "submitting": "Creating account…",
     "hasAccount": "Already have an account?",
-    "login": "Log in"
+    "login": "Log in",
+    "validation": {
+      "name": "Name must be between 2 and 100 characters.",
+      "email": "Enter a valid email.",
+      "nickname": "Use 3 to 30 characters: lowercase letters, numbers and _.",
+      "password": "Password must be between 8 and 128 characters.",
+      "passwordConfirmation": "Enter the same password again."
+    },
+    "unexpectedError": "We couldn't create your account. Try again in a moment."
   },
   "dashboard": {
     "title": "Home",
