@@ -1,11 +1,24 @@
 import type { Locale } from '@bazaro/shared';
 
+import { brandPanelMessages } from '../../layouts';
+import { dashboardMessages, errorPageMessages, loginMessages, registerMessages } from '../../pages';
 import enUS from './en-US.json';
 import ptBR from './pt-BR.json';
 
-export type Messages = typeof ptBR;
-
-export const messages: Record<Locale, Messages> = {
+const globalMessages: Record<Locale, typeof ptBR> = {
   'pt-BR': ptBR,
   'en-US': enUS,
 };
+
+export function getMessages(locale: Locale) {
+  return {
+    ...globalMessages[locale],
+    brandPanel: brandPanelMessages[locale],
+    dashboard: dashboardMessages[locale],
+    errorPage: errorPageMessages[locale],
+    login: loginMessages[locale],
+    register: registerMessages[locale],
+  };
+}
+
+export type Messages = ReturnType<typeof getMessages>;

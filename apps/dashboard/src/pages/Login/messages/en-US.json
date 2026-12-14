@@ -1,0 +1,9 @@
+{
+  "title": "Log in to Bazaro",
+  "description": "Use the email or nickname of your account.",
+  "login": "Email or nickname",
+  "password": "Password",
+  "submit": "Log in",
+  "noAccount": "Don't have an account?",
+  "createAccount": "Create account"
+}

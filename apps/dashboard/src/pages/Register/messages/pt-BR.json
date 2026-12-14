@@ -1,0 +1,23 @@
+{
+  "title": "Criar sua conta",
+  "description": "Com ela você monta e gerencia a sua loja.",
+  "name": "Nome",
+  "email": "E-mail",
+  "nickname": "Nickname",
+  "nicknameHint": "De 3 a 30 caracteres: letras minúsculas, números e _.",
+  "password": "Senha",
+  "passwordHint": "Pelo menos 8 caracteres.",
+  "passwordConfirmation": "Confirmar senha",
+  "submit": "Criar conta",
+  "submitting": "Criando conta…",
+  "hasAccount": "Já tem conta?",
+  "login": "Entrar",
+  "validation": {
+    "name": "O nome precisa ter entre 2 e 100 caracteres.",
+    "email": "Informe um e-mail válido.",
+    "nickname": "Use de 3 a 30 caracteres: letras minúsculas, números e _.",
+    "password": "A senha precisa ter entre 8 e 128 caracteres.",
+    "passwordConfirmation": "Repita a mesma senha."
+  },
+  "unexpectedError": "Não foi possível criar sua conta. Tente de novo em instantes."
+}

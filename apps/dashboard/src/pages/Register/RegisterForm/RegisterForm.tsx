@@ -3,7 +3,7 @@ import { useTranslations } from 'use-intl';
 import { Button, FieldError, FormField, Input } from '@bazaro/ui';
 
 import { getFieldError } from '../../../services/api/schema-error';
-import { useRegisterForm } from './useRegisterForm';
+import { useRegisterForm } from './RegisterForm.hook';
 
 export function RegisterForm() {
   const t = useTranslations('register');

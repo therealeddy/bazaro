@@ -9,53 +9,8 @@
       "en-US": "English"
     }
   },
-  "brandPanel": {
-    "slogan": "Sell what you create.",
-    "description": "Set up your store in minutes and sell any digital product. Payments, downloads and customer accounts are on us."
-  },
   "passwordVisibility": {
     "show": "Show password",
     "hide": "Hide password"
-  },
-  "login": {
-    "title": "Log in to Bazaro",
-    "description": "Use the email or nickname of your account.",
-    "login": "Email or nickname",
-    "password": "Password",
-    "submit": "Log in",
-    "noAccount": "Don't have an account?",
-    "createAccount": "Create account"
-  },
-  "register": {
-    "title": "Create your account",
-    "description": "Use it to set up and manage your store.",
-    "name": "Name",
-    "email": "Email",
-    "nickname": "Nickname",
-    "nicknameHint": "3 to 30 characters: lowercase letters, numbers and _.",
-    "password": "Password",
-    "passwordHint": "At least 8 characters.",
-    "passwordConfirmation": "Confirm password",
-    "submit": "Create account",
-    "submitting": "Creating account…",
-    "hasAccount": "Already have an account?",
-    "login": "Log in",
-    "validation": {
-      "name": "Name must be between 2 and 100 characters.",
-      "email": "Enter a valid email.",
-      "nickname": "Use 3 to 30 characters: lowercase letters, numbers and _.",
-      "password": "Password must be between 8 and 128 characters.",
-      "passwordConfirmation": "Enter the same password again."
-    },
-    "unexpectedError": "We couldn't create your account. Try again in a moment."
-  },
-  "errorPage": {
-    "title": "Something went wrong",
-    "description": "We couldn't show this page. Try again and, if it keeps happening, come back in a little while.",
-    "retry": "Try again"
-  },
-  "dashboard": {
-    "title": "Home",
-    "logout": "Log out"
   }
 }

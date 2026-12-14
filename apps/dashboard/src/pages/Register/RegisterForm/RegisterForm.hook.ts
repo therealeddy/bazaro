@@ -8,7 +8,7 @@ import { paths } from '../../../routes';
 import { usersService } from '../../../services';
 import { getApiError } from '../../../services/api/errors';
 import { setFormErrors } from '../../../services/api/schema-error';
-import { type RegisterFields, registerSchema } from './schema';
+import { type RegisterFields, registerSchema } from './RegisterForm.schema';
 
 export function useRegisterForm() {
   const t = useTranslations('register');

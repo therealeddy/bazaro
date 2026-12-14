@@ -5,7 +5,7 @@ import { getSavedLocale } from '@bazaro/ui';
 
 import { storageKeys } from '../utils';
 import { ChangeLocaleContext } from './hooks';
-import { messages } from './messages';
+import { getMessages } from './messages';
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState(() => getSavedLocale(storageKeys.locale));
@@ -16,7 +16,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   return (
     <ChangeLocaleContext value={setLocale}>
-      <IntlProvider locale={locale} messages={messages[locale]}>
+      <IntlProvider locale={locale} messages={getMessages(locale)}>
         {children}
       </IntlProvider>
     </ChangeLocaleContext>

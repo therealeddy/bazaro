@@ -1,0 +1,9 @@
+{
+  "title": "Entrar no Bazaro",
+  "description": "Use o e-mail ou o nickname da sua conta.",
+  "login": "E-mail ou nickname",
+  "password": "Senha",
+  "submit": "Entrar",
+  "noAccount": "Ainda não tem conta?",
+  "createAccount": "Criar conta"
+}
