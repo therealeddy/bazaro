@@ -1,10 +1,9 @@
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
-import { Button, Container, Logo, ThemeToggle } from '@bazaro/ui';
+import { Button, Container, LocaleSwitcher, Logo, ThemeToggle } from '@bazaro/ui';
 
-import { LocaleSwitcher } from '../../components';
 import { env } from '../../config';
-import type { Messages } from '../../i18n';
+import { getPathname, type Messages } from '../../i18n';
 import { storageKeys } from '../../utils';
 
 const NAV: { id: keyof Messages['Header']['nav']; href: string }[] = [
@@ -16,6 +15,8 @@ const NAV: { id: keyof Messages['Header']['nav']; href: string }[] = [
 
 export function Header() {
   const t = useTranslations('Header');
+  const localeSwitcher = useTranslations('LocaleSwitcher');
+  const currentLocale = useLocale();
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-lg">
@@ -33,7 +34,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <LocaleSwitcher />
+          <LocaleSwitcher
+            label={localeSwitcher('label')}
+            selectedLocale={currentLocale}
+            getLocaleLabel={(locale) => localeSwitcher(`locales.${locale}`)}
+            getHref={(locale) => getPathname({ locale, href: '/' })}
+          />
           <ThemeToggle label={t('themeToggleLabel')} storageKey={storageKeys.theme} />
           <Button asChild size="sm">
             <a href={env.NEXT_PUBLIC_DASHBOARD_URL}>{t('cta')}</a>
