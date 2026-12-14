@@ -1,9 +1,9 @@
 {
   "validation": {
     "name": "Name must be between 2 and 100 characters.",
-    "email": "Enter a valid email.",
+    "email": "Enter a valid email, using only lowercase letters.",
     "nickname": "Nickname must be 3 to 30 characters, using only lowercase letters, numbers and _.",
-    "password": "Password must be between 8 and 128 characters."
+    "password": "Password must be 8 to 128 characters, with an uppercase letter, a lowercase letter, a number and a special character."
   },
   "errors": {
     "emailAlreadyInUse": "This email is already in use.",
