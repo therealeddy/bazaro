@@ -9,6 +9,14 @@
       "en-US": "English"
     }
   },
+  "toast": {
+    "label": "Notification",
+    "listLabel": "Notifications",
+    "close": "Close"
+  },
+  "api": {
+    "unreachable": "We couldn't reach the server. Try again in a moment."
+  },
   "passwordVisibility": {
     "show": "Show password",
     "hide": "Hide password"

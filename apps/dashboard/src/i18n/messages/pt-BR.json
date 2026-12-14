@@ -9,6 +9,14 @@
       "en-US": "Inglês"
     }
   },
+  "toast": {
+    "label": "Notificação",
+    "listLabel": "Notificações",
+    "close": "Fechar"
+  },
+  "api": {
+    "unreachable": "Não foi possível falar com o servidor. Tente de novo em instantes."
+  },
   "passwordVisibility": {
     "show": "Mostrar senha",
     "hide": "Esconder senha"

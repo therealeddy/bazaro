@@ -19,5 +19,8 @@
     "password": "A senha precisa ter entre 8 e 128 caracteres.",
     "passwordConfirmation": "Repita a mesma senha."
   },
-  "unexpectedError": "Não foi possível criar sua conta. Tente de novo em instantes."
+  "success": {
+    "title": "Conta criada",
+    "description": "Agora é só entrar com o seu e-mail ou nickname."
+  }
 }

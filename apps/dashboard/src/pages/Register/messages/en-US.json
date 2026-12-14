@@ -19,5 +19,8 @@
     "password": "Password must be between 8 and 128 characters.",
     "passwordConfirmation": "Enter the same password again."
   },
-  "unexpectedError": "We couldn't create your account. Try again in a moment."
+  "success": {
+    "title": "Account created",
+    "description": "Now log in with your email or nickname."
+  }
 }

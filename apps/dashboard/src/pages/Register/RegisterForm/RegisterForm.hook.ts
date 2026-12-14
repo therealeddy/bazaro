@@ -4,15 +4,17 @@ import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { useTranslations } from 'use-intl';
 
+import { useToast } from '@bazaro/ui';
+
 import { paths } from '../../../routes';
 import { usersService } from '../../../services';
-import { getApiError } from '../../../services/api/errors';
-import { setFormErrors } from '../../../services/api/schema-error';
+import { setFormErrors } from '../../../services/api/errors';
 import { type RegisterFields, registerSchema } from './RegisterForm.schema';
 
 export function useRegisterForm() {
   const t = useTranslations('register');
   const navigate = useNavigate();
+  const toast = useToast();
 
   const { register, handleSubmit, setError, formState } = useForm<RegisterFields>({
     resolver: zodResolver(registerSchema),
@@ -23,8 +25,11 @@ export function useRegisterForm() {
 
   const createUser = useMutation({
     mutationFn: usersService.create,
-    onSuccess: () => navigate(paths.login),
-    onError: (error) => setFormErrors(setError, getApiError(error), t('unexpectedError')),
+    onSuccess: () => {
+      toast.success(t('success.title'), t('success.description'));
+      navigate(paths.login);
+    },
+    onError: (error) => setFormErrors(setError, error),
   });
 
   return {

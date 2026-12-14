@@ -1,8 +1,8 @@
 import { useTranslations } from 'use-intl';
 
-import { Button, FieldError, FormField, Input } from '@bazaro/ui';
+import { Button, FormField, Input } from '@bazaro/ui';
 
-import { getFieldError } from '../../../services/api/schema-error';
+import { getFieldError } from '../../../services/api/errors';
 import { useRegisterForm } from './RegisterForm.hook';
 
 export function RegisterForm() {
@@ -68,8 +68,6 @@ export function RegisterForm() {
           hideLabel={passwordVisibility('hide')}
         />
       </FormField>
-
-      <FieldError className="sm:col-span-2">{errors.root?.message}</FieldError>
 
       <Button
         type="submit"

@@ -1,9 +1,10 @@
-import { createBrowserRouter, Navigate } from 'react-router';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
 
 import { DashboardPage, ErrorPage, LoginPage, RegisterPage } from '../pages';
+import { useApiErrorToast } from '../services/api/errors';
 import { paths } from './paths';
 
-export const router = createBrowserRouter([
+const router = createBrowserRouter([
   {
     errorElement: <ErrorPage />,
     children: [
@@ -14,3 +15,9 @@ export const router = createBrowserRouter([
     ],
   },
 ]);
+
+export function AppRoutes() {
+  useApiErrorToast();
+
+  return <RouterProvider router={router} />;
+}
