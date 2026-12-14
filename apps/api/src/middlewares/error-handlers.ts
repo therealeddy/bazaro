@@ -49,7 +49,12 @@ const handleAppError: ErrorRequestHandler = (error, _req, res, next) => {
     return;
   }
 
-  res.status(error.statusCode).json({ error: res.locals.t(error.messageKey) });
+  const message = res.locals.t(error.messageKey);
+
+  res.status(error.statusCode).json({
+    error: message,
+    ...(error.field && { fields: { [error.field]: message } }),
+  });
 };
 
 const handleValidationError: ErrorRequestHandler = (error, _req, res, next) => {
