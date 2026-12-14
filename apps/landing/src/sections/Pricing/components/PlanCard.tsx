@@ -9,7 +9,7 @@ import type { Messages } from '../../../i18n';
 import { delay, hoverLift, type Tone } from '../../../utils';
 import { Price } from './Price';
 
-type PlanFeature = keyof Messages['Pricing']['features'];
+type PlanFeature = keyof Messages['pricing']['features'];
 
 type Plan = {
   icon: LucideIcon;
@@ -41,7 +41,7 @@ const TIMING = {
 };
 
 export function PlanCard({ id, index }: { id: PlanId; index: number }) {
-  const t = useTranslations('Pricing');
+  const t = useTranslations('pricing');
   const { icon, tone, features, highlighted } = plans[id];
   const start = TIMING.cards.start + index * TIMING.cards.step;
 

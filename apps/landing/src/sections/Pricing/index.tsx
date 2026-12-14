@@ -7,7 +7,7 @@ import { PLANS } from '../../config';
 import { IncludedInAllPlans, PlanCard } from './components';
 
 export function Pricing() {
-  const t = useTranslations('Pricing');
+  const t = useTranslations('pricing');
 
   return (
     <AnimatedSection id="pricing" className="scroll-mt-16 py-24">

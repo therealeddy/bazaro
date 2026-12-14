@@ -13,7 +13,7 @@ import { cn } from '@bazaro/ui';
 import type { Messages } from '../../../i18n';
 import { delay, hoverLift } from '../../../utils';
 
-type ProductId = keyof Messages['Hero']['products'];
+type ProductId = keyof Messages['hero']['products'];
 
 export const PRODUCTS: ProductId[] = ['program', 'ebook', 'presets', 'spreadsheet'];
 
@@ -31,7 +31,7 @@ const TIMING = {
 };
 
 export function ProductCard({ id, index }: { id: ProductId; index: number }) {
-  const t = useTranslations('Hero.products');
+  const t = useTranslations('hero.products');
   const { icon: Icon, gradient } = covers[id];
   const start = TIMING.cards.start + index * TIMING.cards.step;
 

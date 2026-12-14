@@ -6,7 +6,7 @@ import { AnimatedSection, SectionHeading } from '../../components';
 import { StepCard, STEPS } from './components';
 
 export function HowItWorks() {
-  const t = useTranslations('HowItWorks');
+  const t = useTranslations('howItWorks');
 
   return (
     <AnimatedSection

@@ -9,8 +9,8 @@ function serialize(data: object) {
 
 export function StructuredData() {
   const locale = useLocale();
-  const site = useTranslations('Site');
-  const pricing = useTranslations('Pricing');
+  const site = useTranslations('site');
+  const pricing = useTranslations('pricing');
 
   const siteUrl = getHomeUrl(routing.defaultLocale);
   const pageUrl = getHomeUrl(locale);

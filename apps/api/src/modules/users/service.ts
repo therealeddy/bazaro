@@ -7,11 +7,11 @@ import type { CreateUserInput } from './schemas';
 export const usersService = {
   async create({ password, ...data }: CreateUserInput) {
     if (await usersRepository.findByEmail(data.email)) {
-      throw new AppError(409, 'users.errors.emailAlreadyInUse');
+      throw new AppError(409, 'users.errors.emailAlreadyInUse', 'email');
     }
 
     if (await usersRepository.findByNickname(data.nickname)) {
-      throw new AppError(409, 'users.errors.nicknameAlreadyInUse');
+      throw new AppError(409, 'users.errors.nicknameAlreadyInUse', 'nickname');
     }
 
     const passwordHash = await hash(password);

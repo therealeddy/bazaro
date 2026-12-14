@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { Container, Logo } from '@bazaro/ui';
 
 export function Footer() {
-  const t = useTranslations('Footer');
+  const t = useTranslations('footer');
 
   return (
     <footer className="border-t border-line">

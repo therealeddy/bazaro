@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
 
-  const t = await getTranslations({ locale, namespace: 'Site' });
+  const t = await getTranslations({ locale, namespace: 'site' });
   const title = t('title');
   const description = t('description');
 

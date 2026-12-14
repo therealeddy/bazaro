@@ -1,0 +1,35 @@
+{
+  "title": "Create your account",
+  "description": "Use it to set up and manage your store.",
+  "name": "Name",
+  "email": "Email",
+  "nickname": "Nickname",
+  "nicknameHint": "3 to 30 characters: lowercase letters, numbers and _.",
+  "password": "Password",
+  "passwordRequirements": {
+    "met": "Met:",
+    "pending": "Pending:",
+    "rules": {
+      "length": "8 to 128 characters",
+      "uppercase": "Uppercase letter",
+      "lowercase": "Lowercase letter",
+      "number": "Number",
+      "special": "Special character"
+    }
+  },
+  "passwordConfirmation": "Confirm password",
+  "submit": "Create account",
+  "hasAccount": "Already have an account?",
+  "login": "Log in",
+  "validation": {
+    "name": "Name must be between 2 and 100 characters.",
+    "email": "Enter a valid email, using only lowercase letters.",
+    "nickname": "Use 3 to 30 characters: lowercase letters, numbers and _.",
+    "password": "Your password doesn't meet all the requirements yet.",
+    "passwordConfirmation": "Enter the same password again."
+  },
+  "success": {
+    "title": "Account created",
+    "description": "Now log in with your email or nickname."
+  }
+}

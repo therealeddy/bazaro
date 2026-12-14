@@ -15,7 +15,7 @@ import { cn } from '@bazaro/ui';
 import type { Messages } from '../../../i18n';
 import { delay, hoverLift, type Tone, tones } from '../../../utils';
 
-type IdeaId = keyof Messages['Hero']['ideas']['items'];
+type IdeaId = keyof Messages['hero']['ideas']['items'];
 
 const IDEAS: IdeaId[] = ['ebooks', 'executables', 'templates', 'presets', 'sounds', 'spreadsheets'];
 
@@ -38,7 +38,7 @@ const chip = cn(
 const ideaDelay = (position: number) => delay(TIMING.start + position * TIMING.step);
 
 export function Ideas() {
-  const t = useTranslations('Hero.ideas');
+  const t = useTranslations('hero.ideas');
 
   return (
     <div className="mt-20 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:gap-8">

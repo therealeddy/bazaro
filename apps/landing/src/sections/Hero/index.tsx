@@ -9,7 +9,7 @@ import type { Messages } from '../../i18n';
 import { delay } from '../../utils';
 import { Ideas, ProductCard, PRODUCTS } from './components';
 
-const PERKS: (keyof Messages['Hero']['perks'])[] = ['freeStart', 'noCard'];
+const PERKS: (keyof Messages['hero']['perks'])[] = ['freeStart', 'noCard'];
 
 const TIMING = {
   typing: { start: 150, step: 55 },
@@ -19,8 +19,8 @@ const TIMING = {
 };
 
 export function Hero() {
-  const t = useTranslations('Hero');
-  const site = useTranslations('Site');
+  const t = useTranslations('hero');
+  const site = useTranslations('site');
   const title = t('title');
 
   return (

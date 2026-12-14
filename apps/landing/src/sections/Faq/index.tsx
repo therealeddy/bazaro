@@ -13,7 +13,7 @@ import { AnimatedSection, IconBadge, SectionHeading } from '../../components';
 import type { Messages } from '../../i18n';
 import { delay } from '../../utils';
 
-const QUESTIONS: (keyof Messages['Faq']['items'])[] = [
+const QUESTIONS: (keyof Messages['faq']['items'])[] = [
   'freeStart',
   'productTypes',
   'payouts',
@@ -27,7 +27,7 @@ const TIMING = {
 };
 
 export function Faq() {
-  const t = useTranslations('Faq');
+  const t = useTranslations('faq');
 
   return (
     <AnimatedSection id="faq" className="scroll-mt-16 border-y border-line bg-surface py-24">
