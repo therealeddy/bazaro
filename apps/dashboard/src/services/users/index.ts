@@ -1,5 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
 
+import { queryClient } from '../../config';
 import { api } from '../api';
 import { isUnauthenticated } from '../api/refresh';
 import type { CreateUser, User } from './types';
@@ -31,3 +32,7 @@ export const currentUserQuery = queryOptions({
   retry: false,
   staleTime: ONE_MINUTE_MS,
 });
+
+export function clearCurrentUser() {
+  queryClient.setQueryData(currentUserQuery.queryKey, null);
+}

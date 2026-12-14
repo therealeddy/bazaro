@@ -1,11 +1,10 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { useTranslations } from 'use-intl';
 
 import { ToastProvider } from '@bazaro/ui';
 
+import { queryClient } from './config';
 import { AppRoutes } from './routes';
-
-const queryClient = new QueryClient();
 
 export function App() {
   const t = useTranslations('toast');
