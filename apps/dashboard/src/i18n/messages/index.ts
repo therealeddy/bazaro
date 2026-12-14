@@ -1,7 +1,13 @@
 import type { Locale } from '@bazaro/shared';
 
 import { brandPanelMessages } from '../../layouts';
-import { dashboardMessages, errorPageMessages, loginMessages, registerMessages } from '../../pages';
+import {
+  dashboardMessages,
+  errorPageMessages,
+  loadingPageMessages,
+  loginMessages,
+  registerMessages,
+} from '../../pages';
 import enUS from './en-US.json';
 import ptBR from './pt-BR.json';
 
@@ -16,6 +22,7 @@ export function getMessages(locale: Locale) {
     brandPanel: brandPanelMessages[locale],
     dashboard: dashboardMessages[locale],
     errorPage: errorPageMessages[locale],
+    loadingPage: loadingPageMessages[locale],
     login: loginMessages[locale],
     register: registerMessages[locale],
   };

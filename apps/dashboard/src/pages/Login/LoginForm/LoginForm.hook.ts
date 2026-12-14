@@ -24,7 +24,7 @@ export function useLoginForm() {
   const createSession = useMutation({
     mutationFn: sessionsService.create,
     onSuccess: async () => {
-      await queryClient.query(currentUserQuery);
+      await queryClient.query({ ...currentUserQuery, staleTime: 0 });
       toast.success(t('success'));
     },
     onError: (error) => setFormErrors(setError, error),

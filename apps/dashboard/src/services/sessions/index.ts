@@ -8,6 +8,10 @@ export const sessionsService = {
     await api.post(SESSIONS_URL, session);
   },
 
+  async refresh() {
+    await api.post(`${SESSIONS_URL}/refresh`);
+  },
+
   async delete() {
     await api.delete(SESSIONS_URL);
   },

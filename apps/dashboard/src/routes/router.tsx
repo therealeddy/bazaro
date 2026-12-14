@@ -1,12 +1,18 @@
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
+import { Suspense } from 'react';
+import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router';
 
-import { DashboardPage, ErrorPage, LoginPage, RegisterPage } from '../pages';
+import { DashboardPage, ErrorPage, LoadingPage, LoginPage, RegisterPage } from '../pages';
 import { useApiErrorToast } from '../services/api/errors';
 import { GuestRoutes, PrivateRoutes } from './guards';
 import { paths } from './paths';
 
 const router = createBrowserRouter([
   {
+    element: (
+      <Suspense fallback={<LoadingPage />}>
+        <Outlet />
+      </Suspense>
+    ),
     errorElement: <ErrorPage />,
     children: [
       {

@@ -1,6 +1,7 @@
 import { queryOptions } from '@tanstack/react-query';
 
 import { api } from '../api';
+import { isUnauthenticated } from '../api/refresh';
 import type { CreateUser, User } from './types';
 
 const USERS_URL = '/users';
@@ -12,8 +13,13 @@ export const usersService = {
   },
 
   async getCurrent() {
-    const { data } = await api.get<User>(`${USERS_URL}/me`);
-    return data;
+    try {
+      const { data } = await api.get<User>(`${USERS_URL}/me`);
+      return data;
+    } catch (error) {
+      if (isUnauthenticated(error)) return null;
+      throw error;
+    }
   },
 };
 

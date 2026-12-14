@@ -1,13 +1,13 @@
 import axios, { type AxiosError, type AxiosInstance, isAxiosError } from 'axios';
 
-import { SESSIONS_URL } from '../sessions';
+import { SESSIONS_URL, sessionsService } from '../sessions';
 
 export function setupSessionRefresh(api: AxiosInstance) {
   let refreshInProgress: Promise<unknown> | null = null;
 
   function refreshSession() {
     refreshInProgress ??= navigator.locks
-      .request('session-refresh', () => api.post(`${SESSIONS_URL}/refresh`))
+      .request('session-refresh', () => sessionsService.refresh())
       .finally(() => {
         refreshInProgress = null;
       });
@@ -23,10 +23,10 @@ export function setupSessionRefresh(api: AxiosInstance) {
   });
 }
 
+export function isUnauthenticated(error: unknown): error is AxiosError {
+  return isAxiosError(error) && error.response?.status === 401;
+}
+
 function isAccessTokenExpired(error: unknown): error is AxiosError {
-  return (
-    isAxiosError(error) &&
-    error.response?.status === 401 &&
-    !error.config?.url?.startsWith(SESSIONS_URL)
-  );
+  return isUnauthenticated(error) && !error.config?.url?.startsWith(SESSIONS_URL);
 }
