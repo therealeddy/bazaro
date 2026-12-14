@@ -2,7 +2,7 @@ import { useTranslations } from 'use-intl';
 
 import { AuthFooter, AuthHeading, AuthLayout } from '../../layouts';
 import { paths } from '../../routes';
-import { LoginForm } from './components';
+import { LoginForm } from './LoginForm';
 
 export function LoginPage() {
   const t = useTranslations('login');

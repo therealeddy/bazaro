@@ -1,26 +1,20 @@
-import type { FormEvent } from 'react';
-import { useNavigate } from 'react-router';
 import { useTranslations } from 'use-intl';
 
 import { Button, FormField, Input } from '@bazaro/ui';
 
-import { paths } from '../../../../routes';
+import { getFieldError } from '../../../services/api/errors';
+import { useLoginForm } from './LoginForm.hook';
 
 export function LoginForm() {
   const t = useTranslations('login');
   const passwordVisibility = useTranslations('passwordVisibility');
-  const navigate = useNavigate();
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    navigate(paths.dashboard);
-  }
+  const { register, errors, isSubmitting, onSubmit } = useLoginForm();
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
-      <FormField label={t('login')}>
+    <form noValidate onSubmit={onSubmit} className="mt-8 flex flex-col gap-5">
+      <FormField label={t('login')} error={getFieldError(errors.login, t('validation.login'))}>
         <Input
-          name="login"
+          {...register('login')}
           type="text"
           autoComplete="username"
           autoCapitalize="none"
@@ -28,9 +22,12 @@ export function LoginForm() {
         />
       </FormField>
 
-      <FormField label={t('password')}>
+      <FormField
+        label={t('password')}
+        error={getFieldError(errors.password, t('validation.password'))}
+      >
         <Input
-          name="password"
+          {...register('password')}
           isPassword
           autoComplete="current-password"
           showLabel={passwordVisibility('show')}
@@ -38,7 +35,7 @@ export function LoginForm() {
         />
       </FormField>
 
-      <Button type="submit" size="lg" className="mt-2 w-full rounded-lg">
+      <Button type="submit" size="lg" isLoading={isSubmitting} className="mt-2 w-full rounded-lg">
         {t('submit')}
       </Button>
     </form>

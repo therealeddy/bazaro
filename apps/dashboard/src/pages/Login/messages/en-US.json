@@ -5,5 +5,10 @@
   "password": "Password",
   "submit": "Log in",
   "noAccount": "Don't have an account?",
-  "createAccount": "Create account"
+  "createAccount": "Create account",
+  "validation": {
+    "login": "Enter your email or nickname.",
+    "password": "Enter your password."
+  },
+  "success": "You're logged in."
 }
