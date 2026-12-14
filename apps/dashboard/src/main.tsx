@@ -19,6 +19,7 @@ initMonitoring({
 applySavedTheme(storageKeys.theme);
 
 createRoot(document.getElementById('root')!, {
+  onCaughtError: reactErrorHandler(),
   onUncaughtError: reactErrorHandler(),
 }).render(
   <StrictMode>

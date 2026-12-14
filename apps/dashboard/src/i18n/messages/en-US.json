@@ -49,6 +49,11 @@
     },
     "unexpectedError": "We couldn't create your account. Try again in a moment."
   },
+  "errorPage": {
+    "title": "Something went wrong",
+    "description": "We couldn't show this page. Try again and, if it keeps happening, come back in a little while.",
+    "retry": "Try again"
+  },
   "dashboard": {
     "title": "Home",
     "logout": "Log out"
