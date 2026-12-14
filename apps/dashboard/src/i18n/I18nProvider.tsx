@@ -1,18 +1,24 @@
-import { type ReactNode, useEffect } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { IntlProvider } from 'use-intl';
 
-import type { Locale } from '@bazaro/shared';
+import { getSavedLocale } from '@bazaro/ui';
 
-import { messages } from './messages';
+import { storageKeys } from '../utils';
+import { ChangeLocaleContext } from './hooks';
+import { getMessages } from './messages';
 
-export function I18nProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [locale, setLocale] = useState(() => getSavedLocale(storageKeys.locale));
+
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
   return (
-    <IntlProvider locale={locale} messages={messages[locale]}>
-      {children}
-    </IntlProvider>
+    <ChangeLocaleContext value={setLocale}>
+      <IntlProvider locale={locale} messages={getMessages(locale)}>
+        {children}
+      </IntlProvider>
+    </ChangeLocaleContext>
   );
 }

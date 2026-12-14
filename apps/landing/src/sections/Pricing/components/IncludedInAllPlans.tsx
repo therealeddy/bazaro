@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import type { Messages } from '../../../i18n';
 import { delay } from '../../../utils';
 
-const INCLUDED: (keyof Messages['Pricing']['included']['items'])[] = [
+const INCLUDED: (keyof Messages['pricing']['included']['items'])[] = [
   'storeLink',
   'payment',
   'delivery',
@@ -16,7 +16,7 @@ const TIMING = { start: 700, step: 60 };
 const includedDelay = (position: number) => delay(TIMING.start + position * TIMING.step);
 
 export function IncludedInAllPlans() {
-  const t = useTranslations('Pricing.included');
+  const t = useTranslations('pricing.included');
 
   return (
     <div className="mt-12 flex flex-col items-center gap-4 text-sm">

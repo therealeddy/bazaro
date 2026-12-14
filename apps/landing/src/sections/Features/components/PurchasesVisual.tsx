@@ -5,7 +5,7 @@ import type { Messages } from '../../../i18n';
 import { delay } from '../../../utils';
 import { panel } from '../styles';
 
-const PURCHASES: (keyof Messages['Features']['purchases']['items'])[] = ['ebook', 'spreadsheet'];
+const PURCHASES: (keyof Messages['features']['purchases']['items'])[] = ['ebook', 'spreadsheet'];
 
 const TIMING = {
   rows: 120,
@@ -13,7 +13,7 @@ const TIMING = {
 };
 
 export function PurchasesVisual({ start }: { start: number }) {
-  const t = useTranslations('Features.purchases');
+  const t = useTranslations('features.purchases');
 
   return (
     <div className={panel}>

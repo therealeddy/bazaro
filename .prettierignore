@@ -1,5 +1,6 @@
 pnpm-lock.yaml
 dist/
+**/src/generated/
 .next/
 .turbo/
 next-env.d.ts

@@ -1,11 +1,11 @@
 {
-  "Site": {
+  "site": {
     "title": "Bazaro: your digital products store",
     "titleTemplate": "%s · Bazaro",
     "name": "Bazaro",
     "description": "Set up your store in minutes and sell any digital product. Payments, downloads and customer accounts are on us."
   },
-  "Header": {
+  "header": {
     "cta": "Create my store",
     "homeLabel": "Bazaro, home",
     "navLabel": "Sections",
@@ -17,14 +17,14 @@
       "faq": "FAQ"
     }
   },
-  "LocaleSwitcher": {
+  "localeSwitcher": {
     "label": "Language",
     "locales": {
       "pt-BR": "Portuguese",
       "en-US": "English"
     }
   },
-  "Hero": {
+  "hero": {
     "title": "Sell what you create.",
     "primaryCta": "Create my store",
     "secondaryCta": "See pricing",
@@ -71,7 +71,7 @@
       }
     }
   },
-  "HowItWorks": {
+  "howItWorks": {
     "title": "From zero to your first sales in three steps",
     "stepLabel": "Step {number}",
     "steps": {
@@ -89,7 +89,7 @@
       }
     }
   },
-  "Features": {
+  "features": {
     "title": "Everything your store needs, without the headache",
     "items": {
       "storeLink": {
@@ -135,7 +135,7 @@
       "dollar": "US$ 9.90"
     }
   },
-  "Pricing": {
+  "pricing": {
     "title": "A plan for every stage of your store",
     "subtitle": "Switch plans whenever you want.",
     "perMonth": "/mo",
@@ -176,7 +176,7 @@
       }
     }
   },
-  "Faq": {
+  "faq": {
     "title": "Frequently asked questions",
     "items": {
       "freeStart": {
@@ -201,16 +201,16 @@
       }
     }
   },
-  "FinalCta": {
+  "finalCta": {
     "title": "Your store can be live today.",
     "note": "Start for free. No credit card.",
     "cta": "Create my free store"
   },
-  "Footer": {
+  "footer": {
     "tagline": "Made for creators.",
     "copyright": "© {year} Bazaro"
   },
-  "NotFound": {
+  "notFound": {
     "metaTitle": "Page not found",
     "title": "This page doesn’t exist",
     "description": "The link may be wrong or the page has moved.",

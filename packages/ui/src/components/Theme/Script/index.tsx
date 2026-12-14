@@ -1,9 +1,11 @@
-export function ThemeScript({ storageKey }: { storageKey: string }) {
-  const applySavedTheme = `try {
-    if (localStorage.getItem(${JSON.stringify(storageKey)}) === 'light') {
-      document.documentElement.dataset.theme = 'light';
-    }
-  } catch {}`;
+export function applySavedTheme(storageKey: string) {
+  if (localStorage.getItem(storageKey) === 'light') {
+    document.documentElement.dataset.theme = 'light';
+  }
+}
 
-  return <script dangerouslySetInnerHTML={{ __html: applySavedTheme }} />;
+export function ThemeScript({ storageKey }: { storageKey: string }) {
+  const script = `try { (${applySavedTheme.toString()})(${JSON.stringify(storageKey)}) } catch {}`;
+
+  return <script dangerouslySetInnerHTML={{ __html: script }} />;
 }

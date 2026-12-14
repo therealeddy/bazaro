@@ -33,6 +33,22 @@ describe('Button', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  it('shows the spinner, keeps its name and blocks clicks while loading', async () => {
+    const onClick = vi.fn();
+    render(
+      <Button onClick={onClick} isLoading>
+        Save
+      </Button>,
+    );
+
+    const button = screen.getByRole('button', { name: 'Save' });
+    await userEvent.click(button);
+
+    expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(button.querySelector('svg')).toBeInTheDocument();
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it('renders the child element with the button styles when asChild is set', () => {
     render(
       <Button asChild variant="outline">

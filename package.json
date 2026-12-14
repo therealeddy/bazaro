@@ -23,6 +23,9 @@
     "prettier:fix": "prettier --write .",
     "docker:up": "docker compose up -d --wait",
     "docker:down": "docker compose down",
+    "db:generate": "pnpm --filter @bazaro/api db:generate",
+    "db:migrate": "pnpm --filter @bazaro/api db:migrate",
+    "db:studio": "pnpm --filter @bazaro/api db:studio",
     "commit": "cz"
   },
   "config": {

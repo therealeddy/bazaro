@@ -1,5 +1,10 @@
 {
   "errors": {
-    "routeNotFound": "Route not found."
+    "routeNotFound": "Route not found.",
+    "unauthenticated": "You need to sign in to continue.",
+    "invalidBody": "The request body must be valid JSON.",
+    "invalidFields": "Some fields are invalid.",
+    "alreadyInUse": "This value is already in use.",
+    "internal": "Something went wrong. Please try again later."
   }
 }

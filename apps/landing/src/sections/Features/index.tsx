@@ -6,7 +6,7 @@ import { AnimatedSection, SectionHeading } from '../../components';
 import { FEATURES, FeatureTile } from './components';
 
 export function Features() {
-  const t = useTranslations('Features');
+  const t = useTranslations('features');
 
   return (
     <AnimatedSection id="features" className="scroll-mt-16 py-24">

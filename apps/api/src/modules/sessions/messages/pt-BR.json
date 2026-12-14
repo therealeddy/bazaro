@@ -1,0 +1,10 @@
+{
+  "validation": {
+    "login": "Informe seu e-mail ou nickname.",
+    "password": "Informe sua senha."
+  },
+  "errors": {
+    "invalidCredentials": "E-mail, nickname ou senha incorretos.",
+    "invalidRefreshToken": "Sua sessão expirou. Entre novamente."
+  }
+}

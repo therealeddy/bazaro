@@ -7,7 +7,7 @@ import { pill } from '../styles';
 const SWAP_MS = 2500;
 
 export function CurrencyVisual() {
-  const t = useTranslations('Features.currency');
+  const t = useTranslations('features.currency');
 
   return (
     <div className={pill}>

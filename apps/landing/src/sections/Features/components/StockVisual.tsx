@@ -10,7 +10,7 @@ const STOCK = { levels: [7, 5, 3, 2, 8, 6], max: 10 };
 const STEP_MS = 1800;
 
 export function StockVisual() {
-  const t = useTranslations('Features.stock');
+  const t = useTranslations('features.stock');
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
