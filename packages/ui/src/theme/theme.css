@@ -47,8 +47,16 @@
 }
 
 @theme {
+  --animate-check-in: check-in 150ms ease-out;
   --animate-toast-in: toast-in 200ms ease-out;
   --animate-toast-out: toast-out 200ms ease-in forwards;
+
+  @keyframes check-in {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
 
   @keyframes toast-in {
     from {

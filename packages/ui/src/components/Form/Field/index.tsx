@@ -11,14 +11,23 @@ export type FormFieldProps = {
   label: string;
   hint?: string;
   error?: string;
+  describedBy?: string;
   className?: string;
   children: ReactNode;
 };
 
-export function FormField({ label, hint, error, className, children }: FormFieldProps) {
+export function FormField({
+  label,
+  hint,
+  error,
+  describedBy,
+  className,
+  children,
+}: FormFieldProps) {
   const id = useId();
   const descriptionId = `${id}-description`;
   const hasDescription = Boolean(hint || error);
+  const descriptionIds = [hasDescription && descriptionId, describedBy].filter(Boolean);
 
   return (
     <div className={cn('flex flex-col gap-2', className)}>
@@ -27,7 +36,7 @@ export function FormField({ label, hint, error, className, children }: FormField
         value={{
           id,
           'aria-invalid': Boolean(error),
-          'aria-describedby': hasDescription ? descriptionId : undefined,
+          'aria-describedby': descriptionIds.join(' ') || undefined,
         }}
       >
         {children}
