@@ -46,6 +46,29 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
+@theme {
+  --animate-toast-in: toast-in 200ms ease-out;
+  --animate-toast-out: toast-out 200ms ease-in forwards;
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  @keyframes toast-out {
+    from {
+      transform: translateX(var(--radix-toast-swipe-end-x, 0));
+    }
+
+    to {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

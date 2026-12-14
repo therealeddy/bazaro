@@ -5,3 +5,4 @@ export * from './Form';
 export * from './Locale';
 export * from './Logo';
 export * from './Theme';
+export * from './Toast';
