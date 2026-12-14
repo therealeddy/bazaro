@@ -18,9 +18,8 @@ export function LoginForm() {
 
   return (
     <form noValidate onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
-      <FormField label={t('login')} htmlFor="login">
+      <FormField label={t('login')}>
         <Input
-          id="login"
           name="login"
           type="text"
           autoComplete="username"
@@ -29,9 +28,8 @@ export function LoginForm() {
         />
       </FormField>
 
-      <FormField label={t('password')} htmlFor="password">
+      <FormField label={t('password')}>
         <Input
-          id="password"
           name="password"
           isPassword
           autoComplete="current-password"

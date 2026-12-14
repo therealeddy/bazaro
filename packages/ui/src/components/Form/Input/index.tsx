@@ -3,6 +3,7 @@
 import { type ComponentProps, useState } from 'react';
 
 import { cn } from '../../../utils';
+import { useFieldControlProps } from '../Field/context';
 import { VisibilityToggle } from './components';
 
 const inputClassName =
@@ -15,13 +16,16 @@ type VisibilityLabels =
 export type InputProps = ComponentProps<'input'> & VisibilityLabels;
 
 export function Input({ isPassword, showLabel, hideLabel, className, ...props }: InputProps) {
+  const fieldProps = useFieldControlProps();
   const [isVisible, setIsVisible] = useState(false);
 
-  if (!isPassword) return <input className={cn(inputClassName, className)} {...props} />;
+  if (!isPassword)
+    return <input className={cn(inputClassName, className)} {...fieldProps} {...props} />;
 
   return (
     <div className="relative">
       <input
+        {...fieldProps}
         {...props}
         type={isVisible ? 'text' : 'password'}
         className={cn(inputClassName, 'pr-11', className)}

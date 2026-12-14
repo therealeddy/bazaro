@@ -6,7 +6,7 @@ export function FieldError({ className, children, ...props }: ComponentProps<'p'
   if (!children) return null;
 
   return (
-    <p role="alert" className={cn('text-sm text-danger', className)} {...props}>
+    <p role="alert" className={cn('text-xs text-danger', className)} {...props}>
       {children}
     </p>
   );
