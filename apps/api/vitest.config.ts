@@ -1,6 +1,8 @@
 import { existsSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 
+import { coverageConfig } from '@bazaro/config/vitest/coverage';
+
 if (existsSync('.env')) process.loadEnvFile();
 
 const testDatabaseUrl = process.env.TEST_DATABASE_URL;
@@ -16,11 +18,6 @@ export default defineConfig({
     globalSetup: './tests/setup/global-setup.ts',
     setupFiles: ['./tests/setup/reset-database.ts'],
     fileParallelism: false,
-    coverage: {
-      provider: 'v8',
-      include: ['src/**'],
-      exclude: ['src/generated/**', 'src/**/index.ts', 'src/instrument.ts'],
-      reporter: ['text', 'html'],
-    },
+    coverage: coverageConfig({ exclude: ['src/generated/**', 'src/instrument.ts'] }),
   },
 });
