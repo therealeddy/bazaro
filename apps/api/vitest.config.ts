@@ -18,6 +18,8 @@ export default defineConfig({
     globalSetup: './tests/setup/global-setup.ts',
     setupFiles: ['./tests/setup/reset-database.ts'],
     fileParallelism: false,
-    coverage: coverageConfig({ exclude: ['src/generated/**', 'src/instrument.ts'] }),
+    coverage: coverageConfig({
+      exclude: ['src/generated/**', 'src/index.ts', 'src/instrument.ts'],
+    }),
   },
 });

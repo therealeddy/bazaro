@@ -1,4 +1,4 @@
-const filesWithoutLogic = ['src/**/index.ts', 'src/**/types.ts', 'src/**/*.d.ts'];
+const filesWithoutLogic = ['src/**/types.ts', 'src/**/*.d.ts'];
 
 export function coverageConfig({ exclude = [] } = {}) {
   return {
