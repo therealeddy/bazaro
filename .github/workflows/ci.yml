@@ -3,6 +3,8 @@ name: CI
 on:
   pull_request:
     branches: [develop, main]
+  push:
+    branches: [develop]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -16,6 +18,15 @@ jobs:
     name: ci
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_DASHBOARD_URL: http://localhost:5173
+      VITE_API_URL: http://localhost:3333
+      DASHBOARD_URL: http://localhost:5173
+      DATABASE_URL: postgresql://bazaro:bazaro@localhost:5432/bazaro
+      TEST_DATABASE_URL: postgresql://bazaro:bazaro@localhost:5432/bazaro_test
+      JWT_SECRET: ci-only-secret-that-is-at-least-32-characters-long
 
     services:
       postgres:
@@ -59,13 +70,15 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Typecheck, test and build
-        run: pnpm turbo run typecheck test build --affected
-        env:
-          NEXT_PUBLIC_SITE_URL: http://localhost:3000
-          NEXT_PUBLIC_DASHBOARD_URL: http://localhost:5173
-          VITE_API_URL: http://localhost:3333
-          DASHBOARD_URL: http://localhost:5173
-          DATABASE_URL: postgresql://bazaro:bazaro@localhost:5432/bazaro
-          TEST_DATABASE_URL: postgresql://bazaro:bazaro@localhost:5432/bazaro_test
-          JWT_SECRET: ci-only-secret-that-is-at-least-32-characters-long
+      - name: Typecheck and build
+        run: pnpm turbo run typecheck build --affected
+
+      - name: Test with coverage
+        run: pnpm test:coverage
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: apps/api/coverage/lcov.info,apps/dashboard/coverage/lcov.info,packages/monitoring/coverage/lcov.info,packages/shared/coverage/lcov.info,packages/ui/coverage/lcov.info
+          disable_search: true
