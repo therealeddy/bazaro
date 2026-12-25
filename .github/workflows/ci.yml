@@ -62,7 +62,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check formatting
-        run: pnpm prettier
+        run: pnpm format:check
 
       - name: Generate Prisma client
         run: pnpm db:generate

@@ -5,7 +5,7 @@ import { coverageConfig } from '@bazaro/config/vitest/coverage';
 export default defineConfig({
   test: {
     environment: 'jsdom',
-    setupFiles: ['./vitest.setup.ts'],
+    setupFiles: ['./tests/setup.ts'],
     coverage: coverageConfig(),
   },
 });
