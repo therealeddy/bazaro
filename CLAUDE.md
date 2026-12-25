@@ -53,22 +53,22 @@ Os componentes são os mesmos em todas as lojas; o que muda são as cores. Cada 
 
 Todos rodam da raiz.
 
-| Comando                                       | O que faz                                                    |
-| --------------------------------------------- | ------------------------------------------------------------ |
-| `pnpm dev`                                    | Sobe todos os apps em modo watch                             |
-| `pnpm dev:<app>`                              | Sobe um app só (`api`, `dashboard`, `landing`, `storefront`) |
-| `pnpm build` / `pnpm test` / `pnpm typecheck` | Build, testes e checagem de tipos de todos os pacotes        |
-| `pnpm test:coverage` / `pnpm test:e2e`        | Testes com cobertura / testes E2E                            |
-| `pnpm lint` / `pnpm lint:fix`                 | ESLint: confere / corrige o que der                          |
-| `pnpm prettier` / `pnpm prettier:fix`         | Prettier: confere / formata os arquivos                      |
-| `pnpm docker:up` / `pnpm docker:down`         | Sobe e derruba o Postgres e o Redis locais                   |
-| `pnpm db:migrate`                             | Cria e aplica as migrations do Prisma no banco local         |
-| `pnpm db:generate` / `pnpm db:studio`         | Gera o client do Prisma / abre o Prisma Studio               |
-| `pnpm commit`                                 | Commit guiado no padrão Conventional Commits (commitizen)    |
+| Comando                                       | O que faz                                                 |
+| --------------------------------------------- | --------------------------------------------------------- |
+| `pnpm dev`                                    | Sobe todos os apps em modo watch                          |
+| `pnpm build` / `pnpm test` / `pnpm typecheck` | Build, testes e checagem de tipos de todos os pacotes     |
+| `pnpm test:coverage` / `pnpm test:e2e`        | Testes com cobertura / testes E2E                         |
+| `pnpm test:e2e:ui`                            | Testes E2E na interface do Playwright, vendo o navegador  |
+| `pnpm lint` / `pnpm lint:fix`                 | ESLint: confere / corrige o que der                       |
+| `pnpm format:check` / `pnpm format`           | Prettier: confere / formata os arquivos                   |
+| `pnpm docker:up` / `pnpm docker:down`         | Sobe e derruba o Postgres e o Redis locais                |
+| `pnpm db:migrate`                             | Cria e aplica as migrations do Prisma no banco local      |
+| `pnpm db:generate` / `pnpm db:studio`         | Gera o client do Prisma / abre o Prisma Studio            |
+| `pnpm commit`                                 | Commit guiado no padrão Conventional Commits (commitizen) |
 
-Pra rodar outra tarefa num app só: `pnpm turbo run <tarefa> --filter=@bazaro/<app>`.
+Pra rodar num app ou pacote só, passar o filtro do Turborepo: `pnpm dev --filter=@bazaro/api`, `pnpm test --filter=@bazaro/ui`. Scripts que não passam pelo Turborepo (`test:watch`, `db:deploy`) rodam com `pnpm --filter @bazaro/<app> <script>`.
 
-Antes de dizer que uma mudança está pronta, rodar `pnpm prettier`, `pnpm lint` e `pnpm typecheck`. Testes e build ficam pro CI.
+Antes de dizer que uma mudança está pronta, rodar `pnpm format:check`, `pnpm lint` e `pnpm typecheck`. Testes e build ficam pro CI.
 
 ## Código
 

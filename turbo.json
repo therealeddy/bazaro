@@ -31,6 +31,12 @@
       "dependsOn": ["^build"],
       "passThroughEnv": ["E2E_DATABASE_URL", "JWT_SECRET", "CI"],
       "cache": false
+    },
+    "test:e2e:ui": {
+      "dependsOn": ["^build"],
+      "passThroughEnv": ["E2E_DATABASE_URL", "JWT_SECRET"],
+      "cache": false,
+      "persistent": true
     }
   }
 }
