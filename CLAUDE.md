@@ -53,18 +53,17 @@ Os componentes são os mesmos em todas as lojas; o que muda são as cores. Cada 
 
 Todos rodam da raiz.
 
-| Comando                                       | O que faz                                                                                |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `pnpm dev`                                    | Sobe todos os apps em modo watch                                                         |
-| `pnpm dev:<app>`                              | Sobe um app só (`api`, `dashboard`, `landing`, `storefront`)                             |
-| `pnpm test:<app>`                             | Roda os testes de um app ou pacote só (`api`, `dashboard`, `monitoring`, `shared`, `ui`) |
-| `pnpm build` / `pnpm test` / `pnpm typecheck` | Build, testes e checagem de tipos de todos os pacotes                                    |
-| `pnpm lint` / `pnpm lint:fix`                 | ESLint: confere / corrige o que der                                                      |
-| `pnpm prettier` / `pnpm prettier:fix`         | Prettier: confere / formata os arquivos                                                  |
-| `pnpm docker:up` / `pnpm docker:down`         | Sobe e derruba o Postgres e o Redis locais                                               |
-| `pnpm db:migrate`                             | Cria e aplica as migrations do Prisma no banco local                                     |
-| `pnpm db:generate` / `pnpm db:studio`         | Gera o client do Prisma / abre o Prisma Studio                                           |
-| `pnpm commit`                                 | Commit guiado no padrão Conventional Commits (commitizen)                                |
+| Comando                                       | O que faz                                                    |
+| --------------------------------------------- | ------------------------------------------------------------ |
+| `pnpm dev`                                    | Sobe todos os apps em modo watch                             |
+| `pnpm dev:<app>`                              | Sobe um app só (`api`, `dashboard`, `landing`, `storefront`) |
+| `pnpm build` / `pnpm test` / `pnpm typecheck` | Build, testes e checagem de tipos de todos os pacotes        |
+| `pnpm lint` / `pnpm lint:fix`                 | ESLint: confere / corrige o que der                          |
+| `pnpm prettier` / `pnpm prettier:fix`         | Prettier: confere / formata os arquivos                      |
+| `pnpm docker:up` / `pnpm docker:down`         | Sobe e derruba o Postgres e o Redis locais                   |
+| `pnpm db:migrate`                             | Cria e aplica as migrations do Prisma no banco local         |
+| `pnpm db:generate` / `pnpm db:studio`         | Gera o client do Prisma / abre o Prisma Studio               |
+| `pnpm commit`                                 | Commit guiado no padrão Conventional Commits (commitizen)    |
 
 Pra rodar outra tarefa num app só: `pnpm turbo run <tarefa> --filter=@bazaro/<app>`.
 
