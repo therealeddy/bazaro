@@ -10,6 +10,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest"
   },
   "peerDependencies": {
@@ -18,13 +19,14 @@
   },
   "devDependencies": {
     "@bazaro/config": "workspace:*",
-    "@testing-library/dom": "10.4.2",
-    "@testing-library/jest-dom": "8.0.0",
-    "@testing-library/react": "16.3.3",
-    "@testing-library/user-event": "14.6.14",
+    "@testing-library/dom": "catalog:",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@testing-library/user-event": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "jsdom": "31.0.1",
+    "@vitest/coverage-v8": "catalog:",
+    "jsdom": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "typescript": "catalog:",

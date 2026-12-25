@@ -12,7 +12,14 @@ const importGroups = {
 };
 
 export default defineConfig([
-  globalIgnores(['**/dist/', '**/.next/', '**/.turbo/', '**/next-env.d.ts', 'planning/']),
+  globalIgnores([
+    '**/dist/',
+    '**/coverage/',
+    '**/.next/',
+    '**/.turbo/',
+    '**/next-env.d.ts',
+    'planning/',
+  ]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {
