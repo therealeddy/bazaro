@@ -58,6 +58,7 @@ Todos rodam da raiz.
 | `pnpm dev`                                    | Sobe todos os apps em modo watch                             |
 | `pnpm dev:<app>`                              | Sobe um app só (`api`, `dashboard`, `landing`, `storefront`) |
 | `pnpm build` / `pnpm test` / `pnpm typecheck` | Build, testes e checagem de tipos de todos os pacotes        |
+| `pnpm test:coverage` / `pnpm test:e2e`        | Testes com cobertura / testes E2E                            |
 | `pnpm lint` / `pnpm lint:fix`                 | ESLint: confere / corrige o que der                          |
 | `pnpm prettier` / `pnpm prettier:fix`         | Prettier: confere / formata os arquivos                      |
 | `pnpm docker:up` / `pnpm docker:down`         | Sobe e derruba o Postgres e o Redis locais                   |
@@ -122,6 +123,8 @@ As chaves de `localStorage` de cada front ficam na constante `storageKeys`, em `
 - Vitest, com os testes em `tests/` repetindo o caminho do `src/` (`src/utils/get-initials.ts` → `tests/utils/get-initials.test.ts`). O landing não tem testes.
 - Componentes com Testing Library.
 - API: rotas com Supertest, num banco de testes separado do de desenvolvimento, e serviços externos (gateway de pagamento, APIs de terceiros) simulados com MSW, sem chamar o serviço de verdade.
+- E2E com Playwright em `apps/dashboard/e2e/`, num navegador de verdade, contra a API e um banco próprio (`bazaro_e2e`). Cobre só os fluxos críticos.
+- Cobertura mínima de 90% em cada pacote, conferida no CI.
 
 ## Git workflow
 

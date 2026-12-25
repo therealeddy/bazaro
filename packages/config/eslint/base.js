@@ -15,6 +15,8 @@ export default defineConfig([
   globalIgnores([
     '**/dist/',
     '**/coverage/',
+    '**/playwright-report/',
+    '**/test-results/',
     '**/.next/',
     '**/.turbo/',
     '**/next-env.d.ts',

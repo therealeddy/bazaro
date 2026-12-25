@@ -16,6 +16,7 @@
     "dev:storefront": "turbo run dev --filter=@bazaro/storefront",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
+    "test:e2e": "turbo run test:e2e",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "lint": "eslint .",
