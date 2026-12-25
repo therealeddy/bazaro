@@ -72,7 +72,7 @@ Antes de dizer que uma mudança está pronta, rodar `pnpm format:check`, `pnpm l
 
 ## Código
 
-- Tudo em inglês: código, nomes de arquivos e pastas, commits. Só este arquivo e as descrições de PR são em português.
+- Tudo em inglês: código, nomes de arquivos e pastas, commits. Só este arquivo, o `README.md` e as descrições de PR são em português.
 - Clean code: o código é escrito pra outro dev abrir e entender sem ajuda. Nomes que dizem o que a coisa é ou faz, funções e componentes pequenos com uma responsabilidade só, nada duplicado e cada arquivo organizado do mesmo jeito que os vizinhos.
 - Sem comentários no código: se algo precisa de comentário pra ser entendido, o código é que precisa melhorar.
 - Pasta que agrupa vários módulos (componentes, utilitários, seções…) tem um `index.ts` que exporta o que tem dentro, e quem usa importa da pasta.
