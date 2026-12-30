@@ -26,7 +26,7 @@ export function ThemeToggle({ label, storageKey, className, ...props }: ThemeTog
       onClick={toggle}
       aria-label={label}
       className={cn(
-        'grid size-9 cursor-pointer place-items-center rounded-lg text-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        'grid size-9 cursor-pointer place-items-center rounded-lg text-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
         className,
       )}
       {...props}

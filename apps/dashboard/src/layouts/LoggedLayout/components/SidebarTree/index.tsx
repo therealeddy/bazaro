@@ -18,7 +18,7 @@ const treeBranchClassName =
   'relative pl-3 after:absolute after:top-0 after:left-0 after:h-5 after:w-3 after:rounded-bl-lg after:border-b-2 after:border-l-2 after:border-line not-last:before:absolute not-last:before:top-0 not-last:before:-bottom-1 not-last:before:left-0 not-last:before:w-0.5 not-last:before:bg-line';
 
 const itemClassName =
-  'flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 
 function containsPath(item: SidebarItem, pathname: string): boolean {
   return (
@@ -85,10 +85,7 @@ function SidebarTreeGroup({ item, isSearching }: { item: SidebarItem; isSearchin
         <ItemContent item={item} />
         <ChevronRight
           aria-hidden
-          className={cn(
-            'ml-auto size-4 shrink-0 motion-safe:transition-transform',
-            isExpanded && 'rotate-90',
-          )}
+          className={cn('ml-auto size-4 shrink-0', isExpanded && 'rotate-90')}
         />
       </button>
       {isExpanded && (
