@@ -65,7 +65,14 @@
     "connected": "Connected",
     "notConnected": "Not connected",
     "connect": "Connect",
-    "disconnect": "Disconnect"
+    "disconnect": "Disconnect",
+    "passwordRequired": "Create a password to disconnect Google. Without one, you won't be able to log in.",
+    "linked": "Google account connected",
+    "unlinked": "Google account disconnected",
+    "linkErrors": {
+      "accountInUse": "This Google account is already connected to another Bazaro user.",
+      "failed": "We couldn't connect your Google account. Try again."
+    }
   },
   "deleteAccount": {
     "title": "Delete account",

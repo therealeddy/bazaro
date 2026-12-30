@@ -23,7 +23,10 @@ export function AccountPage() {
       <ProfileForm user={currentUser} />
       <EmailAddress email={currentUser.email} />
       <PasswordForm hasPassword={currentUser.hasPassword} />
-      <ConnectedAccounts isGoogleConnected={currentUser.providers.includes('google')} />
+      <ConnectedAccounts
+        isGoogleConnected={currentUser.providers.includes('google')}
+        hasPassword={currentUser.hasPassword}
+      />
       <DeleteAccount nickname={currentUser.nickname} />
     </SettingsPage>
   );

@@ -65,7 +65,14 @@
     "connected": "Conectado",
     "notConnected": "Não conectado",
     "connect": "Conectar",
-    "disconnect": "Desconectar"
+    "disconnect": "Desconectar",
+    "passwordRequired": "Crie uma senha pra poder desconectar o Google. Sem ela, você fica sem jeito de entrar.",
+    "linked": "Conta Google conectada",
+    "unlinked": "Conta Google desconectada",
+    "linkErrors": {
+      "accountInUse": "Essa conta Google já está conectada a outro usuário do Bazaro.",
+      "failed": "Não foi possível conectar a conta Google. Tente de novo."
+    }
   },
   "deleteAccount": {
     "title": "Excluir conta",
