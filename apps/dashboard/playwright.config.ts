@@ -32,6 +32,7 @@ export default defineConfig({
       reuseExistingServer: !isCI,
       env: {
         PORT: String(servers.apiPort),
+        API_URL: servers.apiUrl,
         DATABASE_URL: e2eDatabaseUrl,
         DASHBOARD_URL: servers.dashboardUrl,
         SENTRY_DSN: '',

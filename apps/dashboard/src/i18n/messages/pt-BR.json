@@ -20,5 +20,10 @@
   "passwordVisibility": {
     "show": "Mostrar senha",
     "hide": "Esconder senha"
+  },
+  "oauth": {
+    "google": "Continuar com Google",
+    "divider": "ou",
+    "error": "Não foi possível entrar com o Google. Tente de novo ou use seu e-mail."
   }
 }

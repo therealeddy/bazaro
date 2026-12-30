@@ -24,6 +24,9 @@ jobs:
       NEXT_PUBLIC_DASHBOARD_URL: http://localhost:5173
       VITE_API_URL: http://localhost:3333
       DASHBOARD_URL: http://localhost:5173
+      API_URL: http://localhost:3333
+      GOOGLE_CLIENT_ID: ci-google-client-id
+      GOOGLE_CLIENT_SECRET: ci-google-client-secret
       DATABASE_URL: postgresql://bazaro:bazaro@localhost:5432/bazaro
       TEST_DATABASE_URL: postgresql://bazaro:bazaro@localhost:5432/bazaro_test
       JWT_SECRET: ci-only-secret-that-is-at-least-32-characters-long
@@ -92,6 +95,8 @@ jobs:
 
     env:
       E2E_DATABASE_URL: postgresql://bazaro:bazaro@localhost:5432/bazaro_e2e
+      GOOGLE_CLIENT_ID: ci-google-client-id
+      GOOGLE_CLIENT_SECRET: ci-google-client-secret
       JWT_SECRET: ci-only-secret-that-is-at-least-32-characters-long
 
     services:

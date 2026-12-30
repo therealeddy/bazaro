@@ -14,7 +14,7 @@ export function RegisterForm() {
   const { register, control, errors, isSubmitting, onSubmit } = useRegisterForm();
 
   return (
-    <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-x-4 gap-y-5 sm:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} className="mt-6 grid gap-x-4 gap-y-5 sm:grid-cols-2">
       <FormField label={t('name')} error={getFieldError(errors.name, t('validation.name'))}>
         <Input {...register('name')} type="text" autoComplete="name" />
       </FormField>

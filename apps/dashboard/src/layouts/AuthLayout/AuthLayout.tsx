@@ -7,7 +7,7 @@ import { useChangeLocale } from '../../i18n';
 import { storageKeys } from '../../utils';
 import { BrandPanel } from './components';
 
-export { AuthFooter, AuthHeading } from './components';
+export { AuthFooter, AuthHeading, OauthLogin } from './components';
 
 export function AuthLayout({ children }: { children: ReactNode }) {
   const themeToggle = useTranslations('themeToggle');
@@ -31,7 +31,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             <ThemeToggle label={themeToggle('label')} storageKey={storageKeys.theme} />
           </div>
         </header>
-        <main className="flex flex-1 items-center py-12">
+        <main className="flex flex-1 items-center py-8">
           <div className="mx-auto w-full max-w-md">{children}</div>
         </main>
       </div>
