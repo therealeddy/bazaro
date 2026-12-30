@@ -1,0 +1,64 @@
+{
+  "title": "Minha conta",
+  "description": "Seus dados, o acesso à conta e as contas conectadas.",
+  "save": "Salvar",
+  "cancel": "Cancelar",
+  "profilePicture": {
+    "title": "Foto de perfil",
+    "description": "Escolha um avatar ou fique com as suas iniciais.",
+    "legend": "Foto de perfil",
+    "initials": "Suas iniciais",
+    "avatars": {
+      "panda": "Panda",
+      "cat": "Gato",
+      "dog": "Cachorro",
+      "fox": "Raposa",
+      "bear": "Urso",
+      "rabbit": "Coelho",
+      "owl": "Coruja",
+      "frog": "Sapo",
+      "koala": "Coala",
+      "penguin": "Pinguim",
+      "pig": "Porquinho"
+    }
+  },
+  "profile": {
+    "title": "Perfil",
+    "description": "Seu nome e o nickname que você usa pra entrar.",
+    "name": "Nome",
+    "nickname": "Nickname",
+    "nicknameHint": "De 3 a 30 caracteres: letras minúsculas, números e _."
+  },
+  "email": {
+    "title": "E-mail",
+    "description": "Onde você recebe os avisos da conta. Ao trocar, o novo e-mail precisa ser confirmado.",
+    "label": "E-mail",
+    "verified": "Verificado",
+    "unverified": "Não verificado"
+  },
+  "password": {
+    "title": "Senha",
+    "description": "Use uma senha que você não usa em outros sites.",
+    "current": "Senha atual",
+    "new": "Nova senha",
+    "newHint": "De 8 a 128 caracteres, com maiúscula, minúscula, número e caractere especial.",
+    "confirmation": "Confirmar nova senha",
+    "submit": "Alterar senha"
+  },
+  "connectedAccounts": {
+    "title": "Contas conectadas",
+    "description": "Entre no Bazaro com uma conta que você já tem.",
+    "google": "Google",
+    "notConnected": "Não conectado",
+    "connect": "Conectar"
+  },
+  "deleteAccount": {
+    "title": "Excluir conta",
+    "description": "Apaga a sua conta e a sua loja de vez. Não dá pra desfazer.",
+    "submit": "Excluir conta",
+    "dialogTitle": "Excluir a sua conta?",
+    "dialogDescription": "A conta, a loja e os produtos são apagados de vez.",
+    "confirmLabel": "Digite {nickname} pra confirmar",
+    "confirm": "Excluir de vez"
+  }
+}

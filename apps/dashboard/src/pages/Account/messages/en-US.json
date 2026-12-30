@@ -1,0 +1,64 @@
+{
+  "title": "My account",
+  "description": "Your details, account access and connected accounts.",
+  "save": "Save",
+  "cancel": "Cancel",
+  "profilePicture": {
+    "title": "Profile picture",
+    "description": "Pick an avatar or keep your initials.",
+    "legend": "Profile picture",
+    "initials": "Your initials",
+    "avatars": {
+      "panda": "Panda",
+      "cat": "Cat",
+      "dog": "Dog",
+      "fox": "Fox",
+      "bear": "Bear",
+      "rabbit": "Rabbit",
+      "owl": "Owl",
+      "frog": "Frog",
+      "koala": "Koala",
+      "penguin": "Penguin",
+      "pig": "Pig"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "description": "Your name and the nickname you log in with.",
+    "name": "Name",
+    "nickname": "Nickname",
+    "nicknameHint": "3 to 30 characters: lowercase letters, numbers and _."
+  },
+  "email": {
+    "title": "Email",
+    "description": "Where you get account notices. When you change it, the new email has to be confirmed.",
+    "label": "Email",
+    "verified": "Verified",
+    "unverified": "Not verified"
+  },
+  "password": {
+    "title": "Password",
+    "description": "Use a password you don't use on other sites.",
+    "current": "Current password",
+    "new": "New password",
+    "newHint": "8 to 128 characters, with an uppercase letter, a lowercase letter, a number and a special character.",
+    "confirmation": "Confirm new password",
+    "submit": "Change password"
+  },
+  "connectedAccounts": {
+    "title": "Connected accounts",
+    "description": "Log in to Bazaro with an account you already have.",
+    "google": "Google",
+    "notConnected": "Not connected",
+    "connect": "Connect"
+  },
+  "deleteAccount": {
+    "title": "Delete account",
+    "description": "Permanently deletes your account and your store. This can't be undone.",
+    "submit": "Delete account",
+    "dialogTitle": "Delete your account?",
+    "dialogDescription": "Your account, store and products are permanently deleted.",
+    "confirmLabel": "Type {nickname} to confirm",
+    "confirm": "Delete permanently"
+  }
+}

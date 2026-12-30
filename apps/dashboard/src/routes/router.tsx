@@ -2,7 +2,14 @@ import { Suspense } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router';
 
 import { LoggedLayout } from '../layouts';
-import { DashboardPage, ErrorPage, LoadingPage, LoginPage, RegisterPage } from '../pages';
+import {
+  AccountPage,
+  DashboardPage,
+  ErrorPage,
+  LoadingPage,
+  LoginPage,
+  RegisterPage,
+} from '../pages';
 import { useApiErrorToast } from '../services/api/errors';
 import { GuestRoutes, PrivateRoutes } from './guards';
 import { paths } from './paths';
@@ -28,7 +35,10 @@ const router = createBrowserRouter([
         children: [
           {
             element: <LoggedLayout />,
-            children: [{ path: paths.dashboard, element: <DashboardPage /> }],
+            children: [
+              { path: paths.dashboard, element: <DashboardPage /> },
+              { path: paths.account, element: <AccountPage /> },
+            ],
           },
         ],
       },

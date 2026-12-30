@@ -18,7 +18,7 @@ export function SidebarNav() {
       label: t('items.settings'),
       icon: Settings,
       children: [
-        { id: 'account', label: t('items.account'), badge: t('soon') },
+        { id: 'account', label: t('items.account'), to: paths.account },
         { id: 'store', label: t('items.store'), badge: t('soon') },
         { id: 'payments', label: t('items.payments'), badge: t('soon') },
         { id: 'notifications', label: t('items.notifications'), badge: t('soon') },

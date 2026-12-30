@@ -1,9 +1,11 @@
 import { LogOut } from 'lucide-react';
+import { Link } from 'react-router';
 import { useTranslations } from 'use-intl';
 
 import { Button } from '@bazaro/ui';
 
-import { getInitials } from '../../../../utils';
+import { UserAvatar } from '../../../../components';
+import { paths } from '../../../../routes';
 import { useSidebarUser } from './SidebarUser.hook';
 
 export function SidebarUser() {
@@ -13,17 +15,18 @@ export function SidebarUser() {
   if (!currentUser) return null;
 
   return (
-    <div className="flex items-center gap-3 border-t border-line p-3">
-      <span
-        aria-hidden
-        className="grid size-9 shrink-0 place-items-center rounded-full bg-raised text-xs font-semibold"
+    <div className="flex items-center gap-2 border-t border-line p-1.5">
+      <Link
+        to={paths.account}
+        title={t('items.account')}
+        className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1.5 hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        {getInitials(currentUser.name)}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium">{currentUser.name}</p>
-        <p className="truncate text-xs text-muted">{currentUser.email}</p>
-      </div>
+        <UserAvatar name={currentUser.name} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm font-medium">{currentUser.name}</span>
+          <span className="block truncate text-xs text-muted">{currentUser.email}</span>
+        </span>
+      </Link>
       <Button
         variant="ghost"
         size="sm"
