@@ -7,3 +7,4 @@ export const usersRouter = Router();
 
 usersRouter.post('/', usersController.create);
 usersRouter.get('/me', authenticate, usersController.me);
+usersRouter.patch('/me', authenticate, usersController.updateMe);

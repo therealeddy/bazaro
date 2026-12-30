@@ -3,7 +3,7 @@ import { hash } from '@node-rs/argon2';
 import { AppError } from '../../errors';
 import { nicknameFromEmail, withRandomSuffix } from './helpers';
 import { usersRepository } from './repository';
-import type { CreateUserInput } from './schemas';
+import type { CreateUserInput, UpdateProfileInput } from './schemas';
 import type { CreateUserWithOauthInput, OauthAccountInput } from './types';
 
 async function findAvailableNickname(email: string) {
@@ -67,5 +67,19 @@ export const usersService = {
       hasPassword: passwordHash !== null,
       providers: oauthAccounts.map(({ provider }) => provider),
     };
+  },
+
+  async updateProfile(id: string, input: UpdateProfileInput) {
+    if (input.nickname) {
+      const userWithNickname = await usersRepository.findByNickname(input.nickname);
+
+      if (userWithNickname && userWithNickname.id !== id) {
+        throw new AppError(409, 'users.errors.nicknameAlreadyInUse', 'nickname');
+      }
+    }
+
+    await usersRepository.update(id, input);
+
+    return this.findProfile(id);
   },
 };

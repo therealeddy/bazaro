@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 
 import { validate } from '../../utils';
-import { createUserSchema } from './schemas';
+import { createUserSchema, updateProfileSchema } from './schemas';
 import { usersService } from './service';
 
 export const usersController = {
@@ -14,6 +14,13 @@ export const usersController = {
 
   async me(_req: Request, res: Response) {
     const user = await usersService.findProfile(res.locals.userId);
+
+    res.json(user);
+  },
+
+  async updateMe(req: Request, res: Response) {
+    const input = validate('users', updateProfileSchema, req.body);
+    const user = await usersService.updateProfile(res.locals.userId, input);
 
     res.json(user);
   },
