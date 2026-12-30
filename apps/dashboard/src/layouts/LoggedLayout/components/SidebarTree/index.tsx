@@ -54,19 +54,6 @@ function SidebarTreeLink({ item, to }: { item: SidebarItem; to: string }) {
   );
 }
 
-function SidebarTreePending({ item }: { item: SidebarItem }) {
-  return (
-    <div className={cn(itemClassName, 'text-muted opacity-60')}>
-      <ItemContent item={item} />
-      {item.badge && (
-        <span className="ml-auto shrink-0 rounded-full bg-raised px-2 py-0.5 text-xs font-normal">
-          {item.badge}
-        </span>
-      )}
-    </div>
-  );
-}
-
 function SidebarTreeGroup({ item, isSearching }: { item: SidebarItem; isSearching: boolean }) {
   const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(() => containsPath(item, pathname));
@@ -99,9 +86,8 @@ function SidebarTreeGroup({ item, isSearching }: { item: SidebarItem; isSearchin
 
 function SidebarTreeItem({ item, isSearching }: { item: SidebarItem; isSearching: boolean }) {
   if (item.children) return <SidebarTreeGroup item={item} isSearching={isSearching} />;
-  if (item.to) return <SidebarTreeLink item={item} to={item.to} />;
 
-  return <SidebarTreePending item={item} />;
+  return <SidebarTreeLink item={item} to={item.to} />;
 }
 
 export function SidebarTree({ items, isSearching, isNested = false }: SidebarTreeProps) {

@@ -2,15 +2,11 @@
   "navigation": "Main menu",
   "openMenu": "Open menu",
   "closeMenu": "Close menu",
-  "soon": "Soon",
   "items": {
     "home": "Home",
     "settings": "Settings",
     "account": "My account",
-    "preferences": "Preferences",
-    "store": "Store",
-    "payments": "Payments",
-    "notifications": "Notifications"
+    "preferences": "Preferences"
   },
   "search": {
     "label": "Search the menu",

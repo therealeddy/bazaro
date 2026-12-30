@@ -2,15 +2,11 @@
   "navigation": "Menu principal",
   "openMenu": "Abrir menu",
   "closeMenu": "Fechar menu",
-  "soon": "Em breve",
   "items": {
     "home": "Início",
     "settings": "Configurações",
     "account": "Minha conta",
-    "preferences": "Preferências",
-    "store": "Loja",
-    "payments": "Pagamentos",
-    "notifications": "Notificações"
+    "preferences": "Preferências"
   },
   "search": {
     "label": "Buscar no menu",
