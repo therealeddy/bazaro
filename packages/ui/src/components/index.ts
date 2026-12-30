@@ -1,6 +1,7 @@
 export * from './Accordion';
 export * from './Button';
 export * from './Container';
+export * from './Dialog';
 export * from './Divider';
 export * from './Drawer';
 export * from './Form';
