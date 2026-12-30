@@ -11,7 +11,7 @@ import type { Locale } from '@bazaro/shared';
 import { ThemeScript } from '@bazaro/ui';
 
 import { brandColors, isIndexable } from '../../config';
-import { getPathname, routing, setRouteLocale } from '../../i18n';
+import { getAlternates, getPathname, routing, setRouteLocale } from '../../i18n';
 import { storageKeys } from '../../utils';
 
 const inter = Inter({
@@ -37,13 +37,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   return {
     title: { default: title, template: t('titleTemplate') },
     description,
-    alternates: {
-      canonical: homePath(locale),
-      languages: {
-        ...Object.fromEntries(routing.locales.map((other) => [other, homePath(other)])),
-        'x-default': homePath(routing.defaultLocale),
-      },
-    },
+    alternates: getAlternates(locale, '/'),
     openGraph: {
       type: 'website',
       locale: locale.replace('-', '_'),
