@@ -7,11 +7,10 @@ import { Inter } from 'next/font/google';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
-import type { Locale } from '@bazaro/shared';
 import { ThemeScript } from '@bazaro/ui';
 
 import { brandColors, isIndexable } from '../../config';
-import { getPathname, routing, setRouteLocale } from '../../i18n';
+import { getAlternates, getOpenGraph, routing, setRouteLocale } from '../../i18n';
 import { storageKeys } from '../../utils';
 
 const inter = Inter({
@@ -20,7 +19,7 @@ const inter = Inter({
   display: 'swap',
 });
 
-const homePath = (locale: Locale) => getPathname({ locale, href: '/' });
+const HOME_PATH = '/';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -37,22 +36,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   return {
     title: { default: title, template: t('titleTemplate') },
     description,
-    alternates: {
-      canonical: homePath(locale),
-      languages: {
-        ...Object.fromEntries(routing.locales.map((other) => [other, homePath(other)])),
-        'x-default': homePath(routing.defaultLocale),
-      },
-    },
-    openGraph: {
-      type: 'website',
-      locale: locale.replace('-', '_'),
-      siteName: t('name'),
-      title,
-      description,
-      url: homePath(locale),
-      images: '/opengraph-image',
-    },
+    alternates: getAlternates(locale, HOME_PATH),
+    openGraph: await getOpenGraph({ locale, href: HOME_PATH, title, description }),
     robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
