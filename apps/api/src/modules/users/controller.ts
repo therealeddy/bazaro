@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 
-import { setSessionCookies, validate } from '../../utils';
+import { clearSessionCookies, setSessionCookies, validate } from '../../utils';
 import { changePasswordSchema, createUserSchema, updateProfileSchema } from './schemas';
 import { usersService } from './service';
 
@@ -24,6 +24,7 @@ export const usersController = {
 
     res.json(user);
   },
+
   async changePassword(req: Request, res: Response) {
     const input = validate('users', changePasswordSchema, req.body);
     const { accessToken, refreshToken } = await usersService.changePassword(
@@ -32,6 +33,13 @@ export const usersController = {
     );
 
     setSessionCookies(res, accessToken, refreshToken);
+    res.status(204).end();
+  },
+
+  async deleteMe(_req: Request, res: Response) {
+    await usersService.delete(res.locals.userId);
+
+    clearSessionCookies(res);
     res.status(204).end();
   },
 };

@@ -84,6 +84,7 @@ export const usersService = {
 
     return this.findProfile(id);
   },
+
   async changePassword(id: string, { currentPassword, newPassword }: ChangePasswordInput) {
     const user = await usersRepository.findCredentialsById(id);
 
@@ -104,5 +105,9 @@ export const usersService = {
     await sessionsRepository.revokeAllFromUser(id);
 
     return sessionsService.start(id);
+  },
+
+  async delete(id: string) {
+    await usersRepository.delete(id);
   },
 };
