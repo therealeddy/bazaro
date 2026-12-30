@@ -42,6 +42,7 @@ Os componentes são os mesmos em todas as lojas; o que muda são as cores. Cada 
 ### `apps/api`
 
 - Roda no Node, mas o build passa pelo tsdown, que junta o código num arquivo só. Por isso os imports não levam extensão, igual nos fronts.
+- Cada módulo em `src/modules/<módulo>/` tem `controller.ts`, `repository.ts`, `routes.ts` e `service.ts`; `schemas.ts` (zod e os tipos gerados dele) e `types.ts` (tipos escritos à mão) só quando precisa. Fora isso, só `messages/` e `helpers/`.
 - As migrations são criadas em local com `pnpm db:migrate` e vão no commit. No Railway, o pre-deploy roda `npm run db:deploy`, que só aplica as pendentes.
 
 ### `apps/landing`
