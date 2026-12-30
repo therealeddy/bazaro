@@ -1,7 +1,9 @@
 export function getInitials(name: string) {
   const words = name.trim().split(/\s+/);
-  const firstWord = words[0] ?? '';
-  const lastWord = words.length > 1 ? (words.at(-1) ?? '') : '';
+  const firstAndLastWords = [...words.slice(0, 1), ...words.slice(1).slice(-1)];
 
-  return `${firstWord.charAt(0)}${lastWord.charAt(0)}`.toUpperCase();
+  return firstAndLastWords
+    .map((word) => word.charAt(0))
+    .join('')
+    .toUpperCase();
 }

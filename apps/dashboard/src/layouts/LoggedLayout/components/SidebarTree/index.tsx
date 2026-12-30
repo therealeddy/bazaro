@@ -4,7 +4,7 @@ import { NavLink, useLocation } from 'react-router';
 
 import { cn } from '@bazaro/ui';
 
-import type { SidebarItem } from './types';
+import type { SidebarGroupItem, SidebarItem } from './types';
 
 export type { SidebarItem };
 
@@ -54,7 +54,7 @@ function SidebarTreeLink({ item, to }: { item: SidebarItem; to: string }) {
   );
 }
 
-function SidebarTreeGroup({ item, isSearching }: { item: SidebarItem; isSearching: boolean }) {
+function SidebarTreeGroup({ item, isSearching }: { item: SidebarGroupItem; isSearching: boolean }) {
   const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(() => containsPath(item, pathname));
   const childrenId = useId();
@@ -77,7 +77,7 @@ function SidebarTreeGroup({ item, isSearching }: { item: SidebarItem; isSearchin
       </button>
       {isExpanded && (
         <div id={childrenId} className="ml-5.5">
-          <SidebarTree items={item.children ?? []} isSearching={isSearching} isNested />
+          <SidebarTree items={item.children} isSearching={isSearching} isNested />
         </div>
       )}
     </>

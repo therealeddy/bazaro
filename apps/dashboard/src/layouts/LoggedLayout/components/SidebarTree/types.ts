@@ -4,8 +4,12 @@ type SidebarLink = { to: string; children?: never };
 
 type SidebarGroup = { children: SidebarItem[]; to?: never };
 
-export type SidebarItem = {
+type SidebarItemBase = {
   id: string;
   label: string;
   icon?: LucideIcon;
-} & (SidebarLink | SidebarGroup);
+};
+
+export type SidebarGroupItem = SidebarItemBase & SidebarGroup;
+
+export type SidebarItem = SidebarItemBase & (SidebarLink | SidebarGroup);
