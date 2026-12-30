@@ -16,7 +16,7 @@
     "@sentry/nextjs": "catalog:",
     "@vercel/analytics": "catalog:",
     "@vercel/speed-insights": "catalog:",
-    "lucide-react": "1.73.0",
+    "lucide-react": "catalog:",
     "next": "catalog:",
     "next-intl": "4.15.1",
     "react": "catalog:",
