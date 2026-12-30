@@ -3,7 +3,8 @@ import { useTranslations } from 'use-intl';
 
 import { RequirementList } from '@bazaro/ui';
 
-import { passwordRules, type RegisterFields } from '../RegisterForm.schema';
+import { passwordRules } from '../../../../services/users/schemas';
+import type { RegisterFields } from '../RegisterForm.schema';
 
 type PasswordRequirementsProps = {
   id: string;

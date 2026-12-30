@@ -17,6 +17,11 @@ export type User = {
 
 export type UpdateProfile = Partial<Pick<User, 'name' | 'nickname' | 'avatar'>>;
 
+export type ChangePassword = {
+  currentPassword?: string;
+  newPassword: string;
+};
+
 export type CreateUser = {
   name: string;
   email: string;

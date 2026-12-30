@@ -49,7 +49,16 @@
     "new": "Nova senha",
     "newHint": "De 8 a 128 caracteres, com maiúscula, minúscula, número e caractere especial.",
     "confirmation": "Confirmar nova senha",
-    "submit": "Alterar senha"
+    "submit": "Alterar senha",
+    "createDescription": "Você entra pelo Google. Crie uma senha pra entrar também com e-mail ou nickname.",
+    "create": "Criar senha",
+    "changed": "Senha alterada",
+    "created": "Senha criada",
+    "validation": {
+      "currentPassword": "Informe sua senha atual.",
+      "newPassword": "A senha ainda não cumpre todos os requisitos.",
+      "newPasswordConfirmation": "Repita a mesma senha."
+    }
   },
   "connectedAccounts": {
     "title": "Contas conectadas",
