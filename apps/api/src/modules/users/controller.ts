@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 
-import { validate } from '../../utils';
-import { createUserSchema, updateProfileSchema } from './schemas';
+import { setSessionCookies, validate } from '../../utils';
+import { changePasswordSchema, createUserSchema, updateProfileSchema } from './schemas';
 import { usersService } from './service';
 
 export const usersController = {
@@ -23,5 +23,15 @@ export const usersController = {
     const user = await usersService.updateProfile(res.locals.userId, input);
 
     res.json(user);
+  },
+  async changePassword(req: Request, res: Response) {
+    const input = validate('users', changePasswordSchema, req.body);
+    const { accessToken, refreshToken } = await usersService.changePassword(
+      res.locals.userId,
+      input,
+    );
+
+    setSessionCookies(res, accessToken, refreshToken);
+    res.status(204).end();
   },
 };

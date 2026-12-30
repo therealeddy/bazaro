@@ -1,9 +1,11 @@
-import { hash } from '@node-rs/argon2';
+import { hash, verify } from '@node-rs/argon2';
 
 import { AppError } from '../../errors';
+import { sessionsRepository } from '../sessions/repository';
+import { sessionsService } from '../sessions/service';
 import { nicknameFromEmail, withRandomSuffix } from './helpers';
 import { usersRepository } from './repository';
-import type { CreateUserInput, UpdateProfileInput } from './schemas';
+import type { ChangePasswordInput, CreateUserInput, UpdateProfileInput } from './schemas';
 import type { CreateUserWithOauthInput, OauthAccountInput } from './types';
 
 async function findAvailableNickname(email: string) {
@@ -81,5 +83,26 @@ export const usersService = {
     await usersRepository.update(id, input);
 
     return this.findProfile(id);
+  },
+  async changePassword(id: string, { currentPassword, newPassword }: ChangePasswordInput) {
+    const user = await usersRepository.findCredentialsById(id);
+
+    if (!user) {
+      throw new AppError(404, 'users.errors.notFound');
+    }
+
+    if (user.passwordHash) {
+      const isCurrentPasswordCorrect =
+        currentPassword !== undefined && (await verify(user.passwordHash, currentPassword));
+
+      if (!isCurrentPasswordCorrect) {
+        throw new AppError(400, 'users.errors.wrongCurrentPassword', 'currentPassword');
+      }
+    }
+
+    await usersRepository.update(id, { passwordHash: await hash(newPassword) });
+    await sessionsRepository.revokeAllFromUser(id);
+
+    return sessionsService.start(id);
   },
 };
