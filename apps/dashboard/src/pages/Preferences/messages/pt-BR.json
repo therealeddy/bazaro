@@ -1,0 +1,16 @@
+{
+  "title": "Preferências",
+  "description": "Como o painel aparece pra você neste navegador.",
+  "theme": {
+    "title": "Tema",
+    "description": "Escolha entre o tema claro e o escuro.",
+    "options": {
+      "light": "Claro",
+      "dark": "Escuro"
+    }
+  },
+  "language": {
+    "title": "Idioma",
+    "description": "O idioma dos textos do painel."
+  }
+}

@@ -8,6 +8,7 @@ import {
   ErrorPage,
   LoadingPage,
   LoginPage,
+  PreferencesPage,
   RegisterPage,
 } from '../pages';
 import { useApiErrorToast } from '../services/api/errors';
@@ -38,6 +39,7 @@ const router = createBrowserRouter([
             children: [
               { path: paths.dashboard, element: <DashboardPage /> },
               { path: paths.account, element: <AccountPage /> },
+              { path: paths.preferences, element: <PreferencesPage /> },
             ],
           },
         ],

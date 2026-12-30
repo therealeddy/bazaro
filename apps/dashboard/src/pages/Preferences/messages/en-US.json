@@ -1,0 +1,16 @@
+{
+  "title": "Preferences",
+  "description": "How the dashboard looks to you in this browser.",
+  "theme": {
+    "title": "Theme",
+    "description": "Choose between the light and the dark theme.",
+    "options": {
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "language": {
+    "title": "Language",
+    "description": "The language of the dashboard texts."
+  }
+}

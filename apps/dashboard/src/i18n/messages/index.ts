@@ -7,6 +7,7 @@ import {
   errorPageMessages,
   loadingPageMessages,
   loginMessages,
+  preferencesMessages,
   registerMessages,
 } from '../../pages';
 import enUS from './en-US.json';
@@ -27,6 +28,7 @@ export function getMessages(locale: Locale) {
     loadingPage: loadingPageMessages[locale],
     loggedLayout: loggedLayoutMessages[locale],
     login: loginMessages[locale],
+    preferences: preferencesMessages[locale],
     register: registerMessages[locale],
   };
 }
