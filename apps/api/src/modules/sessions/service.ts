@@ -29,6 +29,8 @@ async function startSession(userId: string) {
 }
 
 export const sessionsService = {
+  start: startSession,
+
   async create({ login, password }: CreateSessionInput) {
     const user = await usersRepository.findCredentialsByLogin(login);
     const passwordHash = user?.passwordHash ?? passwordHashForUnknownUsers;

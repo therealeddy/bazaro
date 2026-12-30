@@ -1,8 +1,21 @@
 import { hash } from '@node-rs/argon2';
 
 import { AppError } from '../../errors';
+import { nicknameFromEmail, withRandomSuffix } from './helpers';
 import { usersRepository } from './repository';
 import type { CreateUserInput } from './schemas';
+import type { CreateUserWithOauthInput } from './types';
+
+async function findAvailableNickname(email: string) {
+  const baseNickname = nicknameFromEmail(email);
+  let nickname = baseNickname;
+
+  while (await usersRepository.findByNickname(nickname)) {
+    nickname = withRandomSuffix(baseNickname);
+  }
+
+  return nickname;
+}
 
 export const usersService = {
   async create({ password, ...data }: CreateUserInput) {
@@ -17,6 +30,16 @@ export const usersService = {
     const passwordHash = await hash(password);
 
     return usersRepository.create({ ...data, passwordHash });
+  },
+
+  async createWithOauth({ email, name, provider, providerAccountId }: CreateUserWithOauthInput) {
+    return usersRepository.create({
+      email,
+      name,
+      nickname: await findAvailableNickname(email),
+      emailVerifiedAt: new Date(),
+      oauthAccounts: { create: { provider, providerAccountId } },
+    });
   },
 
   async findById(id: string) {

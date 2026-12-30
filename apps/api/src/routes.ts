@@ -2,7 +2,7 @@ import { Router } from 'express';
 
 import { environment } from '@bazaro/monitoring/node';
 
-import { sessionsRouter, usersRouter } from './modules';
+import { oauthRouter, sessionsRouter, usersRouter } from './modules';
 
 export const routes = Router();
 
@@ -12,6 +12,7 @@ routes.get('/health', (_req, res) => {
 
 routes.use('/users', usersRouter);
 routes.use('/sessions', sessionsRouter);
+routes.use('/auth', oauthRouter);
 
 if (environment !== 'production') {
   routes.get('/debug-sentry', () => {
