@@ -2,19 +2,19 @@ import { type ReactNode, useId } from 'react';
 
 import { cn } from '@bazaro/ui';
 
-type AccountSectionProps = {
+type SettingsSectionProps = {
   title: string;
   description: string;
   isDanger?: boolean;
   children: ReactNode;
 };
 
-export function AccountSection({
+export function SettingsSection({
   title,
   description,
   isDanger = false,
   children,
-}: AccountSectionProps) {
+}: SettingsSectionProps) {
   const headingId = useId();
 
   return (

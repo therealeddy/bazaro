@@ -4,7 +4,7 @@ import { useTranslations } from 'use-intl';
 import { Button, FormField, Input } from '@bazaro/ui';
 
 import type { User } from '../../../../services/users/types';
-import { AccountSection } from '../AccountSection';
+import { SettingsSection } from '../../../../templates';
 
 function VerificationStatus({ isVerified }: { isVerified: boolean }) {
   const t = useTranslations('account.email');
@@ -22,7 +22,7 @@ export function EmailForm({ user }: { user: User }) {
   const t = useTranslations('account');
 
   return (
-    <AccountSection title={t('email.title')} description={t('email.description')}>
+    <SettingsSection title={t('email.title')} description={t('email.description')}>
       <form noValidate onSubmit={(event) => event.preventDefault()} className="grid gap-5">
         <div className="grid gap-2">
           <FormField label={t('email.label')}>
@@ -42,6 +42,6 @@ export function EmailForm({ user }: { user: User }) {
           {t('save')}
         </Button>
       </form>
-    </AccountSection>
+    </SettingsSection>
   );
 }

@@ -2,7 +2,7 @@ import { useTranslations } from 'use-intl';
 
 import { Button, Dialog, DialogClose, FormField, Input } from '@bazaro/ui';
 
-import { AccountSection } from '../AccountSection';
+import { SettingsSection } from '../../../../templates';
 import { useDeleteAccount } from './DeleteAccount.hook';
 
 export function DeleteAccount({ nickname }: { nickname: string }) {
@@ -11,7 +11,7 @@ export function DeleteAccount({ nickname }: { nickname: string }) {
     useDeleteAccount(nickname);
 
   return (
-    <AccountSection
+    <SettingsSection
       title={t('deleteAccount.title')}
       description={t('deleteAccount.description')}
       isDanger
@@ -49,6 +49,6 @@ export function DeleteAccount({ nickname }: { nickname: string }) {
           </div>
         </form>
       </Dialog>
-    </AccountSection>
+    </SettingsSection>
   );
 }

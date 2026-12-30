@@ -1,4 +1,3 @@
-export * from './AccountSection';
 export * from './AvatarOption';
 export * from './ConnectedAccounts';
 export * from './DeleteAccount';

@@ -2,7 +2,7 @@ import { useTranslations } from 'use-intl';
 
 import { Button, FormField, Input } from '@bazaro/ui';
 
-import { AccountSection } from '../AccountSection';
+import { SettingsSection } from '../../../../templates';
 
 export function PasswordForm() {
   const t = useTranslations('account.password');
@@ -13,7 +13,7 @@ export function PasswordForm() {
   };
 
   return (
-    <AccountSection title={t('title')} description={t('description')}>
+    <SettingsSection title={t('title')} description={t('description')}>
       <form noValidate onSubmit={(event) => event.preventDefault()} className="grid gap-5">
         <FormField label={t('current')}>
           <Input
@@ -38,6 +38,6 @@ export function PasswordForm() {
           {t('submit')}
         </Button>
       </form>
-    </AccountSection>
+    </SettingsSection>
   );
 }

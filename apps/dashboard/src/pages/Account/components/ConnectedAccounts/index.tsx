@@ -3,13 +3,13 @@ import { useTranslations } from 'use-intl';
 import { Button } from '@bazaro/ui';
 
 import { googleLogo } from '../../../../assets';
-import { AccountSection } from '../AccountSection';
+import { SettingsSection } from '../../../../templates';
 
 export function ConnectedAccounts() {
   const t = useTranslations('account.connectedAccounts');
 
   return (
-    <AccountSection title={t('title')} description={t('description')}>
+    <SettingsSection title={t('title')} description={t('description')}>
       <div className="flex items-center gap-3 rounded-lg border border-line px-4 py-3">
         <img src={googleLogo} alt="" width={20} height={20} />
         <div className="min-w-0 flex-1">
@@ -20,6 +20,6 @@ export function ConnectedAccounts() {
           {t('connect')}
         </Button>
       </div>
-    </AccountSection>
+    </SettingsSection>
   );
 }

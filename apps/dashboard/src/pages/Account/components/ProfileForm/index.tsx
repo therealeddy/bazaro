@@ -3,13 +3,13 @@ import { useTranslations } from 'use-intl';
 import { Button, FormField, Input } from '@bazaro/ui';
 
 import type { User } from '../../../../services/users/types';
-import { AccountSection } from '../AccountSection';
+import { SettingsSection } from '../../../../templates';
 
 export function ProfileForm({ user }: { user: User }) {
   const t = useTranslations('account');
 
   return (
-    <AccountSection title={t('profile.title')} description={t('profile.description')}>
+    <SettingsSection title={t('profile.title')} description={t('profile.description')}>
       <form noValidate onSubmit={(event) => event.preventDefault()} className="grid gap-5">
         <FormField label={t('profile.name')}>
           <Input name="name" type="text" autoComplete="name" defaultValue={user.name} />
@@ -28,6 +28,6 @@ export function ProfileForm({ user }: { user: User }) {
           {t('save')}
         </Button>
       </form>
-    </AccountSection>
+    </SettingsSection>
   );
 }

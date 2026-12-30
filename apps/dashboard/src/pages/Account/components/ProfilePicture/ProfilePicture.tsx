@@ -4,7 +4,7 @@ import { Button } from '@bazaro/ui';
 
 import { avatarIds } from '../../../../assets';
 import { UserAvatar } from '../../../../components';
-import { AccountSection } from '../AccountSection';
+import { SettingsSection } from '../../../../templates';
 import { AvatarOption } from '../AvatarOption';
 import { useProfilePicture } from './ProfilePicture.hook';
 
@@ -13,7 +13,10 @@ export function ProfilePicture({ name }: { name: string }) {
   const { selectedAvatarId, selectAvatar } = useProfilePicture();
 
   return (
-    <AccountSection title={t('profilePicture.title')} description={t('profilePicture.description')}>
+    <SettingsSection
+      title={t('profilePicture.title')}
+      description={t('profilePicture.description')}
+    >
       <form noValidate onSubmit={(event) => event.preventDefault()} className="grid gap-5">
         <fieldset>
           <legend className="sr-only">{t('profilePicture.legend')}</legend>
@@ -41,6 +44,6 @@ export function ProfilePicture({ name }: { name: string }) {
           {t('save')}
         </Button>
       </form>
-    </AccountSection>
+    </SettingsSection>
   );
 }
