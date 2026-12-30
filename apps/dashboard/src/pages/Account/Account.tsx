@@ -5,7 +5,7 @@ import { useAccount } from './Account.hook';
 import {
   ConnectedAccounts,
   DeleteAccount,
-  EmailForm,
+  EmailAddress,
   PasswordForm,
   ProfileForm,
   ProfilePicture,
@@ -21,7 +21,7 @@ export function AccountPage() {
     <SettingsPage title={t('title')} description={t('description')}>
       <ProfilePicture name={currentUser.name} avatarId={currentUser.avatar} />
       <ProfileForm user={currentUser} />
-      <EmailForm user={currentUser} />
+      <EmailAddress user={currentUser} />
       <PasswordForm />
       <ConnectedAccounts isGoogleConnected={currentUser.providers.includes('google')} />
       <DeleteAccount nickname={currentUser.nickname} />

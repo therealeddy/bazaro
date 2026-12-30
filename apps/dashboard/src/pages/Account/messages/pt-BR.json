@@ -36,8 +36,9 @@
   },
   "email": {
     "title": "E-mail",
-    "description": "Onde você recebe os avisos da conta. Ao trocar, o novo e-mail precisa ser confirmado.",
+    "description": "Onde você recebe os avisos da conta.",
     "label": "E-mail",
+    "readOnlyHint": "Ainda não dá pra trocar o e-mail por aqui.",
     "verified": "Verificado",
     "unverified": "Não verificado"
   },

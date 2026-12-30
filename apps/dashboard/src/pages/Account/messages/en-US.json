@@ -36,8 +36,9 @@
   },
   "email": {
     "title": "Email",
-    "description": "Where you get account notices. When you change it, the new email has to be confirmed.",
+    "description": "Where you get account notices.",
     "label": "Email",
+    "readOnlyHint": "You can't change your email here yet.",
     "verified": "Verified",
     "unverified": "Not verified"
   },
