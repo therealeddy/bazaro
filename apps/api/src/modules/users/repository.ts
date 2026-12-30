@@ -2,6 +2,10 @@ import { prisma } from '../../database';
 import type { Prisma } from '../../generated/prisma/client';
 
 export const usersRepository = {
+  findById(id: string) {
+    return prisma.user.findUnique({ where: { id } });
+  },
+
   findProfileById(id: string) {
     return prisma.user.findUnique({
       where: { id },
