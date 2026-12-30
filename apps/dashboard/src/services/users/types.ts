@@ -1,4 +1,4 @@
-import type { AvatarId } from '../../assets';
+import type { AvatarId } from '@bazaro/shared';
 
 export type OauthProvider = 'google';
 
@@ -14,6 +14,8 @@ export type User = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type UpdateProfile = Partial<Pick<User, 'name' | 'nickname' | 'avatar'>>;
 
 export type CreateUser = {
   name: string;

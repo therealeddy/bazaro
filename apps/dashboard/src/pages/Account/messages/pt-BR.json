@@ -3,6 +3,7 @@
   "description": "Seus dados, o acesso à conta e as contas conectadas.",
   "save": "Salvar",
   "cancel": "Cancelar",
+  "saved": "Alterações salvas",
   "profilePicture": {
     "title": "Foto de perfil",
     "description": "Escolha um avatar ou fique com as suas iniciais.",
@@ -27,6 +28,10 @@
     "description": "Seu nome e o nickname que você usa pra entrar.",
     "name": "Nome",
     "nickname": "Nickname",
+    "validation": {
+      "name": "O nome precisa ter entre 2 e 100 caracteres.",
+      "nickname": "Use de 3 a 30 caracteres: letras minúsculas, números e _."
+    },
     "nicknameHint": "De 3 a 30 caracteres: letras minúsculas, números e _."
   },
   "email": {

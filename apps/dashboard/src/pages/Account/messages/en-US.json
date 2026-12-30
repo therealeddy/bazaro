@@ -3,6 +3,7 @@
   "description": "Your details, account access and connected accounts.",
   "save": "Save",
   "cancel": "Cancel",
+  "saved": "Changes saved",
   "profilePicture": {
     "title": "Profile picture",
     "description": "Pick an avatar or keep your initials.",
@@ -27,6 +28,10 @@
     "description": "Your name and the nickname you log in with.",
     "name": "Name",
     "nickname": "Nickname",
+    "validation": {
+      "name": "Name must be between 2 and 100 characters.",
+      "nickname": "Use 3 to 30 characters: lowercase letters, numbers and _."
+    },
     "nicknameHint": "3 to 30 characters: lowercase letters, numbers and _."
   },
   "email": {

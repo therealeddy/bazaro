@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { nameSchema, nicknameSchema } from '../../../services/users/schemas';
+
 export const passwordRules = {
   length: /^.{8,128}$/s,
   uppercase: /[A-Z]/,
@@ -10,12 +12,9 @@ export const passwordRules = {
 
 export const registerSchema = z
   .object({
-    name: z.string().trim().min(2).max(100),
+    name: nameSchema,
     email: z.string().trim().lowercase().pipe(z.email()),
-    nickname: z
-      .string()
-      .trim()
-      .regex(/^[a-z0-9_]{3,30}$/),
+    nickname: nicknameSchema,
     password: z
       .string()
       .regex(passwordRules.length)

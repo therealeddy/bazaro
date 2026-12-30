@@ -1,6 +1,7 @@
+import type { AvatarId } from '@bazaro/shared';
 import { cn } from '@bazaro/ui';
 
-import { type AvatarId, avatars } from '../../assets';
+import { avatars } from '../../assets';
 import { getInitials } from '../../utils';
 
 type UserAvatarProps = {
