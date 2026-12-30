@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { hasLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
-import { getAlternates, routing, setRouteLocale } from '../../../i18n';
+import { getAlternates, getOpenGraph, routing, setRouteLocale } from '../../../i18n';
 import { Footer, Header, PrivacyPolicy } from '../../../sections';
 
 const PRIVACY_PATH = '/privacy';
@@ -17,11 +17,14 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) return {};
 
   const t = await getTranslations({ locale, namespace: 'privacy' });
+  const title = t('metaTitle');
+  const description = t('metaDescription');
 
   return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
+    title,
+    description,
     alternates: getAlternates(locale, PRIVACY_PATH),
+    openGraph: await getOpenGraph({ locale, href: PRIVACY_PATH, title, description }),
   };
 }
 
