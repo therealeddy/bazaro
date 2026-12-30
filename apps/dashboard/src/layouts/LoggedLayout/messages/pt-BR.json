@@ -1,0 +1,20 @@
+{
+  "navigation": "Menu principal",
+  "openMenu": "Abrir menu",
+  "closeMenu": "Fechar menu",
+  "soon": "Em breve",
+  "items": {
+    "home": "Início",
+    "settings": "Configurações",
+    "account": "Minha conta",
+    "store": "Loja",
+    "payments": "Pagamentos",
+    "notifications": "Notificações"
+  },
+  "search": {
+    "label": "Buscar no menu",
+    "placeholder": "Buscar…",
+    "empty": "Nada encontrado para “{query}”."
+  },
+  "logout": "Sair"
+}

@@ -1,0 +1,20 @@
+{
+  "navigation": "Main menu",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "soon": "Soon",
+  "items": {
+    "home": "Home",
+    "settings": "Settings",
+    "account": "My account",
+    "store": "Store",
+    "payments": "Payments",
+    "notifications": "Notifications"
+  },
+  "search": {
+    "label": "Search the menu",
+    "placeholder": "Search…",
+    "empty": "Nothing found for “{query}”."
+  },
+  "logout": "Log out"
+}
