@@ -19,11 +19,11 @@ export function AccountPage() {
 
   return (
     <SettingsPage title={t('title')} description={t('description')}>
-      <ProfilePicture name={currentUser.name} />
+      <ProfilePicture name={currentUser.name} avatarId={currentUser.avatar} />
       <ProfileForm user={currentUser} />
       <EmailForm user={currentUser} />
       <PasswordForm />
-      <ConnectedAccounts />
+      <ConnectedAccounts isGoogleConnected={currentUser.providers.includes('google')} />
       <DeleteAccount nickname={currentUser.nickname} />
     </SettingsPage>
   );

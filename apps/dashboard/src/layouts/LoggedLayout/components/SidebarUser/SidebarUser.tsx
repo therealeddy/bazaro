@@ -21,7 +21,7 @@ export function SidebarUser() {
         title={t('items.account')}
         className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1.5 hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <UserAvatar name={currentUser.name} />
+        <UserAvatar name={currentUser.name} avatarId={currentUser.avatar} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-medium">{currentUser.name}</span>
           <span className="block truncate text-xs text-muted">{currentUser.email}</span>

@@ -49,8 +49,10 @@
     "title": "Connected accounts",
     "description": "Log in to Bazaro with an account you already have.",
     "google": "Google",
+    "connected": "Connected",
     "notConnected": "Not connected",
-    "connect": "Connect"
+    "connect": "Connect",
+    "disconnect": "Disconnect"
   },
   "deleteAccount": {
     "title": "Delete account",

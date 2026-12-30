@@ -2,15 +2,20 @@ import { useTranslations } from 'use-intl';
 
 import { Button } from '@bazaro/ui';
 
-import { avatarIds } from '../../../../assets';
+import { type AvatarId, avatarIds } from '../../../../assets';
 import { UserAvatar } from '../../../../components';
 import { SettingsSection } from '../../../../templates';
 import { AvatarOption } from '../AvatarOption';
 import { useProfilePicture } from './ProfilePicture.hook';
 
-export function ProfilePicture({ name }: { name: string }) {
+type ProfilePictureProps = {
+  name: string;
+  avatarId: AvatarId | null;
+};
+
+export function ProfilePicture({ name, avatarId }: ProfilePictureProps) {
   const t = useTranslations('account');
-  const { selectedAvatarId, selectAvatar } = useProfilePicture();
+  const { selectedAvatarId, selectAvatar } = useProfilePicture(avatarId);
 
   return (
     <SettingsSection

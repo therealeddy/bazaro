@@ -49,8 +49,10 @@
     "title": "Contas conectadas",
     "description": "Entre no Bazaro com uma conta que você já tem.",
     "google": "Google",
+    "connected": "Conectado",
     "notConnected": "Não conectado",
-    "connect": "Conectar"
+    "connect": "Conectar",
+    "disconnect": "Desconectar"
   },
   "deleteAccount": {
     "title": "Excluir conta",
