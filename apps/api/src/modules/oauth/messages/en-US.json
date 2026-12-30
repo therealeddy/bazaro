@@ -1,0 +1,5 @@
+{
+  "errors": {
+    "passwordRequired": "Create a password before disconnecting, or you won't be able to log in."
+  }
+}

@@ -6,12 +6,24 @@ export const usersRepository = {
     return prisma.user.findUnique({ where: { id } });
   },
 
+  findProfileById(id: string) {
+    return prisma.user.findUnique({
+      where: { id },
+      omit: { passwordHash: false },
+      include: { oauthAccounts: { select: { provider: true } } },
+    });
+  },
+
   findByEmail(email: string) {
     return prisma.user.findUnique({ where: { email } });
   },
 
   findByNickname(nickname: string) {
     return prisma.user.findUnique({ where: { nickname } });
+  },
+
+  findCredentialsById(id: string) {
+    return prisma.user.findUnique({ where: { id }, select: { passwordHash: true } });
   },
 
   findCredentialsByLogin(login: string) {
@@ -23,5 +35,13 @@ export const usersRepository = {
 
   create(data: Prisma.UserCreateInput) {
     return prisma.user.create({ data });
+  },
+
+  update(id: string, data: Prisma.UserUpdateInput) {
+    return prisma.user.update({ where: { id }, data });
+  },
+
+  delete(id: string) {
+    return prisma.user.delete({ where: { id } });
   },
 };

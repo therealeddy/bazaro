@@ -8,6 +8,11 @@ dist/
 next-env.d.ts
 *.tsbuildinfo
 
+# test reports
+coverage/
+playwright-report/
+test-results/
+
 # turbo
 .turbo/
 

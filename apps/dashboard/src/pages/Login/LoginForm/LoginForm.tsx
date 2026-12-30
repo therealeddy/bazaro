@@ -11,7 +11,7 @@ export function LoginForm() {
   const { register, errors, isSubmitting, onSubmit } = useLoginForm();
 
   return (
-    <form noValidate onSubmit={onSubmit} className="mt-8 flex flex-col gap-5">
+    <form noValidate onSubmit={onSubmit} className="mt-6 flex flex-col gap-5">
       <FormField label={t('login')} error={getFieldError(errors.login, t('validation.login'))}>
         <Input
           {...register('login')}

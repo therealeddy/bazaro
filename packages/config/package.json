@@ -5,7 +5,11 @@
   "type": "module",
   "exports": {
     "./eslint/*": "./eslint/*.js",
-    "./tsconfig/*": "./tsconfig/*"
+    "./tsconfig/*": "./tsconfig/*",
+    "./vitest/*": {
+      "types": "./vitest/*.d.ts",
+      "default": "./vitest/*.js"
+    }
   },
   "dependencies": {
     "@eslint/js": "10.0.1",
@@ -18,6 +22,7 @@
     "typescript-eslint": "8.73.0"
   },
   "peerDependencies": {
-    "eslint": "catalog:"
+    "eslint": "catalog:",
+    "vitest": "catalog:"
   }
 }

@@ -42,6 +42,7 @@ Os componentes são os mesmos em todas as lojas; o que muda são as cores. Cada 
 ### `apps/api`
 
 - Roda no Node, mas o build passa pelo tsdown, que junta o código num arquivo só. Por isso os imports não levam extensão, igual nos fronts.
+- Cada módulo em `src/modules/<módulo>/` tem `controller.ts`, `repository.ts`, `routes.ts` e `service.ts`; `schemas.ts` (zod e os tipos gerados dele) e `types.ts` (tipos escritos à mão) só quando precisa. Fora isso, só `messages/` e `helpers/`.
 - As migrations são criadas em local com `pnpm db:migrate` e vão no commit. No Railway, o pre-deploy roda `npm run db:deploy`, que só aplica as pendentes.
 
 ### `apps/landing`
@@ -53,25 +54,26 @@ Os componentes são os mesmos em todas as lojas; o que muda são as cores. Cada 
 
 Todos rodam da raiz.
 
-| Comando                                       | O que faz                                                    |
-| --------------------------------------------- | ------------------------------------------------------------ |
-| `pnpm dev`                                    | Sobe todos os apps em modo watch                             |
-| `pnpm dev:<app>`                              | Sobe um app só (`api`, `dashboard`, `landing`, `storefront`) |
-| `pnpm build` / `pnpm test` / `pnpm typecheck` | Build, testes e checagem de tipos de todos os pacotes        |
-| `pnpm lint` / `pnpm lint:fix`                 | ESLint: confere / corrige o que der                          |
-| `pnpm prettier` / `pnpm prettier:fix`         | Prettier: confere / formata os arquivos                      |
-| `pnpm docker:up` / `pnpm docker:down`         | Sobe e derruba o Postgres e o Redis locais                   |
-| `pnpm db:migrate`                             | Cria e aplica as migrations do Prisma no banco local         |
-| `pnpm db:generate` / `pnpm db:studio`         | Gera o client do Prisma / abre o Prisma Studio               |
-| `pnpm commit`                                 | Commit guiado no padrão Conventional Commits (commitizen)    |
+| Comando                                       | O que faz                                                 |
+| --------------------------------------------- | --------------------------------------------------------- |
+| `pnpm dev`                                    | Sobe todos os apps em modo watch                          |
+| `pnpm build` / `pnpm test` / `pnpm typecheck` | Build, testes e checagem de tipos de todos os pacotes     |
+| `pnpm test:coverage` / `pnpm test:e2e`        | Testes com cobertura / testes E2E                         |
+| `pnpm test:e2e:ui`                            | Testes E2E na interface do Playwright, vendo o navegador  |
+| `pnpm lint` / `pnpm lint:fix`                 | ESLint: confere / corrige o que der                       |
+| `pnpm format:check` / `pnpm format`           | Prettier: confere / formata os arquivos                   |
+| `pnpm docker:up` / `pnpm docker:down`         | Sobe e derruba o Postgres e o Redis locais                |
+| `pnpm db:migrate`                             | Cria e aplica as migrations do Prisma no banco local      |
+| `pnpm db:generate` / `pnpm db:studio`         | Gera o client do Prisma / abre o Prisma Studio            |
+| `pnpm commit`                                 | Commit guiado no padrão Conventional Commits (commitizen) |
 
-Pra rodar outra tarefa num app só: `pnpm turbo run <tarefa> --filter=@bazaro/<app>`.
+Pra rodar num app ou pacote só, passar o filtro do Turborepo: `pnpm dev --filter=@bazaro/api`, `pnpm test --filter=@bazaro/ui`. Scripts que não passam pelo Turborepo (`test:watch`, `db:deploy`) rodam com `pnpm --filter @bazaro/<app> <script>`.
 
-Antes de dizer que uma mudança está pronta, rodar `pnpm prettier`, `pnpm lint` e `pnpm typecheck`. Testes e build ficam pro CI.
+Antes de dizer que uma mudança está pronta, rodar `pnpm format:check`, `pnpm lint` e `pnpm typecheck`. Testes e build ficam pro CI.
 
 ## Código
 
-- Tudo em inglês: código, nomes de arquivos e pastas, commits. Só este arquivo e as descrições de PR são em português.
+- Tudo em inglês: código, nomes de arquivos e pastas, commits. Só este arquivo, o `README.md` e as descrições de PR são em português.
 - Clean code: o código é escrito pra outro dev abrir e entender sem ajuda. Nomes que dizem o que a coisa é ou faz, funções e componentes pequenos com uma responsabilidade só, nada duplicado e cada arquivo organizado do mesmo jeito que os vizinhos.
 - Sem comentários no código: se algo precisa de comentário pra ser entendido, o código é que precisa melhorar.
 - Pasta que agrupa vários módulos (componentes, utilitários, seções…) tem um `index.ts` que exporta o que tem dentro, e quem usa importa da pasta.
@@ -122,6 +124,8 @@ As chaves de `localStorage` de cada front ficam na constante `storageKeys`, em `
 - Vitest, com os testes em `tests/` repetindo o caminho do `src/` (`src/utils/get-initials.ts` → `tests/utils/get-initials.test.ts`). O landing não tem testes.
 - Componentes com Testing Library.
 - API: rotas com Supertest, num banco de testes separado do de desenvolvimento, e serviços externos (gateway de pagamento, APIs de terceiros) simulados com MSW, sem chamar o serviço de verdade.
+- E2E com Playwright em `apps/dashboard/e2e/`, num navegador de verdade, contra a API e um banco próprio (`bazaro_e2e`). Cobre só os fluxos críticos.
+- Cobertura mínima de 90% em cada pacote, conferida no CI.
 
 ## Git workflow
 

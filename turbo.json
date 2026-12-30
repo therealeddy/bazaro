@@ -20,7 +20,50 @@
     },
     "test": {
       "dependsOn": ["^build", "db:generate"],
-      "passThroughEnv": ["DATABASE_URL", "JWT_SECRET", "DASHBOARD_URL"]
+      "passThroughEnv": [
+        "API_URL",
+        "DATABASE_URL",
+        "TEST_DATABASE_URL",
+        "JWT_SECRET",
+        "DASHBOARD_URL",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET"
+      ]
+    },
+    "test:coverage": {
+      "dependsOn": ["^build", "db:generate"],
+      "passThroughEnv": [
+        "API_URL",
+        "DATABASE_URL",
+        "TEST_DATABASE_URL",
+        "JWT_SECRET",
+        "DASHBOARD_URL",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET"
+      ],
+      "outputs": ["coverage/**"]
+    },
+    "test:e2e": {
+      "dependsOn": ["^build"],
+      "passThroughEnv": [
+        "E2E_DATABASE_URL",
+        "JWT_SECRET",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "CI"
+      ],
+      "cache": false
+    },
+    "test:e2e:ui": {
+      "dependsOn": ["^build"],
+      "passThroughEnv": [
+        "E2E_DATABASE_URL",
+        "JWT_SECRET",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET"
+      ],
+      "cache": false,
+      "persistent": true
     }
   }
 }

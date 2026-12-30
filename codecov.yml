@@ -1,0 +1,24 @@
+coverage:
+  status:
+    project:
+      default:
+        target: 90%
+    patch:
+      default:
+        target: 90%
+
+component_management:
+  individual_components:
+    - component_id: api
+      paths: [apps/api/**]
+    - component_id: dashboard
+      paths: [apps/dashboard/**]
+    - component_id: monitoring
+      paths: [packages/monitoring/**]
+    - component_id: shared
+      paths: [packages/shared/**]
+    - component_id: ui
+      paths: [packages/ui/**]
+
+comment:
+  layout: 'header, diff, components'

@@ -1,8 +1,30 @@
-import { hash } from '@node-rs/argon2';
+import { hash, verify } from '@node-rs/argon2';
 
 import { AppError } from '../../errors';
+import { sessionsRepository } from '../sessions/repository';
+import { sessionsService } from '../sessions/service';
+import { nicknameFromEmail, withRandomSuffix } from './helpers';
 import { usersRepository } from './repository';
-import type { CreateUserInput } from './schemas';
+import type { ChangePasswordInput, CreateUserInput, UpdateProfileInput } from './schemas';
+import type { CreateUserWithOauthInput, OauthAccountInput } from './types';
+
+async function findAvailableNickname(email: string) {
+  const baseNickname = nicknameFromEmail(email);
+  let nickname = baseNickname;
+
+  while (await usersRepository.findByNickname(nickname)) {
+    nickname = withRandomSuffix(baseNickname);
+  }
+
+  return nickname;
+}
+
+async function confirmsCurrentPassword(passwordHash: string | null, currentPassword?: string) {
+  if (!passwordHash) return true;
+  if (!currentPassword) return false;
+
+  return verify(passwordHash, currentPassword);
+}
 
 export const usersService = {
   async create({ password, ...data }: CreateUserInput) {
@@ -19,13 +41,75 @@ export const usersService = {
     return usersRepository.create({ ...data, passwordHash });
   },
 
-  async findById(id: string) {
-    const user = await usersRepository.findById(id);
+  async createWithOauth({ email, name, provider, providerAccountId }: CreateUserWithOauthInput) {
+    return usersRepository.create({
+      email,
+      name,
+      nickname: await findAvailableNickname(email),
+      emailVerifiedAt: new Date(),
+      oauthAccounts: { create: { provider, providerAccountId } },
+    });
+  },
+
+  claimWithOauth(id: string, oauthAccount: OauthAccountInput) {
+    const now = new Date();
+
+    return usersRepository.update(id, {
+      emailVerifiedAt: now,
+      passwordHash: null,
+      sessions: { updateMany: { where: { revokedAt: null }, data: { revokedAt: now } } },
+      oauthAccounts: { create: oauthAccount },
+    });
+  },
+
+  async findProfile(id: string) {
+    const user = await usersRepository.findProfileById(id);
 
     if (!user) {
       throw new AppError(404, 'users.errors.notFound');
     }
 
-    return user;
+    const { passwordHash, oauthAccounts, ...profile } = user;
+
+    return {
+      ...profile,
+      hasPassword: passwordHash !== null,
+      providers: oauthAccounts.map(({ provider }) => provider),
+    };
+  },
+
+  async updateProfile(id: string, input: UpdateProfileInput) {
+    if (input.nickname) {
+      const userWithNickname = await usersRepository.findByNickname(input.nickname);
+
+      if (userWithNickname && userWithNickname.id !== id) {
+        throw new AppError(409, 'users.errors.nicknameAlreadyInUse', 'nickname');
+      }
+    }
+
+    await usersRepository.update(id, input);
+
+    return this.findProfile(id);
+  },
+
+  async changePassword(id: string, { currentPassword, newPassword }: ChangePasswordInput) {
+    const user = await usersRepository.findCredentialsById(id);
+
+    if (!user) {
+      throw new AppError(404, 'users.errors.notFound');
+    }
+
+    if (!(await confirmsCurrentPassword(user.passwordHash, currentPassword))) {
+      throw new AppError(400, 'users.errors.wrongCurrentPassword', 'currentPassword');
+    }
+
+    await usersRepository.update(id, { passwordHash: await hash(newPassword) });
+    await sessionsRepository.revokeAllFromUser(id);
+
+    return sessionsService.start(id);
+  },
+
+  async delete(id: string) {
+    await usersRepository.delete(id);
   },
 };

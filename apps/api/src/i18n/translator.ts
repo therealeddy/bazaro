@@ -2,7 +2,7 @@ import { createTranslator, type MessageKeys, type NestedKeyOf } from 'use-intl/c
 
 import type { Locale } from '@bazaro/shared';
 
-import { sessionsMessages, usersMessages } from '../modules';
+import { oauthMessages, sessionsMessages, usersMessages } from '../modules';
 import enUS from './messages/en-US.json';
 import ptBR from './messages/pt-BR.json';
 
@@ -16,6 +16,7 @@ function buildMessages(locale: Locale) {
     ...globalMessages[locale],
     users: usersMessages[locale],
     sessions: sessionsMessages[locale],
+    oauth: oauthMessages[locale],
   };
 }
 
