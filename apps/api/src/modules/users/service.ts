@@ -19,6 +19,13 @@ async function findAvailableNickname(email: string) {
   return nickname;
 }
 
+async function confirmsCurrentPassword(passwordHash: string | null, currentPassword?: string) {
+  if (!passwordHash) return true;
+  if (!currentPassword) return false;
+
+  return verify(passwordHash, currentPassword);
+}
+
 export const usersService = {
   async create({ password, ...data }: CreateUserInput) {
     if (await usersRepository.findByEmail(data.email)) {
@@ -92,13 +99,8 @@ export const usersService = {
       throw new AppError(404, 'users.errors.notFound');
     }
 
-    if (user.passwordHash) {
-      const isCurrentPasswordCorrect =
-        currentPassword !== undefined && (await verify(user.passwordHash, currentPassword));
-
-      if (!isCurrentPasswordCorrect) {
-        throw new AppError(400, 'users.errors.wrongCurrentPassword', 'currentPassword');
-      }
+    if (!(await confirmsCurrentPassword(user.passwordHash, currentPassword))) {
+      throw new AppError(400, 'users.errors.wrongCurrentPassword', 'currentPassword');
     }
 
     await usersRepository.update(id, { passwordHash: await hash(newPassword) });
