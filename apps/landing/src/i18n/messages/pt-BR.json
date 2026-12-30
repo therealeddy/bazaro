@@ -215,5 +215,77 @@
     "title": "Essa página não existe",
     "description": "O link pode estar errado ou a página mudou de lugar.",
     "cta": "Voltar pro início"
+  },
+  "privacy": {
+    "metaTitle": "Política de Privacidade",
+    "metaDescription": "Como o Bazaro coleta, usa e protege os seus dados pessoais.",
+    "title": "Política de Privacidade",
+    "lastUpdated": "Última atualização: 30 de dezembro de 2026",
+    "intro": "O Bazaro é uma plataforma onde criadores montam a própria loja e vendem produtos digitais. Esta política explica quais dados pessoais tratamos, por que tratamos e quais são os seus direitos, de acordo com a Lei Geral de Proteção de Dados (LGPD).",
+    "sections": {
+      "data": {
+        "title": "Dados que coletamos",
+        "body": "Coletamos só o necessário para o Bazaro funcionar:",
+        "items": {
+          "account": "Conta: nome, e-mail, nickname e senha, que fica guardada apenas de forma criptografada.",
+          "google": "Login com Google: nome, e-mail e o identificador da sua conta Google, quando você escolhe entrar por ela.",
+          "store": "Loja: as informações da loja e os produtos que você cadastra para vender.",
+          "purchases": "Compras: os dados necessários para entregar o produto e manter o histórico do pedido. Os dados de pagamento ficam com o provedor de pagamento, e o Bazaro não guarda o número do cartão.",
+          "usage": "Uso e dispositivo: dados técnicos, como endereço IP, navegador e registros de erro, usados para manter a plataforma segura e estável."
+        }
+      },
+      "purpose": {
+        "title": "Como usamos os dados",
+        "body": "Usamos os seus dados para:",
+        "items": {
+          "account": "Criar e manter a sua conta e permitir que você entre nela.",
+          "service": "Operar as lojas, processar as vendas e entregar os produtos comprados.",
+          "communication": "Enviar avisos importantes sobre a sua conta e as suas compras.",
+          "security": "Prevenir fraudes, corrigir erros e proteger a plataforma.",
+          "legal": "Cumprir obrigações legais e regulatórias."
+        }
+      },
+      "legalBasis": {
+        "title": "Bases legais",
+        "body": "Tratamos os dados para cumprir o contrato com você, para atender obrigações legais e pelo nosso legítimo interesse em manter a plataforma segura. Quando alguma atividade depender do seu consentimento, pedimos antes."
+      },
+      "sharing": {
+        "title": "Com quem compartilhamos",
+        "body": "Não vendemos os seus dados. Compartilhamos apenas o necessário com:",
+        "items": {
+          "stores": "Lojistas, que recebem os dados dos clientes necessários para atender as vendas da própria loja.",
+          "providers": "Empresas que nos ajudam a operar o Bazaro, como hospedagem, pagamentos e monitoramento de erros.",
+          "authorities": "Autoridades públicas, quando a lei exigir."
+        }
+      },
+      "cookies": {
+        "title": "Cookies e armazenamento no navegador",
+        "body": "Usamos cookies essenciais para manter você conectado com segurança e guardamos no seu navegador as suas preferências de tema e idioma. Não usamos cookies de publicidade."
+      },
+      "retention": {
+        "title": "Por quanto tempo guardamos",
+        "body": "Guardamos os dados enquanto a sua conta estiver ativa. Quando você exclui a conta, apagamos os seus dados, exceto os que a lei obriga a manter por um período, como os registros de vendas."
+      },
+      "rights": {
+        "title": "Seus direitos",
+        "body": "Pela LGPD, você pode pedir a confirmação de que tratamos os seus dados, o acesso, a correção, a portabilidade e a exclusão deles, além de revogar um consentimento. Boa parte disso você faz direto nas configurações da conta; para o resto, fale com a gente."
+      },
+      "security": {
+        "title": "Segurança",
+        "body": "Usamos conexão criptografada, senhas guardadas com criptografia e acesso restrito aos dados. Nenhum sistema é totalmente seguro, mas trabalhamos para proteger as suas informações."
+      },
+      "children": {
+        "title": "Menores de idade",
+        "body": "Criar uma loja no Bazaro é permitido apenas para maiores de 18 anos."
+      },
+      "changes": {
+        "title": "Mudanças nesta política",
+        "body": "Podemos atualizar esta política. Quando a mudança for importante, avisamos pela plataforma ou por e-mail. A data da última atualização fica no topo desta página."
+      },
+      "contact": {
+        "title": "Contato",
+        "body": "Dúvidas ou pedidos sobre os seus dados? Escreva para <link>{email}</link>."
+      }
+    }
   }
 }
