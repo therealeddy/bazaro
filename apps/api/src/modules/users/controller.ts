@@ -13,7 +13,7 @@ export const usersController = {
   },
 
   async me(_req: Request, res: Response) {
-    const user = await usersService.findById(res.locals.userId);
+    const user = await usersService.findProfile(res.locals.userId);
 
     res.json(user);
   },

@@ -53,13 +53,19 @@ export const usersService = {
     });
   },
 
-  async findById(id: string) {
-    const user = await usersRepository.findById(id);
+  async findProfile(id: string) {
+    const user = await usersRepository.findProfileById(id);
 
     if (!user) {
       throw new AppError(404, 'users.errors.notFound');
     }
 
-    return user;
+    const { passwordHash, oauthAccounts, ...profile } = user;
+
+    return {
+      ...profile,
+      hasPassword: passwordHash !== null,
+      providers: oauthAccounts.map(({ provider }) => provider),
+    };
   },
 };
