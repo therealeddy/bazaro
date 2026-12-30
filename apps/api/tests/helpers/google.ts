@@ -2,6 +2,7 @@ import { generateKeyPair, SignJWT } from 'jose';
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import request, { type Response } from 'supertest';
+import { afterAll, afterEach, beforeAll } from 'vitest';
 
 import { app } from '../../src/app';
 import { env } from '../../src/config';
@@ -9,7 +10,21 @@ import { env } from '../../src/config';
 const GOOGLE_ISSUER = 'https://accounts.google.com';
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 
-export const googleServer = setupServer();
+const googleServer = setupServer();
+
+export function useGoogleServer() {
+  beforeAll(() => {
+    googleServer.listen({ onUnhandledFrame: 'bypass' });
+  });
+
+  afterEach(() => {
+    googleServer.resetHandlers();
+  });
+
+  afterAll(() => {
+    googleServer.close();
+  });
+}
 
 export const googleAccount = {
   sub: 'google-account-1',
@@ -57,12 +72,27 @@ export function getRedirectUrl(response: Response) {
   return new URL(response.get('Location') ?? '');
 }
 
-export async function startGoogleLogin() {
-  const agent = request.agent(app);
-  const response = await agent.get('/auth/google');
+type Agent = ReturnType<typeof request.agent>;
+
+async function startGoogleFlow(agent: Agent, path: string) {
+  const response = await agent.get(path);
   const state = getRedirectUrl(response).searchParams.get('state') ?? '';
 
-  return { agent, response, state };
+  return { response, state };
+}
+
+export function finishGoogleFlow(agent: Agent, state: string) {
+  return agent.get('/auth/google/callback').query({ code: 'google-code', state });
+}
+
+export async function startGoogleLogin() {
+  const agent = request.agent(app);
+
+  return { agent, ...(await startGoogleFlow(agent, '/auth/google')) };
+}
+
+export function startGoogleLink(agent: Agent) {
+  return startGoogleFlow(agent, '/auth/google/link');
 }
 
 export async function logInWithGoogle(claims: GoogleClaims = googleAccount) {
@@ -70,5 +100,22 @@ export async function logInWithGoogle(claims: GoogleClaims = googleAccount) {
 
   const { agent, state } = await startGoogleLogin();
 
-  return agent.get('/auth/google/callback').query({ code: 'google-code', state });
+  return finishGoogleFlow(agent, state);
+}
+
+export async function logInAsGoogleUser(claims: GoogleClaims = googleAccount) {
+  mockGoogleAccount(claims);
+
+  const { agent, state } = await startGoogleLogin();
+  await finishGoogleFlow(agent, state);
+
+  return agent;
+}
+
+export async function linkWithGoogle(agent: Agent, claims: GoogleClaims = googleAccount) {
+  mockGoogleAccount(claims);
+
+  const { state } = await startGoogleLink(agent);
+
+  return finishGoogleFlow(agent, state);
 }

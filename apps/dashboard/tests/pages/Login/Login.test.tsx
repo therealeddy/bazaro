@@ -42,7 +42,9 @@ describe('Login page', () => {
     await fillAndSubmit('jane_doe', 'Password123!');
 
     expect(await screen.findByText(t('login.success'))).toBeInTheDocument();
-    expect(await screen.findByRole('button', { name: t('dashboard.logout') })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: t('loggedLayout.logout') }),
+    ).toBeInTheDocument();
   });
 
   it('shows the API message when the credentials are wrong', async () => {

@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { applySavedTheme, ThemeScript } from '../../../../src';
+import { loadSavedTheme, ThemeScript } from '../../../../src';
 
 const STORAGE_KEY = 'test-theme';
 
@@ -10,11 +10,11 @@ beforeEach(() => {
   localStorage.clear();
 });
 
-describe('applySavedTheme', () => {
+describe('loadSavedTheme', () => {
   it('applies the light theme when it was saved', () => {
     localStorage.setItem(STORAGE_KEY, 'light');
 
-    applySavedTheme(STORAGE_KEY);
+    loadSavedTheme(STORAGE_KEY);
 
     expect(document.documentElement.dataset.theme).toBe('light');
   });
@@ -22,13 +22,13 @@ describe('applySavedTheme', () => {
   it('keeps the dark theme when it was saved', () => {
     localStorage.setItem(STORAGE_KEY, 'dark');
 
-    applySavedTheme(STORAGE_KEY);
+    loadSavedTheme(STORAGE_KEY);
 
     expect(document.documentElement.dataset.theme).toBeUndefined();
   });
 
   it('keeps the dark theme when nothing was saved', () => {
-    applySavedTheme(STORAGE_KEY);
+    loadSavedTheme(STORAGE_KEY);
 
     expect(document.documentElement.dataset.theme).toBeUndefined();
   });

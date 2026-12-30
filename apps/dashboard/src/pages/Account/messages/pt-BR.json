@@ -1,0 +1,87 @@
+{
+  "title": "Minha conta",
+  "description": "Seus dados, o acesso à conta e as contas conectadas.",
+  "save": "Salvar",
+  "cancel": "Cancelar",
+  "saved": "Alterações salvas",
+  "profilePicture": {
+    "title": "Foto de perfil",
+    "description": "Escolha um avatar ou fique com as suas iniciais.",
+    "legend": "Foto de perfil",
+    "initials": "Suas iniciais",
+    "avatars": {
+      "panda": "Panda",
+      "cat": "Gato",
+      "dog": "Cachorro",
+      "fox": "Raposa",
+      "bear": "Urso",
+      "rabbit": "Coelho",
+      "owl": "Coruja",
+      "frog": "Sapo",
+      "koala": "Coala",
+      "penguin": "Pinguim",
+      "pig": "Porquinho"
+    }
+  },
+  "profile": {
+    "title": "Perfil",
+    "description": "Seu nome e o nickname que você usa pra entrar.",
+    "name": "Nome",
+    "nickname": "Nickname",
+    "validation": {
+      "name": "O nome precisa ter entre 2 e 100 caracteres.",
+      "nickname": "Use de 3 a 30 caracteres: letras minúsculas, números e _."
+    },
+    "nicknameHint": "De 3 a 30 caracteres: letras minúsculas, números e _."
+  },
+  "email": {
+    "title": "E-mail",
+    "description": "Onde você recebe os avisos da conta.",
+    "label": "E-mail",
+    "readOnlyHint": "O e-mail da conta não pode ser alterado."
+  },
+  "password": {
+    "title": "Senha",
+    "description": "Use uma senha que você não usa em outros sites.",
+    "current": "Senha atual",
+    "new": "Nova senha",
+    "newHint": "De 8 a 128 caracteres, com maiúscula, minúscula, número e caractere especial.",
+    "confirmation": "Confirmar nova senha",
+    "submit": "Alterar senha",
+    "createDescription": "Você entra pelo Google. Crie uma senha pra entrar também com e-mail ou nickname.",
+    "create": "Criar senha",
+    "changed": "Senha alterada",
+    "created": "Senha criada",
+    "validation": {
+      "currentPassword": "Informe sua senha atual.",
+      "newPassword": "A senha ainda não cumpre todos os requisitos.",
+      "newPasswordConfirmation": "Repita a mesma senha."
+    }
+  },
+  "connectedAccounts": {
+    "title": "Contas conectadas",
+    "description": "Entre no Bazaro com uma conta que você já tem.",
+    "google": "Google",
+    "connected": "Conectado",
+    "notConnected": "Não conectado",
+    "connect": "Conectar",
+    "disconnect": "Desconectar",
+    "passwordRequired": "Crie uma senha pra poder desconectar o Google. Sem ela, você fica sem jeito de entrar.",
+    "linked": "Conta Google conectada",
+    "unlinked": "Conta Google desconectada",
+    "linkErrors": {
+      "accountInUse": "Essa conta Google já está conectada a outro usuário do Bazaro.",
+      "failed": "Não foi possível conectar a conta Google. Tente de novo."
+    }
+  },
+  "deleteAccount": {
+    "title": "Excluir conta",
+    "description": "Apaga a sua conta e a sua loja de vez. Não dá pra desfazer.",
+    "submit": "Excluir conta",
+    "dialogTitle": "Excluir a sua conta?",
+    "dialogDescription": "A conta, a loja e os produtos são apagados de vez.",
+    "confirmLabel": "Digite {nickname} pra confirmar",
+    "confirm": "Excluir de vez",
+    "deleted": "Conta excluída"
+  }
+}

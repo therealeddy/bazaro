@@ -1,6 +1,10 @@
 import { defaultLocale, isLocale, type Locale } from '@bazaro/shared';
 
-export function getSavedLocale(storageKey: string): Locale {
+export function loadSavedLocale(storageKey: string): Locale {
   const savedLocale = localStorage.getItem(storageKey);
   return isLocale(savedLocale) ? savedLocale : defaultLocale;
+}
+
+export function saveLocale(locale: Locale, storageKey: string) {
+  localStorage.setItem(storageKey, locale);
 }

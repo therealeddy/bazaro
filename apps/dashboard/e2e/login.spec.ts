@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { messages } from './helpers';
 
-const { dashboard, login, sessionsApi } = messages;
+const { loggedLayout, login, sessionsApi } = messages;
 
 async function submitLogin(page: Page, loginValue: string, password: string) {
   await page.goto('/login');
@@ -24,7 +24,7 @@ test('logs in with the nickname and opens the dashboard', async ({ page, account
 
   await expect(page).toHaveURL('/');
   await expect(page.getByText(account.email)).toBeVisible();
-  await expect(page.getByRole('button', { name: dashboard.logout })).toBeVisible();
+  await expect(page.getByRole('button', { name: loggedLayout.logout })).toBeVisible();
 });
 
 test('refuses a wrong password', async ({ page, account }) => {

@@ -1,0 +1,17 @@
+{
+  "navigation": "Menu principal",
+  "openMenu": "Abrir menu",
+  "closeMenu": "Fechar menu",
+  "items": {
+    "home": "Início",
+    "settings": "Configurações",
+    "account": "Minha conta",
+    "preferences": "Preferências"
+  },
+  "search": {
+    "label": "Buscar no menu",
+    "placeholder": "Buscar…",
+    "empty": "Nada encontrado para “{query}”."
+  },
+  "logout": "Sair"
+}

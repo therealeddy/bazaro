@@ -9,6 +9,7 @@ export const cookieNames = {
   refreshToken: 'refresh_token',
   oauthState: 'oauth_state',
   oauthCodeVerifier: 'oauth_code_verifier',
+  oauthIntent: 'oauth_intent',
 } as const;
 
 const OAUTH_MAX_AGE_MS = 10 * 60 * 1000;
@@ -46,21 +47,32 @@ export function clearSessionCookies(res: Response) {
   res.clearCookie(cookieNames.refreshToken, refreshTokenCookieOptions);
 }
 
-export function setOauthCookies(res: Response, state: string, codeVerifier: string) {
+export type OauthIntent = 'login' | 'link';
+
+type OauthCookies = {
+  state: string;
+  codeVerifier: string;
+  intent: OauthIntent;
+};
+
+export function setOauthCookies(res: Response, { state, codeVerifier, intent }: OauthCookies) {
   const options = { ...oauthCookieOptions, maxAge: OAUTH_MAX_AGE_MS };
 
   res.cookie(cookieNames.oauthState, state, options);
   res.cookie(cookieNames.oauthCodeVerifier, codeVerifier, options);
+  res.cookie(cookieNames.oauthIntent, intent, options);
 }
 
-export function readOauthCookies(req: Request): { state?: string; codeVerifier?: string } {
+export function readOauthCookies(req: Request): Partial<OauthCookies> {
   return {
     state: req.cookies[cookieNames.oauthState],
     codeVerifier: req.cookies[cookieNames.oauthCodeVerifier],
+    intent: req.cookies[cookieNames.oauthIntent] === 'link' ? 'link' : 'login',
   };
 }
 
 export function clearOauthCookies(res: Response) {
   res.clearCookie(cookieNames.oauthState, oauthCookieOptions);
   res.clearCookie(cookieNames.oauthCodeVerifier, oauthCookieOptions);
+  res.clearCookie(cookieNames.oauthIntent, oauthCookieOptions);
 }
