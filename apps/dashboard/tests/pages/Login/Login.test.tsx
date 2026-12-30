@@ -5,8 +5,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { apiUrl, mockGuest, mockLoggedIn, renderApp, server, t } from '../../helpers';
 
-async function openLoginPage() {
-  await renderApp('/login');
+async function openLoginPage(path = '/login') {
+  await renderApp(path);
   await screen.findByRole('heading', { name: t('login.title') });
 }
 
@@ -56,6 +56,22 @@ describe('Login page', () => {
     await fillAndSubmit('jane_doe', 'Wrong123!');
 
     expect(await screen.findByText('Invalid login or password.')).toBeInTheDocument();
+  });
+
+  it('offers to log in with Google', async () => {
+    await openLoginPage();
+
+    expect(screen.getByRole('link', { name: t('oauth.google') })).toHaveAttribute(
+      'href',
+      apiUrl('/auth/google'),
+    );
+    expect(screen.queryByText(t('oauth.error'))).not.toBeInTheDocument();
+  });
+
+  it('warns when the login with Google fails', async () => {
+    await openLoginPage('/login?error=oauth');
+
+    expect(screen.getByText(t('oauth.error'))).toBeInTheDocument();
   });
 
   it('warns when the server cannot be reached', async () => {

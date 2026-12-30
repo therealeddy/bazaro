@@ -42,6 +42,15 @@ beforeEach(() => {
 });
 
 describe('Register page', () => {
+  it('offers to sign up with Google', async () => {
+    await openRegisterPage();
+
+    expect(screen.getByRole('link', { name: t('oauth.google') })).toHaveAttribute(
+      'href',
+      apiUrl('/auth/google'),
+    );
+  });
+
   it('explains every field that is missing', async () => {
     await openRegisterPage();
 
