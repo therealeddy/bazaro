@@ -81,6 +81,7 @@
     "dialogTitle": "Delete your account?",
     "dialogDescription": "Your account, store and products are permanently deleted.",
     "confirmLabel": "Type {nickname} to confirm",
-    "confirm": "Delete permanently"
+    "confirm": "Delete permanently",
+    "deleted": "Account deleted"
   }
 }

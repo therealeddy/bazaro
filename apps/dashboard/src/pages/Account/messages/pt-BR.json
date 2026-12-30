@@ -81,6 +81,7 @@
     "dialogTitle": "Excluir a sua conta?",
     "dialogDescription": "A conta, a loja e os produtos são apagados de vez.",
     "confirmLabel": "Digite {nickname} pra confirmar",
-    "confirm": "Excluir de vez"
+    "confirm": "Excluir de vez",
+    "deleted": "Conta excluída"
   }
 }

@@ -7,8 +7,15 @@ import { useDeleteAccount } from './DeleteAccount.hook';
 
 export function DeleteAccount({ nickname }: { nickname: string }) {
   const t = useTranslations('account');
-  const { isDialogOpen, changeDialogOpen, confirmation, setConfirmation, isConfirmed } =
-    useDeleteAccount(nickname);
+  const {
+    isDialogOpen,
+    changeDialogOpen,
+    confirmation,
+    setConfirmation,
+    isConfirmed,
+    isDeleting,
+    submit,
+  } = useDeleteAccount(nickname);
 
   return (
     <SettingsSection
@@ -25,7 +32,7 @@ export function DeleteAccount({ nickname }: { nickname: string }) {
         title={t('deleteAccount.dialogTitle')}
         description={t('deleteAccount.dialogDescription')}
       >
-        <form noValidate onSubmit={(event) => event.preventDefault()} className="mt-6 grid gap-6">
+        <form noValidate onSubmit={submit} className="mt-6 grid gap-6">
           <FormField label={t('deleteAccount.confirmLabel', { nickname })}>
             <Input
               name="confirmation"
@@ -43,7 +50,13 @@ export function DeleteAccount({ nickname }: { nickname: string }) {
                 {t('cancel')}
               </Button>
             </DialogClose>
-            <Button type="submit" variant="danger" disabled={!isConfirmed} className="rounded-lg">
+            <Button
+              type="submit"
+              variant="danger"
+              disabled={!isConfirmed}
+              isLoading={isDeleting}
+              className="rounded-lg"
+            >
               {t('deleteAccount.confirm')}
             </Button>
           </div>

@@ -21,6 +21,10 @@ export const usersService = {
     await api.put(`${USERS_URL}/me/password`, password);
   },
 
+  async deleteCurrent() {
+    await api.delete(`${USERS_URL}/me`);
+  },
+
   async getCurrent() {
     try {
       const { data } = await api.get<User>(`${USERS_URL}/me`);
