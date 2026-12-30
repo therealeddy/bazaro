@@ -18,7 +18,9 @@ describe('routes', () => {
 
     await renderApp('/login');
 
-    expect(await screen.findByRole('button', { name: t('dashboard.logout') })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: t('loggedLayout.logout') }),
+    ).toBeInTheDocument();
   });
 
   it('sends an unknown address to the login page', async () => {
