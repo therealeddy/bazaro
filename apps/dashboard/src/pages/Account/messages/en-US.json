@@ -38,9 +38,7 @@
     "title": "Email",
     "description": "Where you get account notices.",
     "label": "Email",
-    "readOnlyHint": "You can't change your email here yet.",
-    "verified": "Verified",
-    "unverified": "Not verified"
+    "readOnlyHint": "Your account email can't be changed."
   },
   "password": {
     "title": "Password",

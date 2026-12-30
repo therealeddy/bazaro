@@ -38,9 +38,7 @@
     "title": "E-mail",
     "description": "Onde você recebe os avisos da conta.",
     "label": "E-mail",
-    "readOnlyHint": "Ainda não dá pra trocar o e-mail por aqui.",
-    "verified": "Verificado",
-    "unverified": "Não verificado"
+    "readOnlyHint": "O e-mail da conta não pode ser alterado."
   },
   "password": {
     "title": "Senha",
