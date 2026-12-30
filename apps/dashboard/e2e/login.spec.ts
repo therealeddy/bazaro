@@ -30,6 +30,8 @@ test('logs in with the nickname and opens the dashboard', async ({ page, account
 test('refuses a wrong password', async ({ page, account }) => {
   await submitLogin(page, account.email, 'Wrong123!');
 
-  await expect(page.getByText(sessionsApi.errors.invalidCredentials)).toBeVisible();
+  await expect(
+    page.getByText(sessionsApi.errors.invalidCredentials, { exact: true }),
+  ).toBeVisible();
   await expect(page).toHaveURL('/login');
 });
