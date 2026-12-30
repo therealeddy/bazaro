@@ -3,6 +3,7 @@
 import type { ComponentProps } from 'react';
 
 import { cn } from '../../../utils';
+import { getTheme, setTheme } from '../Script';
 
 export type ThemeToggleProps = ComponentProps<'button'> & {
   label: string;
@@ -11,13 +12,7 @@ export type ThemeToggleProps = ComponentProps<'button'> & {
 
 export function ThemeToggle({ label, storageKey, className, ...props }: ThemeToggleProps) {
   function toggle() {
-    const root = document.documentElement;
-    const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
-
-    if (nextTheme === 'light') root.dataset.theme = 'light';
-    else delete root.dataset.theme;
-
-    if (storageKey) localStorage.setItem(storageKey, nextTheme);
+    setTheme(getTheme() === 'light' ? 'dark' : 'light', storageKey);
   }
 
   return (

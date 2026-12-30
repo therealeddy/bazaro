@@ -1,7 +1,8 @@
 import { type Locale, locales } from '@bazaro/shared';
 
+import { flags } from '../../../assets';
 import { cn } from '../../../utils';
-import { Flag } from './components';
+import { saveLocale } from '../Script';
 
 type LocaleAction =
   | { getHref: (locale: Locale) => string; onSelect?: never; storageKey?: never }
@@ -24,7 +25,7 @@ export function LocaleSwitcher({
   const Wrapper = getHref ? 'nav' : 'div';
 
   function select(locale: Locale) {
-    if (storageKey) localStorage.setItem(storageKey, locale);
+    if (storageKey) saveLocale(locale, storageKey);
 
     onSelect?.(locale);
   }
@@ -38,6 +39,7 @@ export function LocaleSwitcher({
       {locales.map((locale) => {
         const isSelected = locale === selectedLocale;
         const localeLabel = getLocaleLabel(locale);
+        const flag = <img src={flags[locale]} alt="" className="h-3.5 w-5 rounded-xs" />;
         const optionProps = {
           title: localeLabel,
           'aria-label': localeLabel,
@@ -55,7 +57,7 @@ export function LocaleSwitcher({
             aria-current={isSelected ? 'true' : undefined}
             {...optionProps}
           >
-            <Flag locale={locale} />
+            {flag}
           </a>
         ) : (
           <button
@@ -65,7 +67,7 @@ export function LocaleSwitcher({
             aria-pressed={isSelected}
             {...optionProps}
           >
-            <Flag locale={locale} />
+            {flag}
           </button>
         );
       })}

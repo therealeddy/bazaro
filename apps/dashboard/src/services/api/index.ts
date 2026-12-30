@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import { getSavedLocale } from '@bazaro/ui';
+import { loadSavedLocale } from '@bazaro/ui';
 
 import { env } from '../../config';
 import { storageKeys } from '../../utils';
@@ -12,7 +12,7 @@ export const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  config.headers.set('Accept-Language', getSavedLocale(storageKeys.locale));
+  config.headers.set('Accept-Language', loadSavedLocale(storageKeys.locale));
   return config;
 });
 
