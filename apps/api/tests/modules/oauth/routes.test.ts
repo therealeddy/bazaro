@@ -1,21 +1,33 @@
 import request from 'supertest';
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { app } from '../../../src/app';
 import { env } from '../../../src/config';
 import { prisma } from '../../../src/database';
+import { getTranslator } from '../../../src/i18n';
 import {
+  finishGoogleFlow,
   getRedirectUrl,
   googleAccount,
-  googleServer,
+  linkWithGoogle,
+  logIn,
+  logInAsGoogleUser,
   logInWithGoogle,
+  mockGoogleAccount,
   mockGoogleRejectingTheCode,
   newUser,
   signUp,
+  startGoogleLink,
   startGoogleLogin,
+  useGoogleServer,
 } from '../../helpers';
 
+const t = getTranslator('pt-BR');
 const loginFailedUrl = `${env.DASHBOARD_URL}/login?error=oauth`;
+
+function getAccountUrl(result: string) {
+  return `${env.DASHBOARD_URL}/settings/account?google=${result}`;
+}
 
 function getCookies(response: { get(name: string): string[] | undefined }) {
   return response.get('Set-Cookie') ?? [];
@@ -37,17 +49,13 @@ function logInWithPassword() {
   return request(app).post('/sessions').send({ login: newUser.email, password: newUser.password });
 }
 
-beforeAll(() => {
-  googleServer.listen({ onUnhandledFrame: 'bypass' });
-});
+async function logInWithNewUser() {
+  await signUp();
 
-afterEach(() => {
-  googleServer.resetHandlers();
-});
+  return logIn();
+}
 
-afterAll(() => {
-  googleServer.close();
-});
+useGoogleServer();
 
 describe('GET /auth/google', () => {
   it('sends the user to Google with the state and the PKCE challenge', async () => {
@@ -69,6 +77,9 @@ describe('GET /auth/google', () => {
     expect(cookies.find((cookie) => cookie.startsWith('oauth_state='))).toContain('Path=/auth');
     expect(cookies.find((cookie) => cookie.startsWith('oauth_code_verifier='))).toContain(
       'HttpOnly',
+    );
+    expect(cookies.find((cookie) => cookie.startsWith('oauth_intent='))).toContain(
+      'oauth_intent=login',
     );
   });
 });
@@ -161,9 +172,7 @@ describe('GET /auth/google/callback', () => {
   it('refuses a state different from the one in the cookie', async () => {
     const { agent } = await startGoogleLogin();
 
-    const response = await agent
-      .get('/auth/google/callback')
-      .query({ code: 'google-code', state: 'forged-state' });
+    const response = await finishGoogleFlow(agent, 'forged-state');
 
     expect(response.headers.location).toBe(loginFailedUrl);
   });
@@ -182,16 +191,189 @@ describe('GET /auth/google/callback', () => {
     mockGoogleRejectingTheCode();
     const { agent, state } = await startGoogleLogin();
 
-    const response = await agent.get('/auth/google/callback').query({ code: 'used-code', state });
+    const response = await finishGoogleFlow(agent, state);
 
     expect(response.headers.location).toBe(loginFailedUrl);
   });
 
   it('clears the temporary cookies', async () => {
     const response = await logInWithGoogle();
+    const cookies = getCookies(response);
 
-    expect(getCookies(response).find((cookie) => cookie.startsWith('oauth_state='))).toContain(
+    expect(cookies.find((cookie) => cookie.startsWith('oauth_state='))).toContain(
       'Expires=Thu, 01 Jan 1970',
     );
+    expect(cookies.find((cookie) => cookie.startsWith('oauth_intent='))).toContain(
+      'Expires=Thu, 01 Jan 1970',
+    );
+  });
+});
+
+describe('GET /auth/google/link', () => {
+  it('refuses a request without a session', async () => {
+    const response = await request(app).get('/auth/google/link');
+
+    expect(response.status).toBe(401);
+  });
+
+  it('sends the logged in user to Google to link the account', async () => {
+    const agent = await logInWithNewUser();
+
+    const { response } = await startGoogleLink(agent);
+
+    expect(response.status).toBe(302);
+    expect(getRedirectUrl(response).origin).toBe('https://accounts.google.com');
+    expect(getCookies(response).find((cookie) => cookie.startsWith('oauth_intent='))).toContain(
+      'oauth_intent=link',
+    );
+  });
+});
+
+describe('GET /auth/google/callback to link an account', () => {
+  it('links the Google account to the logged in user', async () => {
+    const agent = await logInWithNewUser();
+
+    const response = await linkWithGoogle(agent);
+    const user = await findUserWithEmail(newUser.email);
+
+    expect(response.headers.location).toBe(getAccountUrl('linked'));
+    expect(user?.oauthAccounts).toMatchObject([
+      { provider: 'google', providerAccountId: googleAccount.sub },
+    ]);
+    expect(user?.emailVerifiedAt).toBeNull();
+    expect(getCookies(response).some((cookie) => cookie.startsWith('access_token='))).toBe(false);
+  });
+
+  it('verifies the email when Google has the same one', async () => {
+    const agent = await logInWithNewUser();
+
+    await linkWithGoogle(agent, { ...googleAccount, email: newUser.email });
+    const user = await findUserWithEmail(newUser.email);
+
+    expect(user?.emailVerifiedAt).toBeInstanceOf(Date);
+  });
+
+  it('keeps the date of an email that was already verified', async () => {
+    const verifiedAt = new Date('2026-01-01T00:00:00.000Z');
+    const agent = await logInWithNewUser();
+    await prisma.user.update({
+      where: { email: newUser.email },
+      data: { emailVerifiedAt: verifiedAt },
+    });
+
+    await linkWithGoogle(agent, { ...googleAccount, email: newUser.email });
+    const user = await findUserWithEmail(newUser.email);
+
+    expect(user?.emailVerifiedAt).toEqual(verifiedAt);
+  });
+
+  it('answers linked when the account is already linked to the same user', async () => {
+    const agent = await logInWithNewUser();
+    await linkWithGoogle(agent);
+
+    const response = await linkWithGoogle(agent);
+
+    expect(response.headers.location).toBe(getAccountUrl('linked'));
+    expect(await prisma.oauthAccount.count()).toBe(1);
+  });
+
+  it('refuses a Google account that belongs to another user', async () => {
+    await signUp();
+    await logInWithGoogle();
+    const agent = await logIn();
+
+    const response = await linkWithGoogle(agent);
+
+    expect(response.headers.location).toBe(getAccountUrl('accountInUse'));
+    expect((await findUserWithEmail(newUser.email))?.oauthAccounts).toHaveLength(0);
+  });
+
+  it('refuses a second Google account for the same user', async () => {
+    const agent = await logInWithNewUser();
+    await linkWithGoogle(agent);
+
+    const response = await linkWithGoogle(agent, { ...googleAccount, sub: 'google-account-2' });
+
+    expect(response.headers.location).toBe(getAccountUrl('failed'));
+    expect(await prisma.oauthAccount.count()).toBe(1);
+  });
+
+  it('refuses an email that Google has not verified', async () => {
+    const agent = await logInWithNewUser();
+
+    const response = await linkWithGoogle(agent, { ...googleAccount, email_verified: false });
+
+    expect(response.headers.location).toBe(getAccountUrl('failed'));
+    expect(await prisma.oauthAccount.count()).toBe(0);
+  });
+
+  it('refuses a code that Google rejects', async () => {
+    const agent = await logInWithNewUser();
+    mockGoogleRejectingTheCode();
+    const { state } = await startGoogleLink(agent);
+
+    const response = await finishGoogleFlow(agent, state);
+
+    expect(response.headers.location).toBe(getAccountUrl('failed'));
+  });
+
+  it('refuses when the user logged out before coming back', async () => {
+    const agent = await logInWithNewUser();
+    mockGoogleAccount();
+    const { state } = await startGoogleLink(agent);
+    await agent.delete('/sessions');
+
+    const response = await finishGoogleFlow(agent, state);
+
+    expect(response.headers.location).toBe(getAccountUrl('failed'));
+    expect(await prisma.oauthAccount.count()).toBe(0);
+  });
+
+  it('refuses when the user no longer exists', async () => {
+    const agent = await logInWithNewUser();
+    mockGoogleAccount();
+    const { state } = await startGoogleLink(agent);
+    await prisma.user.deleteMany();
+
+    const response = await finishGoogleFlow(agent, state);
+
+    expect(response.headers.location).toBe(getAccountUrl('failed'));
+  });
+});
+
+describe('DELETE /auth/google', () => {
+  it('refuses a request without a session', async () => {
+    const response = await request(app).delete('/auth/google');
+
+    expect(response.status).toBe(401);
+  });
+
+  it('unlinks the Google account of a user with a password', async () => {
+    const agent = await logInWithNewUser();
+    await linkWithGoogle(agent);
+
+    const response = await agent.delete('/auth/google');
+
+    expect(response.status).toBe(204);
+    expect(await prisma.oauthAccount.count()).toBe(0);
+  });
+
+  it('refuses to unlink the only way a user has to log in', async () => {
+    const agent = await logInAsGoogleUser();
+
+    const response = await agent.delete('/auth/google');
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: t('oauth.errors.passwordRequired') });
+    expect(await prisma.oauthAccount.count()).toBe(1);
+  });
+
+  it('refuses when the user no longer exists', async () => {
+    const agent = await logInWithNewUser();
+    await prisma.user.deleteMany();
+
+    const response = await agent.delete('/auth/google');
+
+    expect(response.status).toBe(400);
   });
 });
