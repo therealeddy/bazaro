@@ -24,4 +24,8 @@ export const usersRepository = {
   create(data: Prisma.UserCreateInput) {
     return prisma.user.create({ data });
   },
+
+  update(id: string, data: Prisma.UserUpdateInput) {
+    return prisma.user.update({ where: { id }, data });
+  },
 };

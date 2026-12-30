@@ -21,12 +21,20 @@ function getCookies(response: { get(name: string): string[] | undefined }) {
   return response.get('Set-Cookie') ?? [];
 }
 
-function findGoogleUser() {
+function findUserWithEmail(email: string) {
   return prisma.user.findUnique({
-    where: { email: googleAccount.email },
+    where: { email },
     include: { oauthAccounts: true },
     omit: { passwordHash: false },
   });
+}
+
+function findGoogleUser() {
+  return findUserWithEmail(googleAccount.email);
+}
+
+function logInWithPassword() {
+  return request(app).post('/sessions').send({ login: newUser.email, password: newUser.password });
 }
 
 beforeAll(() => {
@@ -89,18 +97,36 @@ describe('GET /auth/google/callback', () => {
     expect(await prisma.user.count()).toBe(1);
   });
 
-  it('links the Google account to the user who already has that email', async () => {
+  it('links the Google account to the user whose email is already verified', async () => {
     await signUp();
+    await prisma.user.update({
+      where: { email: newUser.email },
+      data: { emailVerifiedAt: new Date() },
+    });
 
     const response = await logInWithGoogle({ ...googleAccount, email: newUser.email });
-    const user = await prisma.user.findUnique({
-      where: { email: newUser.email },
-      include: { oauthAccounts: true },
-    });
+    const user = await findUserWithEmail(newUser.email);
 
     expect(response.headers.location).toBe(env.DASHBOARD_URL);
     expect(await prisma.user.count()).toBe(1);
     expect(user?.oauthAccounts).toHaveLength(1);
+    expect((await logInWithPassword()).status).toBe(204);
+  });
+
+  it('takes over an unverified account with the same email from whoever created it', async () => {
+    await signUp();
+    await logInWithPassword();
+
+    await logInWithGoogle({ ...googleAccount, email: newUser.email });
+    const user = await findUserWithEmail(newUser.email);
+
+    expect(user).toMatchObject({
+      passwordHash: null,
+      oauthAccounts: [{ provider: 'google', providerAccountId: googleAccount.sub }],
+    });
+    expect(user?.emailVerifiedAt).toBeInstanceOf(Date);
+    expect(await prisma.session.count({ where: { userId: user?.id, revokedAt: null } })).toBe(1);
+    expect((await logInWithPassword()).status).toBe(401);
   });
 
   it('picks another nickname when the one from the email is taken', async () => {

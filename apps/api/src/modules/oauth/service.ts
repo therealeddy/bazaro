@@ -16,10 +16,14 @@ async function findOrCreateUser(
 
   const userWithSameEmail = await usersRepository.findByEmail(email);
 
-  if (userWithSameEmail) {
+  if (userWithSameEmail?.emailVerifiedAt) {
     await oauthRepository.linkToUser(userWithSameEmail.id, provider, providerAccountId);
 
     return userWithSameEmail;
+  }
+
+  if (userWithSameEmail) {
+    return usersService.claimWithOauth(userWithSameEmail.id, { provider, providerAccountId });
   }
 
   return usersService.createWithOauth({ email, name, provider, providerAccountId });

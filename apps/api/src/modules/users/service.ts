@@ -4,7 +4,7 @@ import { AppError } from '../../errors';
 import { nicknameFromEmail, withRandomSuffix } from './helpers';
 import { usersRepository } from './repository';
 import type { CreateUserInput } from './schemas';
-import type { CreateUserWithOauthInput } from './types';
+import type { CreateUserWithOauthInput, OauthAccountInput } from './types';
 
 async function findAvailableNickname(email: string) {
   const baseNickname = nicknameFromEmail(email);
@@ -39,6 +39,17 @@ export const usersService = {
       nickname: await findAvailableNickname(email),
       emailVerifiedAt: new Date(),
       oauthAccounts: { create: { provider, providerAccountId } },
+    });
+  },
+
+  claimWithOauth(id: string, oauthAccount: OauthAccountInput) {
+    const now = new Date();
+
+    return usersRepository.update(id, {
+      emailVerifiedAt: now,
+      passwordHash: null,
+      sessions: { updateMany: { where: { revokedAt: null }, data: { revokedAt: now } } },
+      oauthAccounts: { create: oauthAccount },
     });
   },
 
