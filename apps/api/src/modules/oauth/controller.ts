@@ -1,10 +1,11 @@
 import type { Request, Response } from 'express';
 
 import { env } from '../../config';
-import { getUserIdFromAccessToken, readAccessToken, setSessionCookies } from '../sessions/helpers';
+import { readSessionUserId, setSessionCookies } from '../sessions/helpers';
 import {
   clearOauthCookies,
   createGoogleAuthorization,
+  dashboardUrls,
   fetchGoogleProfile,
   GOOGLE_PROVIDER,
   type OauthIntent,
@@ -12,62 +13,12 @@ import {
   setOauthCookies,
 } from './helpers';
 import { oauthService } from './service';
-import type { LinkResult, OauthProfile } from './types';
-
-const loginFailedUrl = new URL('/login?error=oauth', env.DASHBOARD_URL).href;
-
-function getAccountUrl(result: LinkResult) {
-  const url = new URL('/settings/account', env.DASHBOARD_URL);
-  url.searchParams.set('google', result);
-
-  return url.href;
-}
 
 async function redirectToGoogle(res: Response, intent: OauthIntent) {
   const { url, state, codeVerifier } = await createGoogleAuthorization();
 
   setOauthCookies(res, { state, codeVerifier, intent });
   res.redirect(url);
-}
-
-async function tryFetchGoogleProfile(req: Request) {
-  const { state, codeVerifier } = readOauthCookies(req);
-
-  if (!state || !codeVerifier) {
-    return null;
-  }
-
-  const callbackUrl = new URL(req.originalUrl, env.API_URL);
-
-  return fetchGoogleProfile(callbackUrl, { state, codeVerifier }).catch(() => null);
-}
-
-async function getLoggedUserId(req: Request) {
-  const accessToken = readAccessToken(req);
-
-  return accessToken ? getUserIdFromAccessToken(accessToken) : null;
-}
-
-async function linkGoogleAccount(req: Request, profile: OauthProfile | null) {
-  const userId = await getLoggedUserId(req);
-
-  if (!userId || !profile?.isEmailVerified) {
-    return 'failed';
-  }
-
-  return oauthService.link(userId, GOOGLE_PROVIDER, profile);
-}
-
-async function logInWithGoogle(res: Response, profile: OauthProfile | null) {
-  if (!profile?.isEmailVerified) {
-    res.redirect(loginFailedUrl);
-    return;
-  }
-
-  const { accessToken, refreshToken } = await oauthService.logIn(GOOGLE_PROVIDER, profile);
-
-  setSessionCookies(res, accessToken, refreshToken);
-  res.redirect(env.DASHBOARD_URL);
 }
 
 export const oauthController = {
@@ -80,17 +31,29 @@ export const oauthController = {
   },
 
   async handleGoogleCallback(req: Request, res: Response) {
-    const { intent } = readOauthCookies(req);
-    const profile = await tryFetchGoogleProfile(req);
+    const { intent, ...checks } = readOauthCookies(req);
+    const profile = await fetchGoogleProfile(new URL(req.originalUrl, env.API_URL), checks);
 
     clearOauthCookies(res);
 
     if (intent === 'link') {
-      res.redirect(getAccountUrl(await linkGoogleAccount(req, profile)));
+      const userId = await readSessionUserId(req);
+      const linkResult =
+        userId && profile ? await oauthService.link(userId, GOOGLE_PROVIDER, profile) : 'failed';
+
+      res.redirect(dashboardUrls.account(linkResult));
       return;
     }
 
-    await logInWithGoogle(res, profile);
+    if (!profile) {
+      res.redirect(dashboardUrls.loginFailed);
+      return;
+    }
+
+    const { accessToken, refreshToken } = await oauthService.logIn(GOOGLE_PROVIDER, profile);
+
+    setSessionCookies(res, accessToken, refreshToken);
+    res.redirect(dashboardUrls.home);
   },
 
   async unlinkGoogle(_req: Request, res: Response) {

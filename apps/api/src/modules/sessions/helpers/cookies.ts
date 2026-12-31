@@ -1,7 +1,11 @@
 import type { CookieOptions, Request, Response } from 'express';
 
 import { secureCookieOptions } from '../../../utils';
-import { ACCESS_TOKEN_MAX_AGE_MS, REFRESH_TOKEN_MAX_AGE_MS } from './tokens';
+import {
+  ACCESS_TOKEN_MAX_AGE_MS,
+  getUserIdFromAccessToken,
+  REFRESH_TOKEN_MAX_AGE_MS,
+} from './tokens';
 
 export const sessionCookieNames = {
   accessToken: 'access_token',
@@ -25,8 +29,10 @@ export function setSessionCookies(res: Response, accessToken: string, refreshTok
   });
 }
 
-export function readAccessToken(req: Request): string | undefined {
-  return req.cookies[sessionCookieNames.accessToken];
+export async function readSessionUserId(req: Request) {
+  const accessToken: string | undefined = req.cookies[sessionCookieNames.accessToken];
+
+  return accessToken ? getUserIdFromAccessToken(accessToken) : null;
 }
 
 export function readRefreshToken(req: Request): string | undefined {

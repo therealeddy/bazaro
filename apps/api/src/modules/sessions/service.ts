@@ -15,22 +15,20 @@ import { sessionsRepository } from './repository';
 
 const passwordHashForUnknownUsers = await hash(randomUUID());
 
-async function startSession(userId: string) {
-  const refreshToken = generateRefreshToken();
-
-  await sessionsRepository.create({
-    userId,
-    refreshTokenHash: hashRefreshToken(refreshToken),
-    expiresAt: new Date(Date.now() + REFRESH_TOKEN_MAX_AGE_MS),
-  });
-
-  const accessToken = await signAccessToken(userId);
-
-  return { accessToken, refreshToken };
-}
-
 export const sessionsService = {
-  start: startSession,
+  async start(userId: string) {
+    const refreshToken = generateRefreshToken();
+
+    await sessionsRepository.create({
+      userId,
+      refreshTokenHash: hashRefreshToken(refreshToken),
+      expiresAt: new Date(Date.now() + REFRESH_TOKEN_MAX_AGE_MS),
+    });
+
+    const accessToken = await signAccessToken(userId);
+
+    return { accessToken, refreshToken };
+  },
 
   async create({ login, password }: CreateSessionInput) {
     const user = await usersRepository.findCredentialsByLogin(login);
@@ -41,7 +39,7 @@ export const sessionsService = {
       throw new AppError(401, 'sessions.errors.invalidCredentials');
     }
 
-    return startSession(user.id);
+    return this.start(user.id);
   },
 
   async refresh(refreshToken: string | undefined) {
@@ -64,7 +62,7 @@ export const sessionsService = {
       throw invalidRefreshToken;
     }
 
-    return startSession(session.userId);
+    return this.start(session.userId);
   },
 
   async delete(refreshToken: string | undefined) {

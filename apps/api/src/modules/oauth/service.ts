@@ -1,3 +1,5 @@
+import type { OauthProvider } from '@bazaro/shared/modules';
+
 import { AppError } from '../../errors';
 import { sessionsService } from '../sessions/service';
 import { usersRepository } from '../users/repository';
@@ -6,7 +8,7 @@ import { oauthRepository } from './repository';
 import type { LinkResult, OauthProfile } from './types';
 
 async function findOrCreateUser(
-  provider: string,
+  provider: OauthProvider,
   { providerAccountId, email, name }: OauthProfile,
 ) {
   const linkedUser = await oauthRepository.findUserByAccount(provider, providerAccountId);
@@ -31,7 +33,7 @@ async function findOrCreateUser(
 }
 
 export const oauthService = {
-  async logIn(provider: string, profile: OauthProfile) {
+  async logIn(provider: OauthProvider, profile: OauthProfile) {
     const user = await findOrCreateUser(provider, profile);
 
     return sessionsService.start(user.id);
@@ -39,7 +41,7 @@ export const oauthService = {
 
   async link(
     userId: string,
-    provider: string,
+    provider: OauthProvider,
     { providerAccountId, email }: OauthProfile,
   ): Promise<LinkResult> {
     const linkedUser = await oauthRepository.findUserByAccount(provider, providerAccountId);
@@ -49,22 +51,24 @@ export const oauthService = {
     }
 
     const user = await usersRepository.findById(userId);
+    const alreadyHasProviderAccount = await oauthRepository.findByUser(userId, provider);
 
-    if (!user || (await oauthRepository.findByUser(userId, provider))) {
+    if (!user || alreadyHasProviderAccount) {
       return 'failed';
     }
 
-    const isSameEmail = user.email === email;
+    const confirmsUnverifiedEmail = user.email === email && !user.emailVerifiedAt;
 
-    await usersRepository.update(userId, {
-      oauthAccounts: { create: { provider, providerAccountId } },
-      ...(isSameEmail && !user.emailVerifiedAt && { emailVerifiedAt: new Date() }),
-    });
+    await usersService.linkOauthAccount(
+      userId,
+      { provider, providerAccountId },
+      { verifyEmail: confirmsUnverifiedEmail },
+    );
 
     return 'linked';
   },
 
-  async unlink(userId: string, provider: string) {
+  async unlink(userId: string, provider: OauthProvider) {
     const user = await usersRepository.findCredentialsById(userId);
 
     if (!user?.passwordHash) {
