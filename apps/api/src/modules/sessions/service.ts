@@ -4,13 +4,13 @@ import { hash, verify } from '@node-rs/argon2';
 import type { CreateSessionInput } from '@bazaro/shared/modules';
 
 import { AppError } from '../../errors';
+import { usersRepository } from '../users/repository';
 import {
   generateRefreshToken,
   hashRefreshToken,
   REFRESH_TOKEN_MAX_AGE_MS,
   signAccessToken,
-} from '../../utils';
-import { usersRepository } from '../users/repository';
+} from './helpers';
 import { sessionsRepository } from './repository';
 
 const passwordHashForUnknownUsers = await hash(randomUUID());

@@ -123,7 +123,7 @@ Os apps falam português (`pt-BR`, o padrão) e inglês americano (`en-US`).
 
 ## localStorage e cookies
 
-As chaves de `localStorage` de cada front ficam na constante `storageKeys`, em `src/utils/storage.ts`, no formato `@bazaro:<nome>`. Na API, os nomes dos cookies ficam em `cookieNames`, em `src/utils/cookies.ts`, em snake_case (`access_token`), porque cookie não aceita `@` nem `:` no nome.
+As chaves de `localStorage` de cada front ficam na constante `storageKeys`, em `src/utils/storage.ts`, no formato `@bazaro:<nome>`. Na API, cada módulo guarda os nomes dos cookies dele em `helpers/cookies.ts`, em snake_case (`access_token`), porque cookie não aceita `@` nem `:` no nome; quem precisa ler um cookie de outro módulo usa a função dele (`readAccessToken`).
 
 ## Testes
 

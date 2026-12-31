@@ -1,16 +1,16 @@
 import type { Request, Response } from 'express';
 
 import { env } from '../../config';
+import { getUserIdFromAccessToken, readAccessToken, setSessionCookies } from '../sessions/helpers';
 import {
   clearOauthCookies,
-  cookieNames,
-  getUserIdFromAccessToken,
+  createGoogleAuthorization,
+  fetchGoogleProfile,
+  GOOGLE_PROVIDER,
   type OauthIntent,
   readOauthCookies,
   setOauthCookies,
-  setSessionCookies,
-} from '../../utils';
-import { createGoogleAuthorization, fetchGoogleProfile, GOOGLE_PROVIDER } from './helpers';
+} from './helpers';
 import { oauthService } from './service';
 import type { LinkResult, OauthProfile } from './types';
 
@@ -43,7 +43,7 @@ async function tryFetchGoogleProfile(req: Request) {
 }
 
 async function getLoggedUserId(req: Request) {
-  const accessToken: string | undefined = req.cookies[cookieNames.accessToken];
+  const accessToken = readAccessToken(req);
 
   return accessToken ? getUserIdFromAccessToken(accessToken) : null;
 }

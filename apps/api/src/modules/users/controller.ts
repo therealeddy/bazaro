@@ -6,7 +6,8 @@ import {
   updateProfileSchema,
 } from '@bazaro/shared/modules';
 
-import { clearSessionCookies, setSessionCookies, validate } from '../../utils';
+import { validate } from '../../utils';
+import { clearSessionCookies, setSessionCookies } from '../sessions/helpers';
 import { usersService } from './service';
 
 export const usersController = {
