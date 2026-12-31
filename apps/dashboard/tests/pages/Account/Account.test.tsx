@@ -4,10 +4,11 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import type { User } from '@bazaro/shared/modules';
+
 import { I18nProvider } from '../../../src/i18n';
 import { AccountPage } from '../../../src/pages';
 import { currentUserQuery } from '../../../src/services';
-import type { User } from '../../../src/services/users/types';
 import { apiUrl, currentUser, mockLoggedIn, renderApp, server, t } from '../../helpers';
 
 const newPassword = 'NewPassword123!';
@@ -250,7 +251,11 @@ describe('Account page', () => {
       await userEvent.click(getSubmit(t('account.password.submit')));
 
       expect(await screen.findByText(t('account.password.changed'))).toBeInTheDocument();
-      expect(sentPassword).toEqual({ currentPassword: 'Current123!', newPassword });
+      expect(sentPassword).toEqual({
+        currentPassword: 'Current123!',
+        newPassword,
+        newPasswordConfirmation: newPassword,
+      });
       expect(getField(t('account.password.current'))).toHaveValue('');
       expect(getField(t('account.password.new'))).toHaveValue('');
       await vi.waitFor(() => expect(currentUserRequests.requests).toBe(1));
@@ -298,7 +303,7 @@ describe('Account page', () => {
       await userEvent.click(getSubmit(t('account.password.create')));
 
       expect(await screen.findByText(t('account.password.created'))).toBeInTheDocument();
-      expect(sentPassword).toEqual({ newPassword });
+      expect(sentPassword).toEqual({ newPassword, newPasswordConfirmation: newPassword });
     });
   });
 

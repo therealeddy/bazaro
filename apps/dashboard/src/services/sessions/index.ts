@@ -1,10 +1,11 @@
+import type { CreateSessionInput } from '@bazaro/shared/modules';
+
 import { api } from '../api';
-import type { CreateSession } from './types';
 
 export const SESSIONS_URL = '/sessions';
 
 export const sessionsService = {
-  async create(session: CreateSession) {
+  async create(session: CreateSessionInput) {
     await api.post(SESSIONS_URL, session);
   },
 

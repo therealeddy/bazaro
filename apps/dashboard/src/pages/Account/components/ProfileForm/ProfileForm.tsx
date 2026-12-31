@@ -1,9 +1,9 @@
 import { useTranslations } from 'use-intl';
 
+import type { User } from '@bazaro/shared/modules';
 import { Button, FormField, Input } from '@bazaro/ui';
 
 import { getFieldError } from '../../../../services/api/errors';
-import type { User } from '../../../../services/users/types';
 import { SettingsSection } from '../../../../templates';
 import { useProfileForm } from './ProfileForm.hook';
 

@@ -1,4 +1,4 @@
-import type { Locale } from '@bazaro/shared';
+import type { Locale } from '@bazaro/shared/i18n';
 
 import { env } from '../config';
 import { getPathname } from './navigation';

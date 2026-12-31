@@ -1,10 +1,12 @@
 import * as client from 'openid-client';
 
+import type { OauthProvider } from '@bazaro/shared/modules';
+
 import { env } from '../../../config';
 import { nicknameFromEmail } from '../../users/helpers';
 import type { OauthChecks, OauthProfile } from '../types';
 
-export const GOOGLE_PROVIDER = 'google';
+export const GOOGLE_PROVIDER: OauthProvider = 'google';
 
 const GOOGLE_SCOPES = 'openid email profile';
 

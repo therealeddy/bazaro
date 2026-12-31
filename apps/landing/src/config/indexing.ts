@@ -1,5 +1,5 @@
-import { SEARCH_INDEXING_ENABLED } from '@bazaro/shared';
-
 import { isProduction } from './env';
 
-export const isIndexable = isProduction && SEARCH_INDEXING_ENABLED;
+const SEARCH_INDEXING_ENABLED = false;
+
+export const isIndexable: boolean = isProduction && SEARCH_INDEXING_ENABLED;

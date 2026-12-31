@@ -1,14 +1,12 @@
 import { type Control, useWatch } from 'react-hook-form';
 import { useTranslations } from 'use-intl';
 
+import { type CreateUserInput, passwordRules } from '@bazaro/shared/modules';
 import { RequirementList } from '@bazaro/ui';
-
-import { passwordRules } from '../../../../services/users/schemas';
-import type { RegisterFields } from '../RegisterForm.schema';
 
 type PasswordRequirementsProps = {
   id: string;
-  control: Control<RegisterFields>;
+  control: Control<CreateUserInput>;
   className?: string;
 };
 

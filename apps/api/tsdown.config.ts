@@ -6,4 +6,5 @@ export default defineConfig({
   format: 'esm',
   sourcemap: true,
   fixedExtension: false,
+  noExternal: [/^@bazaro\/shared\//],
 });

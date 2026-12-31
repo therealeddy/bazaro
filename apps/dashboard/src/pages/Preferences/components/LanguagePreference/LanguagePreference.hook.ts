@@ -1,6 +1,6 @@
 import { useLocale } from 'use-intl';
 
-import type { Locale } from '@bazaro/shared';
+import type { Locale } from '@bazaro/shared/i18n';
 import { saveLocale } from '@bazaro/ui';
 
 import { useChangeLocale } from '../../../../i18n';

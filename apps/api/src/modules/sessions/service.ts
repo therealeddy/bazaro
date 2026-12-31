@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { hash, verify } from '@node-rs/argon2';
 
+import type { CreateSessionInput } from '@bazaro/shared/modules';
+
 import { AppError } from '../../errors';
 import {
   generateRefreshToken,
@@ -10,7 +12,6 @@ import {
 } from '../../utils';
 import { usersRepository } from '../users/repository';
 import { sessionsRepository } from './repository';
-import type { CreateSessionInput } from './schemas';
 
 const passwordHashForUnknownUsers = await hash(randomUUID());
 

@@ -1,11 +1,16 @@
 import { hash, verify } from '@node-rs/argon2';
 
+import type {
+  ChangePasswordInput,
+  CreateUserInput,
+  UpdateProfileInput,
+} from '@bazaro/shared/modules';
+
 import { AppError } from '../../errors';
 import { sessionsRepository } from '../sessions/repository';
 import { sessionsService } from '../sessions/service';
 import { nicknameFromEmail, withRandomSuffix } from './helpers';
 import { usersRepository } from './repository';
-import type { ChangePasswordInput, CreateUserInput, UpdateProfileInput } from './schemas';
 import type { CreateUserWithOauthInput, OauthAccountInput } from './types';
 
 async function findAvailableNickname(email: string) {
@@ -27,18 +32,18 @@ async function confirmsCurrentPassword(passwordHash: string | null, currentPassw
 }
 
 export const usersService = {
-  async create({ password, ...data }: CreateUserInput) {
-    if (await usersRepository.findByEmail(data.email)) {
+  async create({ name, email, nickname, password }: CreateUserInput) {
+    if (await usersRepository.findByEmail(email)) {
       throw new AppError(409, 'users.errors.emailAlreadyInUse', 'email');
     }
 
-    if (await usersRepository.findByNickname(data.nickname)) {
+    if (await usersRepository.findByNickname(nickname)) {
       throw new AppError(409, 'users.errors.nicknameAlreadyInUse', 'nickname');
     }
 
     const passwordHash = await hash(password);
 
-    return usersRepository.create({ ...data, passwordHash });
+    return usersRepository.create({ name, email, nickname, passwordHash });
   },
 
   async createWithOauth({ email, name, provider, providerAccountId }: CreateUserWithOauthInput) {

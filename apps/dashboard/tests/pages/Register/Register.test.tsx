@@ -102,7 +102,7 @@ describe('Register page', () => {
 
     expect(await screen.findByText(t('register.success.title'))).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: t('login.title') })).toBeInTheDocument();
-    expect(sentAccount).toEqual(newAccount);
+    expect(sentAccount).toEqual({ ...newAccount, passwordConfirmation: newAccount.password });
   });
 
   it('shows the API message next to the field that is already in use', async () => {

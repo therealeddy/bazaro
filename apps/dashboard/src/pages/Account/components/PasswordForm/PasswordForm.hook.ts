@@ -33,8 +33,8 @@ export function usePasswordForm(hasPassword: boolean) {
     register,
     errors: formState.errors,
     isSubmitting: changePassword.isPending,
-    onSubmit: handleSubmit(({ currentPassword, newPassword }) =>
-      changePassword.mutate(hasPassword ? { currentPassword, newPassword } : { newPassword }),
+    onSubmit: handleSubmit(({ currentPassword, ...password }) =>
+      changePassword.mutate(hasPassword ? { currentPassword, ...password } : password),
     ),
   };
 }

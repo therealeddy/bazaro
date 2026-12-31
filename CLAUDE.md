@@ -19,8 +19,14 @@ Monorepo com pnpm workspaces e Turborepo, Node 24 e TypeScript em tudo.
 
 ### Como os pacotes são usados
 
-- `shared` e `monitoring` também são usados pela API, que roda direto no Node. Por isso eles são compilados pra JavaScript (`dist/`), e os imports levam `.js`.
-- `ui` só é usado pelos fronts, que já têm um bundler. Por isso ele não tem build: os apps compilam o TypeScript dele junto com o próprio código (no Next, pelo `transpilePackages` do `next.config.ts`), e os imports não levam extensão.
+- `ui` e `shared` não têm build: os apps compilam o TypeScript deles junto com o próprio código (no Next, pelo `transpilePackages` do `next.config.ts`; na API, o tsdown embute o `shared` no bundle pelo `noExternal`), e os imports não levam extensão.
+- `monitoring` é compilado pra JavaScript (`dist/`), e os imports levam `.js`, porque cada app instala o SDK do Sentry que ele usa.
+
+### `packages/shared`
+
+- Os schemas do zod e os tipos que a API e o dashboard usam juntos (o contrato da API) ficam em `src/modules/<módulo>/`, em `schemas.ts` e `types.ts`. O que só um app usa fica no app.
+- O dashboard estende os schemas do `shared` quando o formulário precisa de algo só da tela, sem repetir as regras.
+- O import diz a pasta de onde vem (`@bazaro/shared/modules`, `@bazaro/shared/i18n`, `@bazaro/shared/errors`); não existe import pela raiz do pacote.
 
 ### `packages/ui`
 
@@ -42,7 +48,7 @@ Os componentes são os mesmos em todas as lojas; o que muda são as cores. Cada 
 ### `apps/api`
 
 - Roda no Node, mas o build passa pelo tsdown, que junta o código num arquivo só. Por isso os imports não levam extensão, igual nos fronts.
-- Cada módulo em `src/modules/<módulo>/` tem `controller.ts`, `repository.ts`, `routes.ts` e `service.ts`; `schemas.ts` (zod e os tipos gerados dele) e `types.ts` (tipos escritos à mão) só quando precisa. Fora isso, só `messages/` e `helpers/`.
+- Cada módulo em `src/modules/<módulo>/` tem `controller.ts`, `repository.ts`, `routes.ts` e `service.ts`; `types.ts` (tipos que só a API usa) só quando precisa. Os schemas do zod vêm do `packages/shared`. Fora isso, só `messages/` e `helpers/`.
 - As migrations são criadas em local com `pnpm db:migrate` e vão no commit. No Railway, o pre-deploy roda `npm run db:deploy`, que só aplica as pendentes.
 
 ### `apps/landing`
@@ -106,13 +112,13 @@ Ao criar uma variável:
 
 Os apps falam português (`pt-BR`, o padrão) e inglês americano (`en-US`).
 
-- A lista de idiomas, o padrão, o `isLocale` (confere se um valor salvo é um idioma válido) e o `resolveLocale` (escolhe o idioma pelo header `Accept-Language` e cai no `pt-BR` quando não reconhece) ficam em `packages/shared`. Nenhum app escreve essa lista na mão.
+- A lista de idiomas, o padrão e o `isLocale` (confere se um valor salvo é um idioma válido) ficam em `packages/shared`. Nenhum app escreve essa lista na mão.
 - Cada app guarda as próprias traduções em `src/i18n/messages/<idioma>.json`. O `pt-BR.json` é a referência: o tipo das mensagens sai dele, e o `en-US.json` precisa ter as mesmas chaves.
 - O texto nunca fica escrito no componente; vem das mensagens. Quando uma lista tem ícone ou configuração, as chaves do JSON viram os ids dos itens no código.
 - Biblioteca: `next-intl` no landing e `use-intl` (o núcleo dela) no dashboard e na API, todos com o mesmo formato de mensagem (ICU).
 - **Landing**: português em `/` e inglês em `/en`, sem detecção automática.
 - **Dashboard**: idioma salvo no `localStorage`, `pt-BR` se não houver nada salvo. Em `src/i18n/messages/` ficam só as mensagens usadas em mais de um lugar; cada página ou layout guarda as suas numa pasta `messages/` própria.
-- **API**: idioma da requisição pelo header `Accept-Language`; o tradutor fica em `res.locals.t`. Em `src/i18n/messages/` ficam só as mensagens gerais; cada módulo guarda as suas em `src/modules/<módulo>/messages/`, com as chaves prefixadas pelo nome dele (`users.errors.emailAlreadyInUse`).
+- **API**: idioma da requisição pelo header `Accept-Language`, escolhido pelo `resolveLocale` (cai no `pt-BR` quando não reconhece); o tradutor fica em `res.locals.t`. Em `src/i18n/messages/` ficam só as mensagens gerais; cada módulo guarda as suas em `src/modules/<módulo>/messages/`, com as chaves prefixadas pelo nome dele (`users.errors.emailAlreadyInUse`).
 - **Storefront**: ainda vai ser desenvolvido.
 
 ## localStorage e cookies

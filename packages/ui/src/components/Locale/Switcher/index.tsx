@@ -1,4 +1,4 @@
-import { type Locale, locales } from '@bazaro/shared';
+import { type Locale, locales } from '@bazaro/shared/i18n';
 
 import { flags } from '../../../assets';
 import { cn } from '../../../utils';

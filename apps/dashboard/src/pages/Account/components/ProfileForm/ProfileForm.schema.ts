@@ -1,10 +1,7 @@
-import { z } from 'zod';
+import type { z } from 'zod';
 
-import { nameSchema, nicknameSchema } from '../../../../services/users/schemas';
+import { profileSchema } from '@bazaro/shared/modules';
 
-export const profileSchema = z.object({
-  name: nameSchema,
-  nickname: nicknameSchema,
-});
+export const profileFormSchema = profileSchema.pick({ name: true, nickname: true });
 
-export type ProfileFields = z.infer<typeof profileSchema>;
+export type ProfileFields = z.infer<typeof profileFormSchema>;

@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { type Locale, locales } from '@bazaro/shared';
+import { type Locale, locales } from '@bazaro/shared/i18n';
 
 import { LocaleSwitcher } from '../../../../src';
 

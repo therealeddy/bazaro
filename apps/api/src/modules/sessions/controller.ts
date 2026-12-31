@@ -1,7 +1,8 @@
 import type { Request, Response } from 'express';
 
+import { createSessionSchema } from '@bazaro/shared/modules';
+
 import { clearSessionCookies, cookieNames, setSessionCookies, validate } from '../../utils';
-import { createSessionSchema } from './schemas';
 import { sessionsService } from './service';
 
 function getRefreshToken(req: Request): string | undefined {

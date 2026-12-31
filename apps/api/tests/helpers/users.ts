@@ -7,6 +7,7 @@ export const newUser = {
   email: 'jane@example.com',
   nickname: 'jane_doe',
   password: 'Password123!',
+  passwordConfirmation: 'Password123!',
 };
 
 export function signUp(data: object = newUser) {

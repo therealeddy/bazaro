@@ -3,19 +3,19 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useTranslations } from 'use-intl';
 
+import { type CreateSessionInput, createSessionSchema } from '@bazaro/shared/modules';
 import { useToast } from '@bazaro/ui';
 
 import { currentUserQuery, sessionsService } from '../../../services';
 import { setFormErrors } from '../../../services/api/errors';
-import { type LoginFields, loginSchema } from './LoginForm.schema';
 
 export function useLoginForm() {
   const t = useTranslations('login');
   const queryClient = useQueryClient();
   const toast = useToast();
 
-  const { register, handleSubmit, setError, formState } = useForm<LoginFields>({
-    resolver: zodResolver(loginSchema),
+  const { register, handleSubmit, setError, formState } = useForm<CreateSessionInput>({
+    resolver: zodResolver(createSessionSchema),
     defaultValues: { login: '', password: '' },
   });
 

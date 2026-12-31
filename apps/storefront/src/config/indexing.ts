@@ -1,5 +1,5 @@
-import { SEARCH_INDEXING_ENABLED } from '@bazaro/shared';
+const SEARCH_INDEXING_ENABLED = false;
 
 const isProduction = process.env.VERCEL_ENV === 'production';
 
-export const isIndexable = isProduction && SEARCH_INDEXING_ENABLED;
+export const isIndexable: boolean = isProduction && SEARCH_INDEXING_ENABLED;

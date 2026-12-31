@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 
-import type { User } from '../../src/services/users/types';
+import type { User } from '@bazaro/shared/modules';
 
 export const server = setupServer();
 
