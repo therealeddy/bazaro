@@ -1,23 +1,29 @@
 import { queryOptions } from '@tanstack/react-query';
 
+import type {
+  ChangePasswordInput,
+  CreateUserInput,
+  UpdateProfileInput,
+  User,
+} from '@bazaro/shared/modules';
+
 import { api } from '../api';
 import { isUnauthenticated } from '../api/refresh';
-import type { ChangePassword, CreateUser, UpdateProfile, User } from './types';
 
 const USERS_URL = '/users';
 
 export const usersService = {
-  async create(user: CreateUser) {
+  async create(user: CreateUserInput) {
     const { data } = await api.post<User>(USERS_URL, user);
     return data;
   },
 
-  async updateProfile(profile: UpdateProfile) {
+  async updateProfile(profile: UpdateProfileInput) {
     const { data } = await api.patch<User>(`${USERS_URL}/me`, profile);
     return data;
   },
 
-  async changePassword(password: ChangePassword) {
+  async changePassword(password: ChangePasswordInput) {
     await api.put(`${USERS_URL}/me/password`, password);
   },
 

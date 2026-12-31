@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react';
 
-import type { AvatarId } from '@bazaro/shared';
+import type { AvatarId } from '@bazaro/shared/modules';
 
 import { useUpdateProfile } from '../../hooks';
 

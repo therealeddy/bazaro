@@ -1,18 +1,11 @@
 import { z } from 'zod';
 
-import { passwordSchema } from '../../../../services/users/schemas';
+import { changePasswordSchema } from '@bazaro/shared/modules';
 
 export function getPasswordFormSchema(hasPassword: boolean) {
-  return z
-    .object({
-      currentPassword: hasPassword ? z.string().min(1) : z.string(),
-      newPassword: passwordSchema,
-      newPasswordConfirmation: z.string(),
-    })
-    .refine(({ newPassword, newPasswordConfirmation }) => newPassword === newPasswordConfirmation, {
-      path: ['newPasswordConfirmation'],
-      when: () => true,
-    });
+  return changePasswordSchema.safeExtend({
+    currentPassword: hasPassword ? z.string().min(1) : z.string(),
+  });
 }
 
 export type PasswordFields = z.infer<ReturnType<typeof getPasswordFormSchema>>;

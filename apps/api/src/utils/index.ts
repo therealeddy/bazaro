@@ -1,3 +1,3 @@
 export * from './cookies';
-export * from './tokens';
+export * from './resolve-locale';
 export * from './validate';

@@ -1,6 +1,15 @@
 import { prisma } from '../../database';
 import type { Prisma } from '../../generated/prisma/client';
 
+async function revokeActiveSessions(where: Prisma.SessionWhereInput) {
+  const { count } = await prisma.session.updateMany({
+    where: { ...where, revokedAt: null },
+    data: { revokedAt: new Date() },
+  });
+
+  return count;
+}
+
 export const sessionsRepository = {
   findByRefreshTokenHash(refreshTokenHash: string) {
     return prisma.session.findUnique({ where: { refreshTokenHash } });
@@ -11,25 +20,16 @@ export const sessionsRepository = {
   },
 
   async revoke(id: string) {
-    const { count } = await prisma.session.updateMany({
-      where: { id, revokedAt: null },
-      data: { revokedAt: new Date() },
-    });
+    const revokedCount = await revokeActiveSessions({ id });
 
-    return count === 1;
+    return revokedCount === 1;
   },
 
   revokeByRefreshTokenHash(refreshTokenHash: string) {
-    return prisma.session.updateMany({
-      where: { refreshTokenHash, revokedAt: null },
-      data: { revokedAt: new Date() },
-    });
+    return revokeActiveSessions({ refreshTokenHash });
   },
 
   revokeAllFromUser(userId: string) {
-    return prisma.session.updateMany({
-      where: { userId, revokedAt: null },
-      data: { revokedAt: new Date() },
-    });
+    return revokeActiveSessions({ userId });
   },
 };

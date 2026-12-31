@@ -2,7 +2,7 @@
 
 import NextError from 'next/error';
 
-import { defaultLocale } from '@bazaro/shared';
+import { defaultLocale } from '@bazaro/shared/i18n';
 
 export default function NotFound() {
   return (

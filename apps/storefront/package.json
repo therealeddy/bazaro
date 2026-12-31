@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "@bazaro/monitoring": "workspace:*",
-    "@bazaro/shared": "workspace:*",
     "@sentry/nextjs": "catalog:",
     "@vercel/analytics": "catalog:",
     "@vercel/speed-insights": "catalog:",

@@ -1,7 +1,13 @@
 import type { Request, Response } from 'express';
 
-import { clearSessionCookies, setSessionCookies, validate } from '../../utils';
-import { changePasswordSchema, createUserSchema, updateProfileSchema } from './schemas';
+import {
+  changePasswordSchema,
+  createUserSchema,
+  updateProfileSchema,
+} from '@bazaro/shared/modules';
+
+import { validate } from '../../utils';
+import { clearSessionCookies, setSessionCookies } from '../sessions/helpers';
 import { usersService } from './service';
 
 export const usersController = {

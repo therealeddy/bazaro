@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveLocale } from '../../src';
+import { resolveLocale } from '../../src/utils';
 
 describe('resolveLocale', () => {
   it('falls back to Portuguese without a header', () => {

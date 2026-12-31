@@ -1,7 +1,6 @@
 import type { RequestHandler } from 'express';
 
-import { resolveLocale } from '@bazaro/shared';
-
+import { resolveLocale } from '../utils';
 import { getTranslator } from './translator';
 
 export const detectLocale: RequestHandler = (req, res, next) => {

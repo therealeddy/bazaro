@@ -1,11 +1,16 @@
-import { hash, verify } from '@node-rs/argon2';
+import { hash } from '@node-rs/argon2';
+
+import type {
+  ChangePasswordInput,
+  CreateUserInput,
+  UpdateProfileInput,
+} from '@bazaro/shared/modules';
 
 import { AppError } from '../../errors';
 import { sessionsRepository } from '../sessions/repository';
 import { sessionsService } from '../sessions/service';
-import { nicknameFromEmail, withRandomSuffix } from './helpers';
+import { confirmsCurrentPassword, nicknameFromEmail, withRandomSuffix } from './helpers';
 import { usersRepository } from './repository';
-import type { ChangePasswordInput, CreateUserInput, UpdateProfileInput } from './schemas';
 import type { CreateUserWithOauthInput, OauthAccountInput } from './types';
 
 async function findAvailableNickname(email: string) {
@@ -19,26 +24,27 @@ async function findAvailableNickname(email: string) {
   return nickname;
 }
 
-async function confirmsCurrentPassword(passwordHash: string | null, currentPassword?: string) {
-  if (!passwordHash) return true;
-  if (!currentPassword) return false;
+async function ensureNicknameIsAvailable(nickname: string, ownerId?: string) {
+  const userWithNickname = await usersRepository.findByNickname(nickname);
 
-  return verify(passwordHash, currentPassword);
+  if (userWithNickname && userWithNickname.id !== ownerId) {
+    throw new AppError(409, 'users.errors.nicknameAlreadyInUse', 'nickname');
+  }
 }
 
 export const usersService = {
-  async create({ password, ...data }: CreateUserInput) {
-    if (await usersRepository.findByEmail(data.email)) {
+  async create({ name, email, nickname, password }: CreateUserInput) {
+    const userWithEmail = await usersRepository.findByEmail(email);
+
+    if (userWithEmail) {
       throw new AppError(409, 'users.errors.emailAlreadyInUse', 'email');
     }
 
-    if (await usersRepository.findByNickname(data.nickname)) {
-      throw new AppError(409, 'users.errors.nicknameAlreadyInUse', 'nickname');
-    }
+    await ensureNicknameIsAvailable(nickname);
 
     const passwordHash = await hash(password);
 
-    return usersRepository.create({ ...data, passwordHash });
+    return usersRepository.create({ name, email, nickname, passwordHash });
   },
 
   async createWithOauth({ email, name, provider, providerAccountId }: CreateUserWithOauthInput) {
@@ -62,6 +68,13 @@ export const usersService = {
     });
   },
 
+  linkOauthAccount(id: string, oauthAccount: OauthAccountInput, { verifyEmail = false } = {}) {
+    return usersRepository.update(id, {
+      oauthAccounts: { create: oauthAccount },
+      ...(verifyEmail && { emailVerifiedAt: new Date() }),
+    });
+  },
+
   async findProfile(id: string) {
     const user = await usersRepository.findProfileById(id);
 
@@ -80,11 +93,7 @@ export const usersService = {
 
   async updateProfile(id: string, input: UpdateProfileInput) {
     if (input.nickname) {
-      const userWithNickname = await usersRepository.findByNickname(input.nickname);
-
-      if (userWithNickname && userWithNickname.id !== id) {
-        throw new AppError(409, 'users.errors.nicknameAlreadyInUse', 'nickname');
-      }
+      await ensureNicknameIsAvailable(input.nickname, id);
     }
 
     await usersRepository.update(id, input);
@@ -99,7 +108,12 @@ export const usersService = {
       throw new AppError(404, 'users.errors.notFound');
     }
 
-    if (!(await confirmsCurrentPassword(user.passwordHash, currentPassword))) {
+    const isCurrentPasswordConfirmed = await confirmsCurrentPassword(
+      user.passwordHash,
+      currentPassword,
+    );
+
+    if (!isCurrentPasswordConfirmed) {
       throw new AppError(400, 'users.errors.wrongCurrentPassword', 'currentPassword');
     }
 

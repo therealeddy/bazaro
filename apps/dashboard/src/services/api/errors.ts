@@ -4,9 +4,8 @@ import { useEffect, useEffectEvent } from 'react';
 import type { FieldError, FieldPath, FieldValues, UseFormSetError } from 'react-hook-form';
 import { useTranslations } from 'use-intl';
 
+import type { ApiErrorResponse } from '@bazaro/shared/errors';
 import { useToast } from '@bazaro/ui';
-
-import type { ApiErrorResponse } from './types';
 
 const SERVER_ERROR = 'server';
 

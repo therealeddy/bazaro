@@ -1,6 +1,6 @@
 import { createTranslator, type MessageKeys, type NestedKeyOf } from 'use-intl/core';
 
-import type { Locale } from '@bazaro/shared';
+import type { Locale } from '@bazaro/shared/i18n';
 
 import { oauthMessages, sessionsMessages, usersMessages } from '../modules';
 import enUS from './messages/en-US.json';

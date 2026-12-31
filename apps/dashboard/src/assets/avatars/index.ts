@@ -1,4 +1,4 @@
-import type { AvatarId } from '@bazaro/shared';
+import type { AvatarId } from '@bazaro/shared/modules';
 
 import bear from './bear.svg';
 import cat from './cat.svg';

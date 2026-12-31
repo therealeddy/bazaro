@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 
-import type { Locale } from '@bazaro/shared';
+import type { Locale } from '@bazaro/shared/i18n';
 
 import { routing } from './routing';
 

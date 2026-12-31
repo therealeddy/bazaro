@@ -4,20 +4,20 @@ import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { useTranslations } from 'use-intl';
 
+import { type CreateUserInput, createUserSchema } from '@bazaro/shared/modules';
 import { useToast } from '@bazaro/ui';
 
 import { paths } from '../../../routes';
 import { usersService } from '../../../services';
 import { setFormErrors } from '../../../services/api/errors';
-import { type RegisterFields, registerSchema } from './RegisterForm.schema';
 
 export function useRegisterForm() {
   const t = useTranslations('register');
   const navigate = useNavigate();
   const toast = useToast();
 
-  const { register, control, handleSubmit, setError, formState } = useForm<RegisterFields>({
-    resolver: zodResolver(registerSchema),
+  const { register, control, handleSubmit, setError, formState } = useForm<CreateUserInput>({
+    resolver: zodResolver(createUserSchema),
     defaultValues: { name: '', email: '', nickname: '', password: '', passwordConfirmation: '' },
   });
 
@@ -37,8 +37,6 @@ export function useRegisterForm() {
     control,
     errors,
     isSubmitting: createUser.isPending,
-    onSubmit: handleSubmit(({ name, email, nickname, password }) =>
-      createUser.mutate({ name, email, nickname, password }),
-    ),
+    onSubmit: handleSubmit((user) => createUser.mutate(user)),
   };
 }

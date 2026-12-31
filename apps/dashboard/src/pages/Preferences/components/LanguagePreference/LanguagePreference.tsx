@@ -1,6 +1,6 @@
 import { useTranslations } from 'use-intl';
 
-import { locales } from '@bazaro/shared';
+import { locales } from '@bazaro/shared/i18n';
 import { flags } from '@bazaro/ui';
 
 import { SettingsSection } from '../../../../templates';

@@ -8,6 +8,8 @@ const schema = z.object({
   DASHBOARD_URL: z.url(),
   GOOGLE_CLIENT_ID: z.string().min(1),
   GOOGLE_CLIENT_SECRET: z.string().min(1),
+  SWAGGER_USERNAME: z.string().min(1).optional(),
+  SWAGGER_PASSWORD: z.string().min(1).optional(),
 });
 
 const result = schema.safeParse({
@@ -18,6 +20,8 @@ const result = schema.safeParse({
   DASHBOARD_URL: process.env.DASHBOARD_URL,
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
+  SWAGGER_USERNAME: process.env.SWAGGER_USERNAME,
+  SWAGGER_PASSWORD: process.env.SWAGGER_PASSWORD,
 });
 
 if (!result.success) {

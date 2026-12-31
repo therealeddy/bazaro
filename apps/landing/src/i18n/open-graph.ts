@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
-import type { Locale } from '@bazaro/shared';
+import type { Locale } from '@bazaro/shared/i18n';
 
 import { getPathname } from './navigation';
 

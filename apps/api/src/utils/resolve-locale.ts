@@ -1,4 +1,4 @@
-import { defaultLocale, isLocale, type Locale, locales } from './locales.js';
+import { defaultLocale, isLocale, type Locale, locales } from '@bazaro/shared/i18n';
 
 function parseAcceptLanguage(header: string) {
   return header

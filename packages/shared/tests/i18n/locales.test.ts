@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { defaultLocale, isLocale, locales } from '../../src';
+import { defaultLocale, isLocale, locales } from '../../src/i18n';
 
 describe('locales', () => {
   it('includes the default locale', () => {

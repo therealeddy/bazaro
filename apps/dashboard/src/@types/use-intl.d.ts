@@ -1,4 +1,4 @@
-import type { Locale } from '@bazaro/shared';
+import type { Locale } from '@bazaro/shared/i18n';
 
 import type { Messages } from '../i18n';
 

@@ -5,8 +5,10 @@
     "nickname": "O nickname precisa ter de 3 a 30 caracteres, só com letras minúsculas, números e _.",
     "avatar": "Escolha um dos avatares disponíveis.",
     "password": "A senha precisa ter de 8 a 128 caracteres, com letra maiúscula, minúscula, número e caractere especial.",
+    "passwordConfirmation": "Repita a mesma senha.",
     "currentPassword": "Informe sua senha atual.",
-    "newPassword": "A senha precisa ter de 8 a 128 caracteres, com letra maiúscula, minúscula, número e caractere especial."
+    "newPassword": "A senha precisa ter de 8 a 128 caracteres, com letra maiúscula, minúscula, número e caractere especial.",
+    "newPasswordConfirmation": "Repita a mesma senha."
   },
   "errors": {
     "emailAlreadyInUse": "Este e-mail já está em uso.",

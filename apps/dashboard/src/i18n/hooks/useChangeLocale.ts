@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 
-import type { Locale } from '@bazaro/shared';
+import type { Locale } from '@bazaro/shared/i18n';
 
 type ChangeLocale = (locale: Locale) => void;
 

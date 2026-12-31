@@ -18,6 +18,7 @@ import {
 const t = getTranslator('pt-BR');
 const tEnglish = getTranslator('en-US');
 const newPassword = 'NewPassword123!';
+const passwordChange = { newPassword, newPasswordConfirmation: newPassword };
 
 function getCookie(response: request.Response, name: string) {
   const cookies: string[] = response.get('Set-Cookie') ?? [];
@@ -67,6 +68,16 @@ describe('POST /users', () => {
 
     expect(response.status).toBe(400);
     expect(response.body.fields).toHaveProperty('password');
+    expect(await prisma.user.count()).toBe(0);
+  });
+
+  it('rejects a password confirmation that does not match', async () => {
+    const response = await signUp({ ...newUser, passwordConfirmation: 'Other123!' });
+
+    expect(response.status).toBe(400);
+    expect(response.body.fields).toEqual({
+      passwordConfirmation: t('users.validation.passwordConfirmation'),
+    });
     expect(await prisma.user.count()).toBe(0);
   });
 
@@ -254,7 +265,7 @@ describe('PUT /users/me/password', () => {
   it('refuses a request without a session', async () => {
     const response = await request(app)
       .put('/users/me/password')
-      .send({ currentPassword: newUser.password, newPassword });
+      .send({ currentPassword: newUser.password, ...passwordChange });
 
     expect(response.status).toBe(401);
   });
@@ -265,7 +276,7 @@ describe('PUT /users/me/password', () => {
 
     const response = await agent
       .put('/users/me/password')
-      .send({ currentPassword: newUser.password, newPassword });
+      .send({ currentPassword: newUser.password, ...passwordChange });
 
     expect(response.status).toBe(204);
     expect(getCookie(response, 'access_token')).toContain('HttpOnly');
@@ -282,7 +293,7 @@ describe('PUT /users/me/password', () => {
 
     const response = await agent
       .put('/users/me/password')
-      .send({ currentPassword: 'Wrong123!', newPassword });
+      .send({ currentPassword: 'Wrong123!', ...passwordChange });
 
     expect(response.status).toBe(400);
     expect(response.body).toEqual({
@@ -294,7 +305,7 @@ describe('PUT /users/me/password', () => {
   it('asks for the current password of a user who has one', async () => {
     const agent = await logInWithNewUser();
 
-    const response = await agent.put('/users/me/password').send({ newPassword });
+    const response = await agent.put('/users/me/password').send(passwordChange);
 
     expect(response.status).toBe(400);
     expect(response.body.fields).toEqual({
@@ -305,18 +316,35 @@ describe('PUT /users/me/password', () => {
   it('refuses a weak new password', async () => {
     const agent = await logInWithNewUser();
 
-    const response = await agent
-      .put('/users/me/password')
-      .send({ currentPassword: newUser.password, newPassword: 'password' });
+    const response = await agent.put('/users/me/password').send({
+      currentPassword: newUser.password,
+      newPassword: 'password',
+      newPasswordConfirmation: 'password',
+    });
 
     expect(response.status).toBe(400);
     expect(response.body.fields).toEqual({ newPassword: t('users.validation.newPassword') });
   });
 
+  it('refuses a new password confirmation that does not match', async () => {
+    const agent = await logInWithNewUser();
+
+    const response = await agent.put('/users/me/password').send({
+      currentPassword: newUser.password,
+      newPassword,
+      newPasswordConfirmation: 'Other123!',
+    });
+
+    expect(response.status).toBe(400);
+    expect(response.body.fields).toEqual({
+      newPasswordConfirmation: t('users.validation.newPasswordConfirmation'),
+    });
+  });
+
   it('creates a password for a user who logs in with Google', async () => {
     const agent = await logInAsGoogleUser();
 
-    const response = await agent.put('/users/me/password').send({ newPassword });
+    const response = await agent.put('/users/me/password').send(passwordChange);
 
     expect(response.status).toBe(204);
     expect((await agent.get('/users/me')).body).toMatchObject({ hasPassword: true });
@@ -326,7 +354,7 @@ describe('PUT /users/me/password', () => {
     const agent = await logInWithNewUser();
     await prisma.user.deleteMany();
 
-    const response = await agent.put('/users/me/password').send({ newPassword });
+    const response = await agent.put('/users/me/password').send(passwordChange);
 
     expect(response.status).toBe(404);
     expect(response.body).toEqual({ error: t('users.errors.notFound') });

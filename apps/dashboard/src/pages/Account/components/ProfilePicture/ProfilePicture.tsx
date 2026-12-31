@@ -1,6 +1,6 @@
 import { useTranslations } from 'use-intl';
 
-import { type AvatarId, avatarIds } from '@bazaro/shared';
+import { type AvatarId, avatarIds } from '@bazaro/shared/modules';
 import { Button } from '@bazaro/ui';
 
 import { UserAvatar } from '../../../../components';

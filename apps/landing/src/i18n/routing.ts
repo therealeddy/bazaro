@@ -1,6 +1,6 @@
 import { defineRouting } from 'next-intl/routing';
 
-import { defaultLocale, locales } from '@bazaro/shared';
+import { defaultLocale, locales } from '@bazaro/shared/i18n';
 
 export const routing = defineRouting({
   locales,

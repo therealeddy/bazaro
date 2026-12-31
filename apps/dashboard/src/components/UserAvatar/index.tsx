@@ -1,4 +1,4 @@
-import type { AvatarId } from '@bazaro/shared';
+import type { AvatarId } from '@bazaro/shared/modules';
 import { cn } from '@bazaro/ui';
 
 import { avatars } from '../../assets';

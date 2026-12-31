@@ -1,5 +1,7 @@
+import type { OauthProvider } from '@bazaro/shared/modules';
+
 export type OauthAccountInput = {
-  provider: string;
+  provider: OauthProvider;
   providerAccountId: string;
 };
 

@@ -1,12 +1,10 @@
 import type { Request, Response } from 'express';
 
-import { clearSessionCookies, cookieNames, setSessionCookies, validate } from '../../utils';
-import { createSessionSchema } from './schemas';
-import { sessionsService } from './service';
+import { createSessionSchema } from '@bazaro/shared/modules';
 
-function getRefreshToken(req: Request): string | undefined {
-  return req.cookies[cookieNames.refreshToken];
-}
+import { validate } from '../../utils';
+import { clearSessionCookies, readRefreshToken, setSessionCookies } from './helpers';
+import { sessionsService } from './service';
 
 export const sessionsController = {
   async create(req: Request, res: Response) {
@@ -18,14 +16,14 @@ export const sessionsController = {
   },
 
   async refresh(req: Request, res: Response) {
-    const { accessToken, refreshToken } = await sessionsService.refresh(getRefreshToken(req));
+    const { accessToken, refreshToken } = await sessionsService.refresh(readRefreshToken(req));
 
     setSessionCookies(res, accessToken, refreshToken);
     res.status(204).end();
   },
 
   async delete(req: Request, res: Response) {
-    await sessionsService.delete(getRefreshToken(req));
+    await sessionsService.delete(readRefreshToken(req));
 
     clearSessionCookies(res);
     res.status(204).end();

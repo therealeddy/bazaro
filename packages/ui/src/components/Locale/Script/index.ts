@@ -1,4 +1,4 @@
-import { defaultLocale, isLocale, type Locale } from '@bazaro/shared';
+import { defaultLocale, isLocale, type Locale } from '@bazaro/shared/i18n';
 
 export function loadSavedLocale(storageKey: string): Locale {
   const savedLocale = localStorage.getItem(storageKey);
