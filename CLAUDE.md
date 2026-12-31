@@ -48,7 +48,8 @@ Os componentes são os mesmos em todas as lojas; o que muda são as cores. Cada 
 ### `apps/api`
 
 - Roda no Node, mas o build passa pelo tsdown, que junta o código num arquivo só. Por isso os imports não levam extensão, igual nos fronts.
-- Cada módulo em `src/modules/<módulo>/` tem `controller.ts`, `repository.ts`, `routes.ts` e `service.ts`; `types.ts` (tipos que só a API usa) só quando precisa. Os schemas do zod vêm do `packages/shared`. Fora isso, só `messages/` e `helpers/`.
+- Cada módulo em `src/modules/<módulo>/` tem `controller.ts`, `docs.ts`, `repository.ts`, `routes.ts` e `service.ts`; `types.ts` (tipos que só a API usa) só quando precisa. Os schemas do zod vêm do `packages/shared`. Fora isso, só `messages/` e `helpers/`.
+- A documentação (Swagger) sai do `docs.ts` de cada módulo, gerada dos schemas do `shared`: rota nova entra nele. Os resumos e as descrições ficam em português; nomes, campos e exemplos, em inglês. Fica em `/swagger`, aberta no local, com usuário e senha (`SWAGGER_USERNAME` e `SWAGGER_PASSWORD`) em dev e desligada em produção.
 - As migrations são criadas em local com `pnpm db:migrate` e vão no commit. No Railway, o pre-deploy roda `npm run db:deploy`, que só aplica as pendentes.
 
 ### `apps/landing`

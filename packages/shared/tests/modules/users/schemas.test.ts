@@ -6,6 +6,7 @@ import {
   passwordRules,
   profileSchema,
   updateProfileSchema,
+  userSchema,
 } from '../../../src/modules';
 
 const password = 'Password123!';
@@ -112,5 +113,30 @@ describe('changePasswordSchema', () => {
     });
 
     expect(invalidFields(result)).toEqual(['newPasswordConfirmation']);
+  });
+});
+
+describe('userSchema', () => {
+  const user = {
+    id: '01974e5a-6b1c-7a3d-9f2e-4c8b1d0a5e7f',
+    name: 'Jane Doe',
+    email: 'jane@example.com',
+    nickname: 'jane_doe',
+    avatar: null,
+    hasPassword: true,
+    providers: ['google'],
+    emailVerifiedAt: null,
+    createdAt: '2026-12-31T12:00:00.000Z',
+    updatedAt: '2026-12-31T12:00:00.000Z',
+  };
+
+  it('accepts the user the API answers', () => {
+    expect(userSchema.parse(user)).toEqual(user);
+  });
+
+  it('refuses a provider that is not supported', () => {
+    const result = userSchema.safeParse({ ...user, providers: ['github'] });
+
+    expect(invalidFields(result)).toEqual(['providers.0']);
   });
 });

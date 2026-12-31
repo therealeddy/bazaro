@@ -58,3 +58,18 @@ export const changePasswordSchema = z
     path: ['newPasswordConfirmation'],
     when: () => true,
   });
+
+export const oauthProviderSchema = z.enum(['google']);
+
+export const userSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  email: z.email(),
+  nickname: z.string(),
+  avatar: z.enum(avatarIds).nullable(),
+  hasPassword: z.boolean(),
+  providers: z.array(oauthProviderSchema),
+  emailVerifiedAt: z.iso.datetime().nullable(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+});

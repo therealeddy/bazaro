@@ -1,27 +1,17 @@
 import type { z } from 'zod';
 
-import type { AvatarId } from './avatars';
 import type {
   changePasswordSchema,
   createUserSchema,
+  oauthProviderSchema,
   profileSchema,
   updateProfileSchema,
+  userSchema,
 } from './schemas';
 
-export type OauthProvider = 'google';
+export type OauthProvider = z.infer<typeof oauthProviderSchema>;
 
-export type User = {
-  id: string;
-  name: string;
-  email: string;
-  nickname: string;
-  avatar: AvatarId | null;
-  hasPassword: boolean;
-  providers: OauthProvider[];
-  emailVerifiedAt: string | null;
-  createdAt: string;
-  updatedAt: string;
-};
+export type User = z.infer<typeof userSchema>;
 
 export type CreateUserInput = z.infer<typeof createUserSchema>;
 
